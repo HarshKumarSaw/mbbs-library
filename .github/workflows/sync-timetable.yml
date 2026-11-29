@@ -43,9 +43,7 @@ jobs:
         run: |
           python3 scripts/sync_timetable.py
 
-      - name: Commit, Push Updated Timetable & Send Push Notification
-        env:
-          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+      - name: Commit & Push Updated Timetable
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -56,8 +54,6 @@ jobs:
             echo "📥 New calendar changes detected! Committing and pushing..."
             git commit -m "chore(timetable): auto-sync with latest Google Calendar [skip ci]"
             git push
-            echo "🔔 Dispatching push notification to all subscribers..."
-            python3 scripts/notify_timetable_update.py
           fi
 
       - name: Ensure Upcoming 8:00 AM & 5:00 PM IST Alerts Are Queued & Up-to-Date

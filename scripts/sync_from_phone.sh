@@ -1491,7 +1491,7 @@ if curl -s --connect-timeout 5 -I https://github.com >/dev/null 2>&1; then
         fi
 
         if [ "$TIMETABLE_WAS_PUSHED" -eq 1 ]; then
-            python3 "$REPO_DIR/scripts/notify_timetable_update.py" 2>/dev/null || true
+            python3 "$REPO_DIR/scripts/notify_daily_schedule.py" --mode upcoming >/dev/null 2>&1 || true
         fi
     else
         echo -e "${RED}${BOLD}❌ Git push failed!${RESET}"

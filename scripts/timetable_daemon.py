@@ -135,14 +135,12 @@ def run_sync_and_push(force=False):
         save_stored_hash(new_hash)
         print("✨ Successfully synchronized timetable with GitHub Pages!")
         print("🌐 Live site: https://harshkumarsaw.github.io/mbbs-library/timetable.html")
-        print("🔔 Dispatching timetable push notification to subscribers...")
+        print("🔄 Refreshing upcoming 8:00 AM & 5:00 PM IST schedule notifications...")
         try:
-            notify_script = os.path.join(REPO_DIR, "scripts", "notify_timetable_update.py")
-            subprocess.run([sys.executable, notify_script], cwd=REPO_DIR)
             daily_script = os.path.join(REPO_DIR, "scripts", "notify_daily_schedule.py")
             subprocess.run([sys.executable, daily_script, "--mode", "upcoming"], cwd=REPO_DIR)
         except Exception as e:
-            print(f"⚠️ Warning dispatching timetable notification: {e}")
+            print(f"⚠️ Warning refreshing daily schedule notifications: {e}")
         return True
     else:
         print("❌ Git push failed. Will retry on next cycle.")
