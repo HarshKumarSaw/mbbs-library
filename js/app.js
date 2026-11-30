@@ -178,40 +178,29 @@
     share: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>`
   };
 
-  // Temporary 2-day notice paywall for the next uploaded Physiology Practical PDF
+  // Temporary 2-day notice paywall for the uploaded Physiology Practical PDF
   const KESH_PAYWALL_CONFIG = {
-    excludedIds: new Set(["user-phys-physiology_practical-1680"]),
+    targetId: "user-phys-physiology_practical-1680",
+    startUpdatedAtSec: 1796026010, // 30 Nov 2026 upload timestamp in js/data.js
     durationMs: 2 * 24 * 60 * 60 * 1000, // 2 days (48 hours)
     fixedExpiresAt: null // Optional ISO timestamp override, e.g. "2026-12-02T18:00:00+05:30"
   };
-
-  function isPhysiologyPractical(item) {
-    if (!item || item.subject !== "physiology") return false;
-    if (item.category === "practicals") return true;
-    return Array.isArray(item.subcategories) && item.subcategories.includes("practicals");
-  }
-
-  function getKeshPaywallTarget() {
-    if (typeof MBBS_RESOURCES === "undefined" || !Array.isArray(MBBS_RESOURCES)) return null;
-    const candidates = MBBS_RESOURCES
-      .filter(item => isPhysiologyPractical(item) && !KESH_PAYWALL_CONFIG.excludedIds.has(item.id))
-      .sort((a, b) => getResourceUpdatedTime(a) - getResourceUpdatedTime(b));
-    return candidates.length > 0 ? candidates[0] : null;
-  }
 
   function getKeshPaywallExpiryMs(item) {
     if (KESH_PAYWALL_CONFIG.fixedExpiresAt) {
       const parsed = Date.parse(KESH_PAYWALL_CONFIG.fixedExpiresAt);
       if (!isNaN(parsed) && parsed > 0) return parsed;
     }
+    const startSec = KESH_PAYWALL_CONFIG.startUpdatedAtSec || 0;
+    if (startSec > 0) {
+      return startSec * 1000 + KESH_PAYWALL_CONFIG.durationMs;
+    }
     const baseMs = getResourceUpdatedTime(item);
     return baseMs > 0 ? baseMs + KESH_PAYWALL_CONFIG.durationMs : 0;
   }
 
   function isItemUnderKeshPaywall(item) {
-    if (!item) return false;
-    const target = getKeshPaywallTarget();
-    if (!target || target.id !== item.id) return false;
+    if (!item || item.id !== KESH_PAYWALL_CONFIG.targetId) return false;
     const expiryMs = getKeshPaywallExpiryMs(item);
     return expiryMs > 0 && Date.now() < expiryMs;
   }
