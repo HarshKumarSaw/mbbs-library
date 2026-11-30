@@ -178,123 +178,6 @@
     share: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>`
   };
 
-  // Temporary 2-day notice paywall for the uploaded Physiology Practical PDF
-  const KESH_PAYWALL_CONFIG = {
-    targetId: "user-phys-physiology_practical-1680",
-    startUpdatedAtSec: 1796026010, // 30 Nov 2026 upload timestamp in js/data.js
-    durationMs: 2 * 24 * 60 * 60 * 1000, // 2 days (48 hours)
-    fixedExpiresAt: null, // Optional ISO timestamp override, e.g. "2026-12-02T18:00:00+05:30"
-    upiId: "harshsaw01@okicici",
-    payeeName: "Harsh Kumar Saw",
-    amountINR: 1000
-  };
-
-  function buildKeshPaywallUpiUrl(item) {
-    const params = new URLSearchParams({
-      pa: KESH_PAYWALL_CONFIG.upiId,
-      pn: KESH_PAYWALL_CONFIG.payeeName,
-      am: String(KESH_PAYWALL_CONFIG.amountINR),
-      cu: "INR",
-      tn: `${(item && item.title) || "Physiology Practical PDF"} - Order of Kesh Sir`
-    });
-    // Use %20 instead of + and keep @ unencoded in pa= for maximum UPI app compatibility
-    return `upi://pay?${params.toString().replace(/\+/g, "%20").replace(/%40/g, "@")}`;
-  }
-
-  function getKeshPaywallExpiryMs(item) {
-    if (KESH_PAYWALL_CONFIG.fixedExpiresAt) {
-      const parsed = Date.parse(KESH_PAYWALL_CONFIG.fixedExpiresAt);
-      if (!isNaN(parsed) && parsed > 0) return parsed;
-    }
-    const startSec = KESH_PAYWALL_CONFIG.startUpdatedAtSec || 0;
-    if (startSec > 0) {
-      return startSec * 1000 + KESH_PAYWALL_CONFIG.durationMs;
-    }
-    const baseMs = getResourceUpdatedTime(item);
-    return baseMs > 0 ? baseMs + KESH_PAYWALL_CONFIG.durationMs : 0;
-  }
-
-  function isItemUnderKeshPaywall(item) {
-    if (!item || item.id !== KESH_PAYWALL_CONFIG.targetId) return false;
-    const expiryMs = getKeshPaywallExpiryMs(item);
-    return expiryMs > 0 && Date.now() < expiryMs;
-  }
-
-  function closeKeshPaywallModal() {
-    const overlay = document.getElementById("kesh-paywall-modal");
-    if (!overlay) return;
-    overlay.classList.remove("open");
-    overlay.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("modal-open");
-    document.body.style.overflow = "";
-  }
-
-  function openKeshPaywallModal(item) {
-    if (!item) return;
-    let overlay = document.getElementById("kesh-paywall-modal");
-    if (!overlay) {
-      overlay = document.createElement("div");
-      overlay.id = "kesh-paywall-modal";
-      overlay.className = "kesh-paywall-overlay";
-      overlay.setAttribute("role", "dialog");
-      overlay.setAttribute("aria-modal", "true");
-      overlay.setAttribute("aria-labelledby", "kesh-paywall-title");
-      overlay.setAttribute("aria-hidden", "true");
-      overlay.innerHTML = `
-        <div class="kesh-paywall-dialog">
-          <button type="button" class="kesh-paywall-close" aria-label="Close notice">&times;</button>
-          <div class="kesh-paywall-badge">🔒 Restricted PDF • 2-Day Notice</div>
-          <h3 class="kesh-paywall-doc-title" id="kesh-paywall-title"></h3>
-          <p class="kesh-paywall-message">By the order of Kesh Sir, you need to pay <strong>₹1,000</strong> to access this specific PDF.</p>
-          <p class="kesh-paywall-expiry" id="kesh-paywall-expiry"></p>
-          <a class="kesh-paywall-ack-btn" id="kesh-paywall-upi-btn" href="#">Pay ₹1,000 via UPI</a>
-          <p class="kesh-paywall-upi-meta">UPI ID: <code id="kesh-paywall-upi-id"></code></p>
-        </div>
-      `;
-      document.body.appendChild(overlay);
-
-      overlay.addEventListener("click", (e) => {
-        if (e.target === overlay) closeKeshPaywallModal();
-      });
-      overlay.querySelector(".kesh-paywall-close").addEventListener("click", closeKeshPaywallModal);
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && overlay.classList.contains("open")) {
-          closeKeshPaywallModal();
-        }
-      });
-    }
-
-    const titleEl = overlay.querySelector("#kesh-paywall-title");
-    const expiryEl = overlay.querySelector("#kesh-paywall-expiry");
-    const upiBtn = overlay.querySelector("#kesh-paywall-upi-btn");
-    const upiIdEl = overlay.querySelector("#kesh-paywall-upi-id");
-    if (titleEl) titleEl.textContent = item.title || "Physiology Practical PDF";
-    if (upiBtn) upiBtn.setAttribute("href", buildKeshPaywallUpiUrl(item));
-    if (upiIdEl) upiIdEl.textContent = KESH_PAYWALL_CONFIG.upiId;
-
-    if (expiryEl) {
-      const expiryMs = getKeshPaywallExpiryMs(item);
-      if (expiryMs > 0) {
-        const formatted = new Date(expiryMs).toLocaleString("en-IN", {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit"
-        });
-        expiryEl.textContent = `Normal free access resumes automatically on ${formatted}.`;
-        expiryEl.style.display = "";
-      } else {
-        expiryEl.style.display = "none";
-      }
-    }
-
-    overlay.classList.add("open");
-    overlay.setAttribute("aria-hidden", "false");
-    document.body.classList.add("modal-open");
-    document.body.style.overflow = "hidden";
-  }
-
   // Get epoch timestamp (ms) for document date sorting
   function getResourceUpdatedTime(item) {
     if (!item) return 0;
@@ -1110,7 +993,6 @@
     }
 
     const dateInfo = formatResourceDateInfo(item);
-    const isPaywalled = isItemUnderKeshPaywall(item);
 
     // Format badge label with subfolder hierarchy if present (e.g. Notes • Johari)
     let formatBadgeLabel = catMeta.label;
@@ -1125,7 +1007,7 @@
     }
 
     return `
-      <article class="resource-card subject-${item.subject}${isPaywalled ? " is-paywalled" : ""}" data-id="${item.id}" data-subject="${item.subject}">
+      <article class="resource-card subject-${item.subject}" data-id="${item.id}" data-subject="${item.subject}">
         <div class="card-header">
           <span class="subject-badge ${item.subject}">
             <span class="subject-badge-icon" aria-hidden="true">${emoji}</span>
@@ -1145,15 +1027,11 @@
           <span class="meta-item">💾 ${item.fileSize}</span>
           <span class="meta-bullet">•</span>
           <span class="meta-item ${dateInfo.isRecent ? 'meta-recent' : ''}" title="${escapeHtml(dateInfo.tooltip)}">🗓️ ${dateInfo.text}</span>
-          ${isPaywalled ? '<span class="meta-bullet">•</span><span class="meta-item meta-paywall-badge">🔒 ₹1,000 Paywall</span>' : (isLarge ? '<span class="meta-bullet">•</span><span class="meta-item meta-large-asset" title="Large document – direct download available">⚡ Direct Download</span>' : '')}
+          ${isLarge ? '<span class="meta-bullet">•</span><span class="meta-item meta-large-asset" title="Large document – direct download available">⚡ Direct Download</span>' : ''}
         </div>
 
         <div class="card-actions">
-          ${isPaywalled ? `
-            <button type="button" class="btn-read btn-paywall-locked" data-action="paywall" data-id="${item.id}" aria-label="Paywall notice for ${escapeHtml(item.title)}">
-              <span>🔒 Pay ₹1,000 to Access</span>
-            </button>
-          ` : (isLarge ? `
+          ${isLarge ? `
             <button type="button" class="btn-read btn-large-dl" data-action="download" data-id="${item.id}" aria-label="Direct Download ${escapeHtml(item.title)}">
               <span>Direct Download</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -1166,7 +1044,7 @@
             <a href="${item.downloadUrl || item.fileUrl}" download="${escapeHtml(item.title)}.pdf" data-action="download" data-id="${item.id}" class="btn-download-action" aria-label="Download ${escapeHtml(item.title)}" title="Download PDF">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             </a>
-          `)}
+          `}
         </div>
       </article>
     `;
@@ -1871,14 +1749,7 @@
   // Open PDF Modal Viewer
   function openPdfModal(id) {
     const item = MBBS_RESOURCES.find(r => r.id === id);
-    if (!item) return;
-
-    if (isItemUnderKeshPaywall(item)) {
-      openKeshPaywallModal(item);
-      return;
-    }
-
-    if (!DOM.pdfModal) return;
+    if (!item || !DOM.pdfModal) return;
 
     if (window.Analytics && typeof window.Analytics.trackResourceView === "function") {
       window.Analytics.trackResourceView(item);
@@ -3066,11 +2937,6 @@
     const item = MBBS_RESOURCES.find(r => r.id === id);
     if (!item) return;
 
-    if (isItemUnderKeshPaywall(item)) {
-      openKeshPaywallModal(item);
-      return;
-    }
-
     if (window.Analytics && typeof window.Analytics.trackDownload === "function") {
       window.Analytics.trackDownload(item);
     }
@@ -3095,17 +2961,6 @@
     // Delegated click handler on resources grid (View / Read PDF & Direct Download)
     if (DOM.resourcesGrid) {
       DOM.resourcesGrid.addEventListener("click", (e) => {
-        const paywallBtn = e.target.closest('[data-action="paywall"]');
-        if (paywallBtn) {
-          e.preventDefault();
-          const id = paywallBtn.dataset.id;
-          const item = id ? MBBS_RESOURCES.find(r => r.id === id) : null;
-          if (item) {
-            openKeshPaywallModal(item);
-          }
-          return;
-        }
-
         const dlBtn = e.target.closest('.btn-download-action, [data-action="download"], .btn-large-dl');
         if (dlBtn) {
           e.preventDefault();
