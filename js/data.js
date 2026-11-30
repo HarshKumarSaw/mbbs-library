@@ -12,6 +12,24 @@ const MBBS_RESOURCES = [
   // ==========================================
   // __AUTO_RESOURCES_START__
   {
+    id: "user-phys-physiology_practical-1680",
+    title: "Physiology Practical",
+    subject: "physiology",
+    category: "practicals",
+    subcategories: ["practicals"],
+    code: "Physiology / Practicals",
+    description: "Uploaded document: Physiology Practical.pdf. Organized under Physiology (Practicals).",
+    tags: ["Physiology", "Practicals", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/3aa9201d-5f23-40b6-9389-01c13efa1899",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Physiology_Practical.pdf",
+    fileSize: "8.5 MB",
+    pages: "62 Pages",
+    author: "HarshKumarSaw",
+    date: "30 Nov 2026",
+    updatedAt: 1796026010,
+    year: "1st Year MBBS"
+  },
+  {
     id: "user-anat-histology_journal_pd-7781",
     title: "Histology Journal",
     subject: "anatomy",
@@ -45,24 +63,6 @@ const MBBS_RESOURCES = [
     author: "HarshKumarSaw",
     date: "25 Nov 2026",
     updatedAt: 1795568426,
-    year: "1st Year MBBS"
-  },
-  {
-    id: "user-phys-physiology_practical-1680",
-    title: "Physiology Practical",
-    subject: "physiology",
-    category: "practicals",
-    subcategories: ["practicals"],
-    code: "Physiology / Practicals",
-    description: "Uploaded document: Physiology Practical.pdf. Organized under Physiology (Practicals).",
-    tags: ["Physiology", "Practicals", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/3aa9201d-5f23-40b6-9389-01c13efa1899",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Physiology_Practical.pdf",
-    fileSize: "6.1 MB",
-    pages: "58 Pages",
-    author: "HarshKumarSaw",
-    date: "24 Nov 2026",
-    updatedAt: 1795501222,
     year: "1st Year MBBS"
   },
   {

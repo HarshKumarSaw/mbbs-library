@@ -6648,6 +6648,148 @@ body.notif-center-open {
 }
 
 /* ==========================================================================
+   Temporary Paywall Notice Modal & Card Styling
+   ========================================================================== */
+.resource-card.is-paywalled {
+  border-color: #E2C675;
+}
+
+.meta-paywall-badge {
+  color: #92400E;
+  background: #FEF3C7;
+  border: 1px solid #FDE68A;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
+.btn-paywall-locked {
+  width: 100%;
+  justify-content: center;
+  background: #151B2B;
+  color: #F9E88A;
+  border: 1px solid #151B2B;
+}
+
+.btn-paywall-locked:hover {
+  background: #222B42;
+}
+
+.kesh-paywall-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.kesh-paywall-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.kesh-paywall-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: var(--canvas-pure, #FFFFFF);
+  border: 1px solid var(--border-card, #E8E0D5);
+  border-radius: 20px;
+  padding: 1.75rem 1.5rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+  transform: translateY(12px) scale(0.97);
+  transition: transform 0.2s ease;
+}
+
+.kesh-paywall-overlay.open .kesh-paywall-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.kesh-paywall-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.9rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle, #E8E0D5);
+  background: var(--canvas-subtle, #F3EFEA);
+  color: var(--primary-navy, #151B2B);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kesh-paywall-badge {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+}
+
+.kesh-paywall-doc-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-headline, #151B2B);
+  margin: 0 0 0.75rem;
+  line-height: 1.35;
+}
+
+.kesh-paywall-message {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text-body, #2D3748);
+  background: var(--canvas-subtle, #F3EFEA);
+  border: 1px solid var(--border-subtle, #E8E0D5);
+  border-radius: 12px;
+  padding: 0.95rem 1rem;
+  margin: 0 0 0.85rem;
+}
+
+.kesh-paywall-expiry {
+  font-size: 0.82rem;
+  color: var(--text-muted, #5A6578);
+  margin: 0 0 1.15rem;
+}
+
+.kesh-paywall-ack-btn {
+  width: 100%;
+  padding: 0.8rem 1.25rem;
+  border: none;
+  border-radius: 12px;
+  background: var(--primary-navy, #151B2B);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.kesh-paywall-ack-btn:hover {
+  background: var(--primary-navy-hover, #222B42);
+}
+
+/* ==========================================================================
    Prefers Reduced Motion (Accessibility & System Motion Preference)
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {

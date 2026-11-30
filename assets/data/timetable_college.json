@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30 13:08:34",
+  "generated_at": "2026-11-30 13:37:24",
   "timezone": "Asia/Kolkata",
   "total_college_sessions": 1084,
   "events": [
@@ -2389,8 +2389,8 @@
     },
     {
       "uid": "rt6ohavamak2k4k77kq02ms1bk@google.com",
-      "title": "AETCOM (Anatomy / Physiology / Biochemistry)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "AETCOM – Anatomy",
+      "description": "Department of Anatomy – MBBS 2026 Batch\\nAETCOM Session (Friday\\, 4:00–5:00 PM)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Anatomy Faculty",
       "competency": "",
@@ -2401,7 +2401,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "aetcom",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "eq4gd14e12c8iss4aac099pv7k@google.com",
