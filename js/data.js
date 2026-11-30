@@ -22,11 +22,11 @@ const MBBS_RESOURCES = [
     tags: ["Physiology", "Practicals", "Mobile Upload"],
     fileUrl: "https://cdn.steadylink.io/a/3aa9201d-5f23-40b6-9389-01c13efa1899",
     downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Physiology_Practical.pdf",
-    fileSize: "8.5 MB",
+    fileSize: "8.7 MB",
     pages: "62 Pages",
     author: "HarshKumarSaw",
     date: "30 Nov 2026",
-    updatedAt: 1796026010,
+    updatedAt: 1796041903,
     year: "1st Year MBBS"
   },
   {
