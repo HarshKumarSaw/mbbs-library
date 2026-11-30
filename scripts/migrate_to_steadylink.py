@@ -9,6 +9,8 @@ import os
 import sys
 import re
 import time
+import calendar
+import hashlib
 import json
 import subprocess
 import urllib.request
@@ -29,6 +31,39 @@ DATA_FILE = os.path.join(REPO_DIR, "js", "data.js")
 def normalize_key(s):
     base = os.path.basename(s).lower()
     return re.sub(r'[^a-z0-9]', '', base)
+
+def compute_file_md5(filepath):
+    h = hashlib.md5()
+    with open(filepath, "rb") as f:
+        while True:
+            chunk = f.read(1048576)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+def find_manifest_entry(manifest, fname):
+    if fname in manifest:
+        return fname, manifest[fname]
+    target_norm = normalize_key(fname)
+    for k, v in manifest.items():
+        if normalize_key(k) == target_norm:
+            return k, v
+    return None, None
+
+def parse_uploaded_ts(meta):
+    if not isinstance(meta, dict):
+        return 0
+    ts = meta.get("uploaded_ts")
+    if isinstance(ts, (int, float)) and ts > 0:
+        return int(ts)
+    ua = meta.get("uploaded_at")
+    if isinstance(ua, str) and ua.strip():
+        try:
+            return int(calendar.timegm(time.strptime(ua.strip(), "%Y-%m-%d %H:%M:%S UTC")))
+        except Exception:
+            pass
+    return 0
 
 def format_file_size(num_bytes):
     if num_bytes >= 1048576:
@@ -459,6 +494,9 @@ def upload_large_pdf_to_github_release(file_path, filename):
         "url": download_url,
         "download_url": download_url,
         "size": size,
+        "md5": compute_file_md5(file_path),
+        "uploaded_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
+        "uploaded_ts": int(time.time()),
         "status": "ready",
         "storage": "github-release",
         "is_large_file": True
@@ -556,8 +594,10 @@ def upload_single_pdf_curl(client, file_path, filename, retries=3):
                 "asset_id": asset_id,
                 "url": cdn_url,
                 "size": size,
+                "md5": compute_file_md5(file_path),
                 "filename": filename,
-                "uploaded_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
+                "uploaded_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
+                "uploaded_ts": int(time.time())
             }
 
         except Exception as e:
@@ -570,16 +610,30 @@ def upload_single_pdf_curl(client, file_path, filename, retries=3):
 def collect_phone_pdfs():
     pdfs = {}
     if os.path.isdir(PHONE_DIR):
-        for root, _, files in os.walk(PHONE_DIR):
+        for root, dirs, files in os.walk(PHONE_DIR):
+            dirs[:] = [d for d in dirs if not d.startswith(".")]
             for f in files:
-                if f.lower().endswith(".pdf"):
-                    pdfs[f] = os.path.join(root, f)
+                if f.startswith(".") or not f.lower().endswith(".pdf"):
+                    continue
+                full_p = os.path.join(root, f)
+                if f not in pdfs:
+                    pdfs[f] = full_p
+                else:
+                    try:
+                        st_new = os.stat(full_p)
+                        st_old = os.stat(pdfs[f])
+                        if max(st_new.st_mtime, st_new.st_ctime) > max(st_old.st_mtime, st_old.st_ctime):
+                            pdfs[f] = full_p
+                    except OSError:
+                        pass
     return pdfs
 
-def sync_data_js(manifest, phone_pdfs, quiet=False):
+def sync_data_js(manifest, phone_pdfs, quiet=False, touched_files=None):
     """Ensure js/data.js reflects active phone PDFs with their SteadyLink CDN URLs."""
     if not os.path.exists(DATA_FILE):
-        return
+        return False
+
+    touched_files = touched_files or set()
 
     with open(DATA_FILE, "r", encoding="utf-8") as f:
         content = f.read()
@@ -611,7 +665,7 @@ def sync_data_js(manifest, phone_pdfs, quiet=False):
             block = match.group(0)
             # Only prune auto-synced / mobile upload items
             if "Mobile Upload" in block or "Uploaded document:" in block:
-                doc_m = re.search(r'Uploaded document:\s*([^.]+?\.pdf)', block, re.IGNORECASE)
+                doc_m = re.search(r'Uploaded document:\s*(.+?\.pdf)', block, re.IGNORECASE)
                 if doc_m:
                     doc_fname = doc_m.group(1).strip()
                     if normalize_key(doc_fname) not in phone_filenames_norm:
@@ -625,9 +679,10 @@ def sync_data_js(manifest, phone_pdfs, quiet=False):
 
     # 3. Add or update phone PDFs in data.js
     missing_entries = []
+    now_ts = int(time.time())
     for fname, fpath in phone_pdfs.items():
         base_norm = normalize_key(fname)
-        meta = manifest.get(fname) or manifest.get(base_norm)
+        _, meta = find_manifest_entry(manifest, fname)
         if not meta or not meta.get("url") or meta.get("status") == "pending_upload":
             continue
 
@@ -639,15 +694,18 @@ def sync_data_js(manifest, phone_pdfs, quiet=False):
         cat_disp = h["category_name"]
         subcategories = h["subcategories"]
         tags = list(h["tags"])
-        code = h["code"]
+        code = h["code"].replace('"', '\\"')
 
-        title = format_title(fname)
+        title = format_title(fname).replace('"', '\\"')
         f_size = os.path.getsize(fpath) if os.path.exists(fpath) else 0
         size_disp = format_file_size(f_size)
         pages_count = get_pdf_page_count(fpath)
-        f_mtime = os.path.getmtime(fpath) if os.path.exists(fpath) else time.time()
-        f_date = time.strftime("%d %b %Y", time.localtime(f_mtime))
-        f_updated_ts = int(f_mtime)
+        f_mtime = int(os.path.getmtime(fpath)) if os.path.exists(fpath) else now_ts
+        uploaded_ts = parse_uploaded_ts(meta)
+        f_updated_ts = max(f_mtime, uploaded_ts)
+        if (fname in touched_files or base_norm in touched_files) and f_updated_ts < (now_ts - 300):
+            f_updated_ts = now_ts
+        f_date = time.strftime("%d %b %Y", time.localtime(f_updated_ts))
         safe_fname = sanitize_github_asset_name(fname)
         dl_url = meta.get("download_url") or f"https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/{safe_fname}"
         if "releases/download/v1.0.0-assets/" in dl_url:
@@ -709,16 +767,17 @@ def sync_data_js(manifest, phone_pdfs, quiet=False):
         else:
             safe_slug = re.sub(r'[^a-z0-9]', '_', fname.lower()).strip('_')
             uid = f"user-{subj_id[:4]}-{safe_slug[:20]}-{int(time.time()) % 10000:04d}"
+            safe_fname_desc = fname.replace('"', '\\"')
 
             if is_large:
-                desc = f"Uploaded document: {fname}. Comprehensive reference book ({size_disp}) hosted on GitHub Releases for high-speed direct download."
+                desc = f"Uploaded document: {safe_fname_desc}. Comprehensive reference book ({size_disp}) hosted on GitHub Releases for high-speed direct download."
                 pages_disp = pages_count if pages_count else "Textbook"
                 large_meta = """,
     isLargeFile: true,
     storage: "github-release"
 """
             else:
-                desc = f"Uploaded document: {fname}. Organized under {code}."
+                desc = f"Uploaded document: {safe_fname_desc}. Organized under {code}."
                 pages_disp = pages_count if pages_count else "Document"
                 large_meta = ""
 
@@ -785,8 +844,38 @@ def sync_data_js(manifest, phone_pdfs, quiet=False):
         with open(DATA_FILE, "w", encoding="utf-8") as f:
             f.write(new_content)
         print("✔ Synced js/data.js with active resources.")
+        return True
     elif not quiet:
         print("✔ js/data.js is already up-to-date.")
+    return False
+
+def load_touched_files():
+    touched = set()
+    touched_path = os.getenv("MBBS_TOUCHED_FILES_FILE", "").strip()
+    if touched_path and os.path.exists(touched_path):
+        try:
+            with open(touched_path, "r", encoding="utf-8") as f:
+                for line in f:
+                    name = line.strip()
+                    if name:
+                        touched.add(name)
+                        touched.add(normalize_key(name))
+        except Exception:
+            pass
+    return touched
+
+def write_status_file(uploaded, skipped, failed, data_changed):
+    status_path = os.getenv("MBBS_MIGRATE_STATUS_FILE", "").strip()
+    if not status_path:
+        return
+    try:
+        with open(status_path, "w", encoding="utf-8") as f:
+            f.write(f"uploaded={uploaded}\n")
+            f.write(f"skipped={skipped}\n")
+            f.write(f"failed={failed}\n")
+            f.write(f"data_changed={1 if data_changed else 0}\n")
+    except Exception:
+        pass
 
 def main():
     quiet = "-q" in sys.argv or "--quiet" in sys.argv
@@ -799,6 +888,7 @@ def main():
     # 1. Load manifest & discover phone PDFs
     manifest = load_manifest()
     phone_pdfs = collect_phone_pdfs()
+    touched_files = load_touched_files()
     if not quiet:
         print(f"📋 Found {len(phone_pdfs)} PDF document(s) on phone.")
 
@@ -807,49 +897,75 @@ def main():
         if v.get("url") and v.get("status") != "pending_upload"
     }
 
-    # Check if any phone PDFs are missing from manifest OR have changed size
+    # Check if any phone PDFs are missing from manifest, changed size, or were newly placed in root
     missing_from_manifest = []
     for fn, fp in phone_pdfs.items():
         base_norm = normalize_key(fn)
-        meta = manifest.get(fn) or manifest.get(base_norm)
+        _, meta = find_manifest_entry(manifest, fn)
         if not meta or not meta.get("url") or meta.get("status") == "pending_upload":
             missing_from_manifest.append(fn)
         else:
             curr_size = os.path.getsize(fp) if os.path.exists(fp) else 0
-            if curr_size != meta.get("size"):
+            if curr_size != meta.get("size") or fn in touched_files or base_norm in touched_files:
                 missing_from_manifest.append(fn)
 
     client = None
     if missing_from_manifest or force_refresh:
-        client = steadylink.SteadyLink(api_key=API_KEY)
-        existing_bucket = get_existing_bucket_objects(client, BUCKET_ID)
-        for name, item in existing_bucket.items():
-            if name.lower() in ("clean.pdf", "brachial_plexus_anatomy_notes.pdf"):
-                continue
-            if name not in manifest:
-                manifest[name] = item
-        manifest.pop("clean.pdf", None)
-        manifest.pop("Brachial_Plexus_Anatomy_Notes.pdf", None)
-        save_manifest(manifest)
-        norm_manifest = {
-            normalize_key(k): v for k, v in manifest.items()
-            if v.get("url") and v.get("status") != "pending_upload"
-        }
+        try:
+            client = steadylink.SteadyLink(api_key=API_KEY)
+            existing_bucket = get_existing_bucket_objects(client, BUCKET_ID)
+            for name, item in existing_bucket.items():
+                if name.lower() in ("clean.pdf", "brachial_plexus_anatomy_notes.pdf"):
+                    continue
+                if name not in manifest:
+                    manifest[name] = item
+            manifest.pop("clean.pdf", None)
+            manifest.pop("Brachial_Plexus_Anatomy_Notes.pdf", None)
+            save_manifest(manifest)
+            norm_manifest = {
+                normalize_key(k): v for k, v in manifest.items()
+                if v.get("url") and v.get("status") != "pending_upload"
+            }
+        except Exception as e:
+            print(f"⚠️  Warning syncing bucket index: {e}")
 
     uploaded_count = 0
     skipped_count = 0
+    failed_count = 0
 
     for filename, file_path in phone_pdfs.items():
         base_norm = normalize_key(filename)
         curr_size = os.path.getsize(file_path) if os.path.exists(file_path) else 0
-        existing_meta = manifest.get(filename) or manifest.get(base_norm)
+        m_key, existing_meta = find_manifest_entry(manifest, filename)
+        is_touched = (filename in touched_files) or (base_norm in touched_files)
 
-        if existing_meta and existing_meta.get("url") and existing_meta.get("status") != "pending_upload":
-            if existing_meta.get("size") == curr_size:
-                skipped_count += 1
-                continue
-            else:
-                print(f"🔄 Detected updated/re-compressed document: {filename} (was {format_file_size(existing_meta.get('size', 0))}, now {format_file_size(curr_size)})")
+        needs_upload = False
+        reason = ""
+        if not existing_meta or not existing_meta.get("url") or existing_meta.get("status") == "pending_upload":
+            needs_upload = True
+        elif existing_meta.get("size") != curr_size:
+            needs_upload = True
+            reason = f"🔄 Detected updated/re-compressed document: {filename} (was {format_file_size(existing_meta.get('size', 0))}, now {format_file_size(curr_size)})"
+        elif is_touched:
+            curr_md5 = compute_file_md5(file_path)
+            prev_md5 = existing_meta.get("md5")
+            if not prev_md5 or prev_md5 != curr_md5:
+                needs_upload = True
+                reason = f"🔄 Detected root-uploaded document needing CDN sync: {filename}"
+        elif existing_meta.get("md5"):
+            curr_mtime = int(os.path.getmtime(file_path)) if os.path.exists(file_path) else 0
+            prev_ts = parse_uploaded_ts(existing_meta)
+            if prev_ts > 0 and curr_mtime > prev_ts + 60:
+                if compute_file_md5(file_path) != existing_meta.get("md5"):
+                    needs_upload = True
+                    reason = f"🔄 Detected modified document content: {filename}"
+
+        if not needs_upload:
+            skipped_count += 1
+            continue
+
+        if reason:
+            print(reason)
 
         if client is None:
             client = steadylink.SteadyLink(api_key=API_KEY)
@@ -857,21 +973,30 @@ def main():
         try:
             res = upload_single_pdf_curl(client, file_path, filename)
             if res:
+                if m_key and m_key != filename:
+                    manifest.pop(m_key, None)
                 manifest[filename] = res
                 norm_manifest[base_norm] = res.get("url") if isinstance(res, dict) else res
                 save_manifest(manifest)
                 uploaded_count += 1
+            else:
+                failed_count += 1
+                print(f"❌ Failed to upload {filename}: upload returned no result.")
         except Exception as e:
+            failed_count += 1
             print(f"❌ Error uploading {filename}: {e}")
 
     # 3. Synchronize js/data.js
-    sync_data_js(manifest, phone_pdfs, quiet=quiet)
+    data_changed = sync_data_js(manifest, phone_pdfs, quiet=quiet, touched_files=touched_files)
+    write_status_file(uploaded_count, skipped_count, failed_count, data_changed)
 
-    if not quiet or uploaded_count > 0:
+    if not quiet or uploaded_count > 0 or failed_count > 0:
         print("=" * 65)
         print(f" Migration Status:")
         print(f"   - Newly uploaded: {uploaded_count}")
         print(f"   - Already on CDN: {skipped_count}")
+        if failed_count > 0:
+            print(f"   - Failed uploads: {failed_count}")
         print(f"   - Total managed:  {len(manifest)}")
         print("=" * 65)
 

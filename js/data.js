@@ -12,6 +12,24 @@ const MBBS_RESOURCES = [
   // ==========================================
   // __AUTO_RESOURCES_START__
   {
+    id: "user-anat-anatomy_diagrams-6058",
+    title: "Anatomy Diagrams",
+    subject: "anatomy",
+    category: "diagrams",
+    subcategories: ["diagrams"],
+    code: "Anatomy / Diagrams",
+    description: "Uploaded document: Anatomy Diagrams.pdf. Organized under Anatomy (Diagrams).",
+    tags: ["Anatomy", "Diagrams", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/92fb8c97-2fae-4b6d-aad9-797e7f0acf45",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Anatomy_Diagrams.pdf",
+    fileSize: "4.4 MB",
+    pages: "15 Pages",
+    author: "HarshKumarSaw",
+    date: "30 Nov 2026",
+    updatedAt: 1796050056,
+    year: "1st Year MBBS"
+  },
+  {
     id: "user-phys-physiology_practical-1680",
     title: "Physiology Practical",
     subject: "physiology",
@@ -30,6 +48,24 @@ const MBBS_RESOURCES = [
     year: "1st Year MBBS"
   },
   {
+    id: "user-bioc-biochemistry_practical-2198",
+    title: "Biochemistry Practical",
+    subject: "biochemistry",
+    category: "practicals",
+    subcategories: ["practicals"],
+    code: "Biochemistry / Practicals",
+    description: "Uploaded document: Biochemistry Practical.pdf. Organized under Biochemistry (Practicals).",
+    tags: ["Biochemistry", "Practicals", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/d894b7c2-f8ad-4f63-baab-6548aaabd822",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Biochemistry_Practical.pdf",
+    fileSize: "15.5 MB",
+    pages: "28 Pages",
+    author: "HarshKumarSaw",
+    date: "27 Nov 2026",
+    updatedAt: 1795803413,
+    year: "1st Year MBBS"
+  },
+  {
     id: "user-anat-histology_journal_pd-7781",
     title: "Histology Journal",
     subject: "anatomy",
@@ -43,8 +79,8 @@ const MBBS_RESOURCES = [
     fileSize: "3.7 MB",
     pages: "21 Pages",
     author: "HarshKumarSaw",
-    date: "25 Nov 2026",
-    updatedAt: 1795617738,
+    date: "27 Nov 2026",
+    updatedAt: 1795721401,
     year: "1st Year MBBS"
   },
   {
@@ -62,7 +98,7 @@ const MBBS_RESOURCES = [
     pages: "346 Pages",
     author: "HarshKumarSaw",
     date: "25 Nov 2026",
-    updatedAt: 1795568426,
+    updatedAt: 1795568476,
     year: "1st Year MBBS"
   },
   {
@@ -101,25 +137,7 @@ const MBBS_RESOURCES = [
     pages: "2 Pages",
     author: "HarshKumarSaw",
     date: "20 Nov 2026",
-    updatedAt: 1795166127,
-    year: "1st Year MBBS"
-  },
-  {
-    id: "user-anat-anatomy_diagrams-6058",
-    title: "Anatomy Diagrams",
-    subject: "anatomy",
-    category: "diagrams",
-    subcategories: ["diagrams"],
-    code: "Anatomy / Diagrams",
-    description: "Uploaded document: Anatomy Diagrams.pdf. Organized under Anatomy (Diagrams).",
-    tags: ["Anatomy", "Diagrams", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/92fb8c97-2fae-4b6d-aad9-797e7f0acf45",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Anatomy_Diagrams.pdf",
-    fileSize: "4.4 MB",
-    pages: "15 Pages",
-    author: "HarshKumarSaw",
-    date: "18 Nov 2026",
-    updatedAt: 1795022154,
+    updatedAt: 1795166147,
     year: "1st Year MBBS"
   },
   {
@@ -137,7 +155,7 @@ const MBBS_RESOURCES = [
     pages: "22 Pages",
     author: "HarshKumarSaw",
     date: "18 Nov 2026",
-    updatedAt: 1795011474,
+    updatedAt: 1795011506,
     year: "1st Year MBBS"
   },
   {
@@ -155,7 +173,7 @@ const MBBS_RESOURCES = [
     pages: "161 Pages",
     author: "HarshKumarSaw",
     date: "14 Nov 2026",
-    updatedAt: 1794673573,
+    updatedAt: 1794673614,
     year: "1st Year MBBS"
   },
   {
@@ -173,7 +191,7 @@ const MBBS_RESOURCES = [
     pages: "83 Pages",
     author: "HarshKumarSaw",
     date: "14 Nov 2026",
-    updatedAt: 1794645620,
+    updatedAt: 1794645688,
     year: "1st Year MBBS"
   },
   {
@@ -191,7 +209,7 @@ const MBBS_RESOURCES = [
     pages: "3 Pages",
     author: "HarshKumarSaw",
     date: "12 Nov 2026",
-    updatedAt: 1794504417,
+    updatedAt: 1794504463,
     year: "1st Year MBBS"
   },
   {
@@ -209,7 +227,7 @@ const MBBS_RESOURCES = [
     pages: "74 Pages",
     author: "HarshKumarSaw",
     date: "12 Nov 2026",
-    updatedAt: 1794490046,
+    updatedAt: 1794492336,
     year: "1st Year MBBS"
   },
   {
@@ -227,7 +245,7 @@ const MBBS_RESOURCES = [
     pages: "58 Pages",
     author: "HarshKumarSaw",
     date: "12 Nov 2026",
-    updatedAt: 1794490026,
+    updatedAt: 1794492186,
     year: "1st Year MBBS"
   },
   {
@@ -245,7 +263,7 @@ const MBBS_RESOURCES = [
     pages: "67 Pages",
     author: "HarshKumarSaw",
     date: "12 Nov 2026",
-    updatedAt: 1794490006,
+    updatedAt: 1794491272,
     year: "1st Year MBBS"
   },
   {
@@ -263,7 +281,7 @@ const MBBS_RESOURCES = [
     pages: "49 Pages",
     author: "HarshKumarSaw",
     date: "12 Nov 2026",
-    updatedAt: 1794489982,
+    updatedAt: 1794491065,
     year: "1st Year MBBS"
   },
   {
@@ -281,7 +299,7 @@ const MBBS_RESOURCES = [
     pages: "39 Pages",
     author: "HarshKumarSaw",
     date: "12 Nov 2026",
-    updatedAt: 1794489962,
+    updatedAt: 1794490909,
     year: "1st Year MBBS"
   },
   {
@@ -299,7 +317,7 @@ const MBBS_RESOURCES = [
     pages: "45 Pages",
     author: "HarshKumarSaw",
     date: "12 Nov 2026",
-    updatedAt: 1794489944,
+    updatedAt: 1794490764,
     year: "1st Year MBBS"
   },
   {
@@ -317,7 +335,7 @@ const MBBS_RESOURCES = [
     pages: "36 Pages",
     author: "HarshKumarSaw",
     date: "12 Nov 2026",
-    updatedAt: 1794489926,
+    updatedAt: 1794490593,
     year: "1st Year MBBS"
   },
   {
@@ -335,7 +353,7 @@ const MBBS_RESOURCES = [
     pages: "31 Pages",
     author: "HarshKumarSaw",
     date: "12 Nov 2026",
-    updatedAt: 1794489912,
+    updatedAt: 1794490525,
     year: "1st Year MBBS"
   },
   {
@@ -353,7 +371,7 @@ const MBBS_RESOURCES = [
     pages: "27 Pages",
     author: "HarshKumarSaw",
     date: "12 Nov 2026",
-    updatedAt: 1794489899,
+    updatedAt: 1794490131,
     year: "1st Year MBBS"
   },
   {
@@ -392,7 +410,7 @@ const MBBS_RESOURCES = [
     pages: "14 Pages",
     author: "HarshKumarSaw",
     date: "11 Nov 2026",
-    updatedAt: 1794420037,
+    updatedAt: 1794420060,
     year: "1st Year MBBS"
   },
   {
@@ -410,7 +428,7 @@ const MBBS_RESOURCES = [
     pages: "41 Pages",
     author: "HarshKumarSaw",
     date: "11 Nov 2026",
-    updatedAt: 1794335738,
+    updatedAt: 1794336387,
     year: "1st Year MBBS"
   },
   {
@@ -428,7 +446,25 @@ const MBBS_RESOURCES = [
     pages: "49 Pages",
     author: "HarshKumarSaw",
     date: "11 Nov 2026",
-    updatedAt: 1794335735,
+    updatedAt: 1794336377,
+    year: "1st Year MBBS"
+  },
+  {
+    id: "user-anat-anatomy_muhs_pyq_by_-6388",
+    title: "Anatomy Muhs Pyq By Bakhtiyar",
+    subject: "anatomy",
+    category: "pyq",
+    subcategories: ["other"],
+    code: "Anatomy / Other",
+    description: "Uploaded document: ANATOMY_MUHS_PYQ_By_BAKHTIYAR.pdf. Organized under Anatomy (Other).",
+    tags: ["Anatomy", "PYQ", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/83d4a07b-9da6-4498-8337-0516f399390d",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/ANATOMY_MUHS_PYQ_By_BAKHTIYAR.pdf",
+    fileSize: "228 KB",
+    pages: "42 Pages",
+    author: "HarshKumarSaw",
+    date: "11 Nov 2026",
+    updatedAt: 1794335749,
     year: "1st Year MBBS"
   },
   {
@@ -495,21 +531,57 @@ const MBBS_RESOURCES = [
 
   },
   {
-    id: "user-anat-anatomy_muhs_pyq_by_-6388",
-    title: "Anatomy Muhs Pyq By Bakhtiyar",
+    id: "user-anat-general_anat_johari_paid-4418",
+    title: "General Anat Johari Paid",
     subject: "anatomy",
-    category: "pyq",
-    subcategories: ["other"],
-    code: "Anatomy / Other",
-    description: "Uploaded document: ANATOMY_MUHS_PYQ_By_BAKHTIYAR.pdf. Organized under Anatomy (Other).",
-    tags: ["Anatomy", "PYQ", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/83d4a07b-9da6-4498-8337-0516f399390d",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/ANATOMY_MUHS_PYQ_By_BAKHTIYAR.pdf",
-    fileSize: "228 KB",
-    pages: "42 Pages",
+    category: "general_anatomy",
+    subcategories: ["general_anatomy"],
+    code: "Anatomy / General Anatomy",
+    description: "Uploaded document: general anat johari paid .pdf. Organized under Anatomy (Notes).",
+    tags: ["Anatomy", "General Anatomy", "Johari", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/95c4a8fc-2532-4f09-86fa-1c4cc23153e6",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/general_anat_johari_paid_.pdf",
+    fileSize: "1.4 MB",
+    pages: "8 Pages",
     author: "HarshKumarSaw",
     date: "11 Nov 2026",
-    updatedAt: 1794335643,
+    updatedAt: 1794335614,
+    year: "1st Year MBBS"
+  },
+  {
+    id: "user-anat-lower_limb_johari_paid-4360",
+    title: "Lower Limb Johari Paid",
+    subject: "anatomy",
+    category: "notes",
+    subcategories: ["notes", "johari"],
+    code: "Anatomy / Notes / Johari",
+    description: "Uploaded document: lower limb johari paid .pdf. Organized under Anatomy (Notes).",
+    tags: ["Anatomy", "Notes", "Johari", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/b064981e-90cb-4fae-a8cb-2279d2eb4e94",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/lower_limb_johari_paid_.pdf",
+    fileSize: "3.6 MB",
+    pages: "36 Pages",
+    author: "HarshKumarSaw",
+    date: "10 Nov 2026",
+    updatedAt: 1794335399,
+    year: "1st Year MBBS"
+  },
+  {
+    id: "user-anat-head_and_neck_johari_paid-4383",
+    title: "Head And Neck Johari Paid",
+    subject: "anatomy",
+    category: "notes",
+    subcategories: ["notes", "johari"],
+    code: "Anatomy / Notes / Johari",
+    description: "Uploaded document: head and neck johari paid.pdf. Organized under Anatomy (Notes).",
+    tags: ["Anatomy", "Notes", "Johari", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/87755371-aedc-4313-a655-dd2445942173",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/head_and_neck_johari_paid.pdf",
+    fileSize: "3.8 MB",
+    pages: "59 Pages",
+    author: "HarshKumarSaw",
+    date: "10 Nov 2026",
+    updatedAt: 1794335365,
     year: "1st Year MBBS"
   },
   {
@@ -528,24 +600,6 @@ const MBBS_RESOURCES = [
     author: "HarshKumarSaw",
     date: "10 Nov 2026",
     updatedAt: 1794334747,
-    year: "1st Year MBBS"
-  },
-  {
-    id: "user-anat-general_anat_johari_paid-4418",
-    title: "General Anat Johari Paid",
-    subject: "anatomy",
-    category: "general_anatomy",
-    subcategories: ["general_anatomy"],
-    code: "Anatomy / General Anatomy",
-    description: "Uploaded document: general anat johari paid .pdf. Organized under Anatomy (Notes).",
-    tags: ["Anatomy", "General Anatomy", "Johari", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/95c4a8fc-2532-4f09-86fa-1c4cc23153e6",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/general_anat_johari_paid_.pdf",
-    fileSize: "1.4 MB",
-    pages: "8 Pages",
-    author: "HarshKumarSaw",
-    date: "10 Nov 2026",
-    updatedAt: 1794334739,
     year: "1st Year MBBS"
   },
   {
@@ -657,42 +711,6 @@ const MBBS_RESOURCES = [
     author: "HarshKumarSaw",
     date: "10 Nov 2026",
     updatedAt: 1794334690,
-    year: "1st Year MBBS"
-  },
-  {
-    id: "user-anat-lower_limb_johari_paid-4360",
-    title: "Lower Limb Johari Paid",
-    subject: "anatomy",
-    category: "notes",
-    subcategories: ["notes", "johari"],
-    code: "Anatomy / Notes / Johari",
-    description: "Uploaded document: lower limb johari paid .pdf. Organized under Anatomy (Notes).",
-    tags: ["Anatomy", "Notes", "Johari", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/b064981e-90cb-4fae-a8cb-2279d2eb4e94",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/lower_limb_johari_paid_.pdf",
-    fileSize: "3.6 MB",
-    pages: "36 Pages",
-    author: "HarshKumarSaw",
-    date: "10 Nov 2026",
-    updatedAt: 1794334679,
-    year: "1st Year MBBS"
-  },
-  {
-    id: "user-anat-head_and_neck_johari_paid-4383",
-    title: "Head And Neck Johari Paid",
-    subject: "anatomy",
-    category: "notes",
-    subcategories: ["notes", "johari"],
-    code: "Anatomy / Notes / Johari",
-    description: "Uploaded document: head and neck johari paid.pdf. Organized under Anatomy (Notes).",
-    tags: ["Anatomy", "Notes", "Johari", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/87755371-aedc-4313-a655-dd2445942173",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/head_and_neck_johari_paid.pdf",
-    fileSize: "3.8 MB",
-    pages: "59 Pages",
-    author: "HarshKumarSaw",
-    date: "10 Nov 2026",
-    updatedAt: 1794334670,
     year: "1st Year MBBS"
   },
   {
@@ -906,6 +924,60 @@ const MBBS_RESOURCES = [
 
   },
   {
+    id: "user-bioc-biochemistry_u_satya-8447",
+    title: "Biochemistry U Satyanaryan 4Th Edition",
+    subject: "biochemistry",
+    category: "books",
+    subcategories: ["books"],
+    code: "Biochemistry / Books",
+    description: "Uploaded document: Biochemistry-U-Satyanaryan-4th-Edition.pdf. Organized under Biochemistry (Books).",
+    tags: ["Biochemistry", "Books", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/133fd566-0631-4338-857c-8072fc9cadd7",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Biochemistry-U-Satyanaryan-4th-Edition.pdf",
+    fileSize: "7.8 MB",
+    pages: "809 Pages",
+    author: "HarshKumarSaw",
+    date: "10 Nov 2026",
+    updatedAt: 1794298217,
+    year: "1st Year MBBS"
+  },
+  {
+    id: "user-anat-cunningham_s_manual_-8446",
+    title: "Cunningham’S Manual Of Practical Anatomy Volume 3",
+    subject: "anatomy",
+    category: "books",
+    subcategories: ["books"],
+    code: "Anatomy / Books",
+    description: "Uploaded document: CUNNINGHAM’S MANUAL OF PRACTICAL ANATOMY Volume-3.pdf. Organized under Anatomy (Practicals).",
+    tags: ["Anatomy", "Books", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/a5955aef-d916-43e5-97b1-d615f9400de8",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/CUNNINGHAM.S_MANUAL_OF_PRACTICAL_ANATOMY_Volume-3.pdf",
+    fileSize: "17.6 MB",
+    pages: "433 Pages",
+    author: "HarshKumarSaw",
+    date: "10 Nov 2026",
+    updatedAt: 1794298162,
+    year: "1st Year MBBS"
+  },
+  {
+    id: "user-anat-cunningham_s_manual_-8445",
+    title: "Cunningham’S Manual Of Practical Anatomy Volume 2",
+    subject: "anatomy",
+    category: "books",
+    subcategories: ["books"],
+    code: "Anatomy / Books",
+    description: "Uploaded document: CUNNINGHAM’S MANUAL OF PRACTICAL ANATOMY Volume-2.pdf. Organized under Anatomy (Practicals).",
+    tags: ["Anatomy", "Books", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/026eb629-ae89-4187-88de-6241211ee528",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/CUNNINGHAM.S_MANUAL_OF_PRACTICAL_ANATOMY_Volume-2.pdf",
+    fileSize: "20.2 MB",
+    pages: "339 Pages",
+    author: "HarshKumarSaw",
+    date: "10 Nov 2026",
+    updatedAt: 1794298096,
+    year: "1st Year MBBS"
+  },
+  {
     id: "user-bioc-dm_vasudevan_textboo-8448",
     title: "Dm Vasudevan Textbook Of Biochemistry , 6Th Ed",
     subject: "biochemistry",
@@ -925,60 +997,6 @@ const MBBS_RESOURCES = [
     isLargeFile: true,
     storage: "github-release"
 
-  },
-  {
-    id: "user-bioc-biochemistry_u_satya-8447",
-    title: "Biochemistry U Satyanaryan 4Th Edition",
-    subject: "biochemistry",
-    category: "books",
-    subcategories: ["books"],
-    code: "Biochemistry / Books",
-    description: "Uploaded document: Biochemistry-U-Satyanaryan-4th-Edition.pdf. Organized under Biochemistry (Books).",
-    tags: ["Biochemistry", "Books", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/133fd566-0631-4338-857c-8072fc9cadd7",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Biochemistry-U-Satyanaryan-4th-Edition.pdf",
-    fileSize: "7.8 MB",
-    pages: "809 Pages",
-    author: "HarshKumarSaw",
-    date: "10 Nov 2026",
-    updatedAt: 1794296290,
-    year: "1st Year MBBS"
-  },
-  {
-    id: "user-anat-cunningham_s_manual_-8446",
-    title: "Cunningham’S Manual Of Practical Anatomy Volume 3",
-    subject: "anatomy",
-    category: "books",
-    subcategories: ["books"],
-    code: "Anatomy / Books",
-    description: "Uploaded document: CUNNINGHAM’S MANUAL OF PRACTICAL ANATOMY Volume-3.pdf. Organized under Anatomy (Practicals).",
-    tags: ["Anatomy", "Books", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/a5955aef-d916-43e5-97b1-d615f9400de8",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/CUNNINGHAM.S_MANUAL_OF_PRACTICAL_ANATOMY_Volume-3.pdf",
-    fileSize: "17.6 MB",
-    pages: "433 Pages",
-    author: "HarshKumarSaw",
-    date: "10 Nov 2026",
-    updatedAt: 1794296242,
-    year: "1st Year MBBS"
-  },
-  {
-    id: "user-anat-cunningham_s_manual_-8445",
-    title: "Cunningham’S Manual Of Practical Anatomy Volume 2",
-    subject: "anatomy",
-    category: "books",
-    subcategories: ["books"],
-    code: "Anatomy / Books",
-    description: "Uploaded document: CUNNINGHAM’S MANUAL OF PRACTICAL ANATOMY Volume-2.pdf. Organized under Anatomy (Practicals).",
-    tags: ["Anatomy", "Books", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/026eb629-ae89-4187-88de-6241211ee528",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/CUNNINGHAM.S_MANUAL_OF_PRACTICAL_ANATOMY_Volume-2.pdf",
-    fileSize: "20.2 MB",
-    pages: "339 Pages",
-    author: "HarshKumarSaw",
-    date: "10 Nov 2026",
-    updatedAt: 1794296080,
-    year: "1st Year MBBS"
   },
   {
     id: "user-anat-cunningham_s_manual_-8445",
@@ -1139,7 +1157,7 @@ const MBBS_RESOURCES = [
     pages: "49 Pages",
     author: "HarshKumarSaw",
     date: "09 Nov 2026",
-    updatedAt: 1794224461,
+    updatedAt: 1794224504,
     year: "1st Year MBBS"
   },
   {
@@ -1163,6 +1181,60 @@ const MBBS_RESOURCES = [
     storage: "github-release"
   },
   {
+    id: "user-phys-physiology_project-1680",
+    title: "Physiology Project",
+    subject: "physiology",
+    category: "project",
+    subcategories: ["project"],
+    code: "Physiology / Project",
+    description: "Uploaded document: Physiology Project.pdf. Organized under Physiology (Project).",
+    tags: ["Physiology", "Project", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/bb2f5834-ee25-4518-a0f8-e5cd111e87ca",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Physiology_Project.pdf",
+    fileSize: "1.6 MB",
+    pages: "12 Pages",
+    author: "HarshKumarSaw",
+    date: "09 Nov 2026",
+    updatedAt: 1794221102,
+    year: "1st Year MBBS"
+  },
+  {
+    id: "user-anat-histology-1516",
+    title: "Histology",
+    subject: "anatomy",
+    category: "histology",
+    subcategories: ["histology"],
+    code: "Anatomy / Histology",
+    description: "Uploaded document: Histology.pdf. Organized under Anatomy (Histology).",
+    tags: ["Anatomy", "Histology", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/622c0d91-dcb4-4d3b-9f40-6f3c2000eb79",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Histology.pdf",
+    fileSize: "919 KB",
+    pages: "7 Pages",
+    author: "HarshKumarSaw",
+    date: "09 Nov 2026",
+    updatedAt: 1794221050,
+    year: "1st Year MBBS"
+  },
+  {
+    id: "user-anat-reasoning_-_upper_limb_anatomy_-_johari_mbbs-4082",
+    title: "Reasoning Upper Limb Anatomy Johari Mbbs",
+    subject: "anatomy",
+    category: "other",
+    subcategories: ["other"],
+    code: "Anatomy / Other",
+    description: "Uploaded document: REASONING - UPPER LIMB ANATOMY - JOHARI MBBS.pdf. Organized under Anatomy (Other).",
+    tags: ["Anatomy", "Johari", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/79821b1f-f2ec-46c7-abd9-19a31dc0c0d3",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/REASONING_-_UPPER_LIMB_ANATOMY_-_JOHARI_MBBS.pdf",
+    fileSize: "2.7 MB",
+    pages: "22 Pages",
+    author: "HarshKumarSaw",
+    date: "09 Nov 2026",
+    updatedAt: 1794221004,
+    year: "1st Year MBBS"
+  },
+  {
     id: "user-anat-anatomy_imp_topics_chapter_wise_-_johari_mbbs-4068",
     title: "Anatomy Imp Topics Chapter Wise Johari Mbbs",
     subject: "anatomy",
@@ -1177,25 +1249,7 @@ const MBBS_RESOURCES = [
     pages: "45 Pages",
     author: "HarshKumarSaw",
     date: "09 Nov 2026",
-    updatedAt: 1794208571,
-    year: "1st Year MBBS"
-  },
-  {
-    id: "user-bioc-biochemistry_practical-2198",
-    title: "Biochemistry Practical",
-    subject: "biochemistry",
-    category: "practicals",
-    subcategories: ["practicals"],
-    code: "Biochemistry / Practicals",
-    description: "Uploaded document: Biochemistry Practical.pdf. Organized under Biochemistry (Practicals).",
-    tags: ["Biochemistry", "Practicals", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/d894b7c2-f8ad-4f63-baab-6548aaabd822",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Biochemistry_Practical.pdf",
-    fileSize: "15.5 MB",
-    pages: "28 Pages",
-    author: "HarshKumarSaw",
-    date: "09 Nov 2026",
-    updatedAt: 1794208440,
+    updatedAt: 1794220953,
     year: "1st Year MBBS"
   },
   {
@@ -1217,24 +1271,6 @@ const MBBS_RESOURCES = [
     year: "1st Year MBBS"
   },
   {
-    id: "user-phys-physiology_project-1680",
-    title: "Physiology Project",
-    subject: "physiology",
-    category: "project",
-    subcategories: ["project"],
-    code: "Physiology / Project",
-    description: "Uploaded document: Physiology Project.pdf. Organized under Physiology (Project).",
-    tags: ["Physiology", "Project", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/bb2f5834-ee25-4518-a0f8-e5cd111e87ca",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Physiology_Project.pdf",
-    fileSize: "1.6 MB",
-    pages: "12 Pages",
-    author: "HarshKumarSaw",
-    date: "09 Nov 2026",
-    updatedAt: 1794208436,
-    year: "1st Year MBBS"
-  },
-  {
     id: "user-phys-ak_jain_physiology_p-8261",
     title: "Ak Jain Physiology",
     subject: "physiology",
@@ -1253,42 +1289,6 @@ const MBBS_RESOURCES = [
     year: "1st Year MBBS",
     isLargeFile: true,
     storage: "github-release"
-  },
-  {
-    id: "user-anat-histology-1516",
-    title: "Histology",
-    subject: "anatomy",
-    category: "histology",
-    subcategories: ["histology"],
-    code: "Anatomy / Histology",
-    description: "Uploaded document: Histology.pdf. Organized under Anatomy (Histology).",
-    tags: ["Anatomy", "Histology", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/622c0d91-dcb4-4d3b-9f40-6f3c2000eb79",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Histology.pdf",
-    fileSize: "919 KB",
-    pages: "7 Pages",
-    author: "HarshKumarSaw",
-    date: "09 Nov 2026",
-    updatedAt: 1794208424,
-    year: "1st Year MBBS"
-  },
-  {
-    id: "user-anat-reasoning_-_upper_limb_anatomy_-_johari_mbbs-4082",
-    title: "Reasoning Upper Limb Anatomy Johari Mbbs",
-    subject: "anatomy",
-    category: "other",
-    subcategories: ["other"],
-    code: "Anatomy / Other",
-    description: "Uploaded document: REASONING - UPPER LIMB ANATOMY - JOHARI MBBS.pdf. Organized under Anatomy (Other).",
-    tags: ["Anatomy", "Johari", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/79821b1f-f2ec-46c7-abd9-19a31dc0c0d3",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/REASONING_-_UPPER_LIMB_ANATOMY_-_JOHARI_MBBS.pdf",
-    fileSize: "2.7 MB",
-    pages: "22 Pages",
-    author: "HarshKumarSaw",
-    date: "09 Nov 2026",
-    updatedAt: 1794208423,
-    year: "1st Year MBBS"
   },
   // __AUTO_RESOURCES_END__
 

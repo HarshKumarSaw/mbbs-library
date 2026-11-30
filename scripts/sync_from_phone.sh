@@ -976,6 +976,41 @@ optimize_pdf_file() {
 # ==============================================================================
 [ "$ON_STARTUP" -eq 0 ] && echo -e "\n🔍 ${BOLD}[1/5] Auditing phone storage and library structure...${RESET}"
 
+get_effective_ts() {
+    local f="$1"
+    local mtime ctime
+    mtime=$(stat -c %Y "$f" 2>/dev/null || echo 0)
+    ctime=$(stat -c %Z "$f" 2>/dev/null || echo 0)
+    if [ "$ctime" -gt "$mtime" ]; then
+        echo "$ctime"
+    else
+        echo "$mtime"
+    fi
+}
+
+is_in_phone_root() {
+    local f="$1"
+    [ "${f%/*}" = "$PHONE_DIR" ]
+}
+
+get_file_md5() {
+    local f="$1"
+    md5sum "$f" 2>/dev/null | awk '{print $1}' || echo ""
+}
+
+TOUCHED_ROOT_FILES=()
+record_touched_root_file() {
+    local name="$1"
+    [ -n "$name" ] || return 0
+    local existing
+    if [ "${#TOUCHED_ROOT_FILES[@]}" -gt 0 ]; then
+        for existing in "${TOUCHED_ROOT_FILES[@]}"; do
+            [ "$existing" = "$name" ] && return 0
+        done
+    fi
+    TOUCHED_ROOT_FILES+=("$name")
+}
+
 ALL_PHONE_FILES=()
 while IFS= read -r -d '' f; do
     ALL_PHONE_FILES+=("$f")
@@ -1007,16 +1042,35 @@ for file in "${ALL_PHONE_FILES[@]}"; do
         if [ -f "$target_path" ] && [ "$file" != "$target_path" ]; then
             file_mtime=$(stat -c %Y "$file" 2>/dev/null || echo 0)
             target_mtime=$(stat -c %Y "$target_path" 2>/dev/null || echo 0)
+            file_eff=$(get_effective_ts "$file")
+            target_eff=$(get_effective_ts "$target_path")
 
+            take_new=0
             if [ "$file_mtime" -ge "$target_mtime" ]; then
+                take_new=1
+            elif is_in_phone_root "$file" && [ "$file_eff" -ge "$target_eff" ]; then
+                take_new=1
+            fi
+
+            if [ "$take_new" -eq 1 ]; then
                 mv -f "$file" "$target_path"
+                touch "$target_path" 2>/dev/null || true
                 DEDUP_SUMMARY+=("Updated $canonical_name (kept newer version, replaced $base_name)")
+                is_in_phone_root "$file" && record_touched_root_file "$canonical_name"
             else
                 rm -f "$file"
                 DEDUP_SUMMARY+=("Removed older duplicate $base_name (kept $canonical_name)")
             fi
         else
+            local_from_root=0
+            is_in_phone_root "$file" && local_from_root=1
             mv "$file" "$target_path"
+            if [ "$local_from_root" -eq 1 ]; then
+                f_mt=$(stat -c %Y "$target_path" 2>/dev/null || echo 0)
+                f_ct=$(stat -c %Z "$target_path" 2>/dev/null || echo 0)
+                [ "$f_mt" -lt $((f_ct - 60)) ] && touch "$target_path" 2>/dev/null || true
+                record_touched_root_file "$canonical_name"
+            fi
             DEDUP_SUMMARY+=("Renamed $base_name ➔ $canonical_name")
         fi
     fi
@@ -1079,23 +1133,46 @@ for file in "${ALL_PHONE_FILES[@]}"; do
         fi
         mkdir -p "${target_dest%/*}"
 
+        has_root_inst=0
+        root_inst_file=""
+        for inst in "${matching_instances[@]}"; do
+            if is_in_phone_root "$inst"; then
+                has_root_inst=1
+                root_inst_file="$inst"
+                break
+            fi
+        done
+
         best_file=""
+        best_eff=-1
         best_mtime=-1
         best_size=0
 
         for inst in "${matching_instances[@]}"; do
             [ -f "$inst" ] || continue
             mtime=$(stat -c %Y "$inst" 2>/dev/null || echo 0)
+            eff_ts=$(get_effective_ts "$inst")
             fsize=$(stat -c %s "$inst" 2>/dev/null || echo 0)
-            if [ "$mtime" -gt "$best_mtime" ]; then
+            if [ "$eff_ts" -gt "$best_eff" ]; then
                 best_file="$inst"
+                best_eff="$eff_ts"
                 best_mtime="$mtime"
                 best_size="$fsize"
-            elif [ "$mtime" -eq "$best_mtime" ]; then
-                if [ "$inst" = "$target_dest" ]; then
+            elif [ "$eff_ts" -eq "$best_eff" ]; then
+                if is_in_phone_root "$inst" && [ -f "$target_dest" ]; then
+                    inst_md5=$(get_file_md5 "$inst")
+                    dest_md5=$(get_file_md5 "$target_dest")
+                    if [ "$inst_md5" != "$dest_md5" ]; then
+                        best_file="$inst"
+                        best_mtime="$mtime"
+                        best_size="$fsize"
+                    fi
+                elif [ "$inst" = "$target_dest" ]; then
                     best_file="$inst"
+                    best_mtime="$mtime"
                 elif [ "$best_file" != "$target_dest" ] && [ "$fsize" -gt "$best_size" ]; then
                     best_file="$inst"
+                    best_mtime="$mtime"
                     best_size="$fsize"
                 fi
             fi
@@ -1103,8 +1180,16 @@ for file in "${ALL_PHONE_FILES[@]}"; do
 
         if [ -n "$best_file" ] && [ "$best_file" != "$target_dest" ]; then
             mv -f "$best_file" "$target_dest"
+            touch "$target_dest" 2>/dev/null || true
             ORGANIZED_COUNT=$((ORGANIZED_COUNT + 1))
             ORGANIZED_SUMMARY+=("$canonical_name ➔ ${target_rel%/*}/")
+            record_touched_root_file "$canonical_name"
+        elif [ "$has_root_inst" -eq 1 ]; then
+            # Root duplicate kept target_dest (e.g. identical bytes); refresh timestamp if root was newly placed
+            root_eff=$(get_effective_ts "$root_inst_file")
+            dest_mtime=$(stat -c %Y "$target_dest" 2>/dev/null || echo 0)
+            [ "$root_eff" -ge "$dest_mtime" ] && touch "$target_dest" 2>/dev/null || true
+            record_touched_root_file "$canonical_name"
         fi
 
         for inst in "${matching_instances[@]}"; do
@@ -1126,18 +1211,23 @@ for file in "${ALL_PHONE_FILES[@]}"; do
         mkdir -p "${target_dest%/*}"
         if [ "$single_file" != "$target_dest" ]; then
             if [ -f "$target_dest" ]; then
-                file_mtime=$(stat -c %Y "$single_file" 2>/dev/null || echo 0)
-                target_mtime=$(stat -c %Y "$target_dest" 2>/dev/null || echo 0)
-                if [ "$file_mtime" -ge "$target_mtime" ]; then
+                file_eff=$(get_effective_ts "$single_file")
+                target_eff=$(get_effective_ts "$target_dest")
+                if [ "$file_eff" -ge "$target_eff" ]; then
                     mv -f "$single_file" "$target_dest"
+                    touch "$target_dest" 2>/dev/null || true
                 else
                     rm -f "$single_file"
                 fi
             else
                 mv "$single_file" "$target_dest"
+                f_mt=$(stat -c %Y "$target_dest" 2>/dev/null || echo 0)
+                f_ct=$(stat -c %Z "$target_dest" 2>/dev/null || echo 0)
+                [ "$f_mt" -lt $((f_ct - 60)) ] && touch "$target_dest" 2>/dev/null || true
             fi
             ORGANIZED_COUNT=$((ORGANIZED_COUNT + 1))
             ORGANIZED_SUMMARY+=("$canonical_name ➔ ${target_rel%/*}/")
+            record_touched_root_file "$canonical_name"
         fi
     fi
 done
@@ -1226,17 +1316,43 @@ fi
 PRE_DATA_COUNT=$(grep -c "id:" "$DATA_FILE" 2>/dev/null || echo 0)
 PRE_DATA_HASH=$(md5sum "$DATA_FILE" 2>/dev/null | awk '{print $1}' || echo "")
 
+TOUCHED_LIST_FILE="$TMP_DIR/mbbs_touched_$$.txt"
+MIGRATE_STATUS_FILE="$TMP_DIR/mbbs_migrate_status_$$.txt"
+rm -f "$TOUCHED_LIST_FILE" "$MIGRATE_STATUS_FILE"
+if [ "${#TOUCHED_ROOT_FILES[@]}" -gt 0 ]; then
+    printf "%s\n" "${TOUCHED_ROOT_FILES[@]}" > "$TOUCHED_LIST_FILE"
+fi
+
 py_args=()
 [ "$ON_STARTUP" -eq 1 ] && py_args+=("-q")
-python3 "$REPO_DIR/scripts/migrate_to_steadylink.py" "${py_args[@]}"
+MBBS_TOUCHED_FILES_FILE="$TOUCHED_LIST_FILE" MBBS_MIGRATE_STATUS_FILE="$MIGRATE_STATUS_FILE" \
+    python3 "$REPO_DIR/scripts/migrate_to_steadylink.py" "${py_args[@]}"
+
+UPLOADED_COUNT=0
+FAILED_UPLOAD_COUNT=0
+DATA_JS_UPDATED=0
+if [ -f "$MIGRATE_STATUS_FILE" ]; then
+    while IFS='=' read -r k v; do
+        case "$k" in
+            uploaded) UPLOADED_COUNT="${v:-0}" ;;
+            failed) FAILED_UPLOAD_COUNT="${v:-0}" ;;
+            data_changed) DATA_JS_UPDATED="${v:-0}" ;;
+        esac
+    done < "$MIGRATE_STATUS_FILE"
+fi
 
 POST_DATA_COUNT=$(grep -c "id:" "$DATA_FILE" 2>/dev/null || echo 0)
 POST_DATA_HASH=$(md5sum "$DATA_FILE" 2>/dev/null | awk '{print $1}' || echo "")
 NEW_RES_COUNT=$((POST_DATA_COUNT - PRE_DATA_COUNT))
 [ "$NEW_RES_COUNT" -lt 0 ] && NEW_RES_COUNT=0
+NEW_FILES_PROCESSED="$UPLOADED_COUNT"
 DATA_CHANGED=0
-if [ "$PRE_DATA_HASH" != "$POST_DATA_HASH" ] || [ "$OPT_COUNT" -gt 0 ] || [ "$NEW_RES_COUNT" -gt 0 ] || [ "$ORGANIZED_COUNT" -gt 0 ]; then
+if [ "$PRE_DATA_HASH" != "$POST_DATA_HASH" ] || [ "$UPLOADED_COUNT" -gt 0 ] || [ "$NEW_RES_COUNT" -gt 0 ] || [ "$DATA_JS_UPDATED" -eq 1 ]; then
     DATA_CHANGED=1
+fi
+
+if [ "$FAILED_UPLOAD_COUNT" -gt 0 ]; then
+    echo -e "${RED}⚠️  [MBBS Library] $FAILED_UPLOAD_COUNT PDF(s) failed to upload to cloud CDN! Run 'mbbs-upload' to retry.${RESET}"
 fi
 
 # Enforce zero local PDF binaries in Git repository
@@ -1269,6 +1385,9 @@ CHANGES=$(git status --porcelain)
 UNPUSHED=$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 0)
 
 if [ -z "$CHANGES" ] && [ "$UNPUSHED" -eq 0 ] && [ "$FORCE_SYNC" -eq 0 ]; then
+    if [ "$FAILED_UPLOAD_COUNT" -gt 0 ]; then
+        exit 1
+    fi
     if [ "$ON_STARTUP" -eq 1 ]; then
         if [ "$ORGANIZED_COUNT" -eq 0 ] && [ "${#DEDUP_SUMMARY[@]}" -eq 0 ] && [ "${#DELETED_SUMMARY[@]}" -eq 0 ] && [ "${#SEED_SUMMARY[@]}" -eq 0 ]; then
             echo -e "${GREEN}📚 MBBS Library:${RESET} in full two-way sync with phone ($TOTAL_OFFLINE_FILES files offline & online)."
@@ -1289,9 +1408,6 @@ if [ -n "$CHANGES" ]; then
     if [ "$NEW_FILES_PROCESSED" -gt 0 ]; then
         echo -e "${BLUE}${BOLD}═══════════════════════════════════════════════════════════${RESET}"
         echo -e "${CYAN}${BOLD}📥 [MBBS Library] Uploading $NEW_FILES_PROCESSED new/updated file(s) to website!${RESET}"
-        for item in "${PROCESSED_NAMES[@]}"; do
-            echo -e "   ${GREEN}➜${RESET} $item"
-        done
         echo -e "${BLUE}───────────────────────────────────────────────────────────${RESET}"
     fi
 
@@ -1308,6 +1424,8 @@ if [ -n "$CHANGES" ]; then
     [ "${#DELETED_SUMMARY[@]}" -gt 0 ] && COMMIT_PARTS+=("synced ${#DELETED_SUMMARY[@]} deletion(s)")
     [ "$ORGANIZED_COUNT" -gt 0 ] && COMMIT_PARTS+=("organized $ORGANIZED_COUNT file(s)")
     [ "$OPT_COUNT" -gt 0 ] && COMMIT_PARTS+=("optimized $OPT_COUNT new PDF(s)")
+    [ "$UPLOADED_COUNT" -gt 0 ] && COMMIT_PARTS+=("uploaded $UPLOADED_COUNT PDF(s) to CDN")
+    [ "$DATA_CHANGED" -eq 1 ] && [ "$UPLOADED_COUNT" -eq 0 ] && COMMIT_PARTS+=("updated website catalog")
     [ "$TIMETABLE_UPDATED" -eq 1 ] && COMMIT_PARTS+=("auto-synced college timetable")
 
     COMMIT_MSG="feat(sync): $(IFS=', '; echo "${COMMIT_PARTS[*]}")"
