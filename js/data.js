@@ -26,7 +26,7 @@ const MBBS_RESOURCES = [
     pages: "62 Pages",
     author: "HarshKumarSaw",
     date: "30 Nov 2026",
-    updatedAt: 1796041903,
+    updatedAt: 1796048818,
     year: "1st Year MBBS"
   },
   {
@@ -115,8 +115,8 @@ const MBBS_RESOURCES = [
     tags: ["Anatomy", "Diagrams", "Mobile Upload"],
     fileUrl: "https://cdn.steadylink.io/a/92fb8c97-2fae-4b6d-aad9-797e7f0acf45",
     downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Anatomy_Diagrams.pdf",
-    fileSize: "1.4 MB",
-    pages: "14 Pages",
+    fileSize: "4.4 MB",
+    pages: "15 Pages",
     author: "HarshKumarSaw",
     date: "18 Nov 2026",
     updatedAt: 1795022154,
