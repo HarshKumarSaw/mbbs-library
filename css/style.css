@@ -6773,8 +6773,14 @@ body.notif-center-open {
 }
 
 .kesh-paywall-ack-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  box-sizing: border-box;
+  text-decoration: none;
   width: 100%;
-  padding: 0.8rem 1.25rem;
+  padding: 0.85rem 1.25rem;
   border: none;
   border-radius: 12px;
   background: var(--primary-navy, #151B2B);
@@ -6787,6 +6793,20 @@ body.notif-center-open {
 
 .kesh-paywall-ack-btn:hover {
   background: var(--primary-navy-hover, #222B42);
+}
+
+.kesh-paywall-upi-meta {
+  margin: 0.7rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted, #5A6578);
+}
+
+.kesh-paywall-upi-meta code {
+  font-weight: 700;
+  color: var(--text-headline, #151B2B);
+  background: var(--canvas-subtle, #F3EFEA);
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
 }
 
 /* ==========================================================================

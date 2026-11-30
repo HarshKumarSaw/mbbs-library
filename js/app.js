@@ -183,8 +183,23 @@
     targetId: "user-phys-physiology_practical-1680",
     startUpdatedAtSec: 1796026010, // 30 Nov 2026 upload timestamp in js/data.js
     durationMs: 2 * 24 * 60 * 60 * 1000, // 2 days (48 hours)
-    fixedExpiresAt: null // Optional ISO timestamp override, e.g. "2026-12-02T18:00:00+05:30"
+    fixedExpiresAt: null, // Optional ISO timestamp override, e.g. "2026-12-02T18:00:00+05:30"
+    upiId: "harshsaw01@okicici",
+    payeeName: "Harsh Kumar Saw",
+    amountINR: 1000
   };
+
+  function buildKeshPaywallUpiUrl(item) {
+    const params = new URLSearchParams({
+      pa: KESH_PAYWALL_CONFIG.upiId,
+      pn: KESH_PAYWALL_CONFIG.payeeName,
+      am: String(KESH_PAYWALL_CONFIG.amountINR),
+      cu: "INR",
+      tn: `${(item && item.title) || "Physiology Practical PDF"} - Order of Kesh Sir`
+    });
+    // Use %20 instead of + and keep @ unencoded in pa= for maximum UPI app compatibility
+    return `upi://pay?${params.toString().replace(/\+/g, "%20").replace(/%40/g, "@")}`;
+  }
 
   function getKeshPaywallExpiryMs(item) {
     if (KESH_PAYWALL_CONFIG.fixedExpiresAt) {
@@ -232,7 +247,8 @@
           <h3 class="kesh-paywall-doc-title" id="kesh-paywall-title"></h3>
           <p class="kesh-paywall-message">By the order of Kesh Sir, you need to pay <strong>₹1,000</strong> to access this specific PDF.</p>
           <p class="kesh-paywall-expiry" id="kesh-paywall-expiry"></p>
-          <button type="button" class="kesh-paywall-ack-btn">Okay, Got It</button>
+          <a class="kesh-paywall-ack-btn" id="kesh-paywall-upi-btn" href="#">Pay ₹1,000 via UPI</a>
+          <p class="kesh-paywall-upi-meta">UPI ID: <code id="kesh-paywall-upi-id"></code></p>
         </div>
       `;
       document.body.appendChild(overlay);
@@ -241,7 +257,6 @@
         if (e.target === overlay) closeKeshPaywallModal();
       });
       overlay.querySelector(".kesh-paywall-close").addEventListener("click", closeKeshPaywallModal);
-      overlay.querySelector(".kesh-paywall-ack-btn").addEventListener("click", closeKeshPaywallModal);
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && overlay.classList.contains("open")) {
           closeKeshPaywallModal();
@@ -251,7 +266,11 @@
 
     const titleEl = overlay.querySelector("#kesh-paywall-title");
     const expiryEl = overlay.querySelector("#kesh-paywall-expiry");
+    const upiBtn = overlay.querySelector("#kesh-paywall-upi-btn");
+    const upiIdEl = overlay.querySelector("#kesh-paywall-upi-id");
     if (titleEl) titleEl.textContent = item.title || "Physiology Practical PDF";
+    if (upiBtn) upiBtn.setAttribute("href", buildKeshPaywallUpiUrl(item));
+    if (upiIdEl) upiIdEl.textContent = KESH_PAYWALL_CONFIG.upiId;
 
     if (expiryEl) {
       const expiryMs = getKeshPaywallExpiryMs(item);
