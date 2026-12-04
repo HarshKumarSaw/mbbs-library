@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/web-manifest-combined.json",
-  "name": "Harsh's Library – MBBS Study Resources | GMC Jagdalpur",
+  "name": "Harsh's Library",
   "short_name": "Harsh's Library",
-  "description": "Free 1st Year MBBS notes, curriculum materials and live academic timetable for Late Baliram Kashyap Memorial Govt. Medical College (GMC Jagdalpur) curated by Harsh Kumar Saw.",
+  "description": "All contents here have been restricted because of subhransu and sanchit",
   "id": "/mbbs-library/",
   "start_url": "/mbbs-library/",
   "scope": "/mbbs-library/",
@@ -41,56 +41,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "College Timetable",
-      "short_name": "Timetable",
-      "description": "Live daily lecture schedule, dissection hall and practical routines",
-      "url": "/mbbs-library/timetable.html",
-      "icons": [
-        {
-          "src": "/mbbs-library/assets/icons/icon-192x192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Anatomy Department",
-      "short_name": "Anatomy",
-      "description": "Gross anatomy, histology slides, neuroanatomy and embryology notes",
-      "url": "/mbbs-library/anatomy.html",
-      "icons": [
-        {
-          "src": "/mbbs-library/assets/icons/icon-192x192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Physiology Department",
-      "short_name": "Physiology",
-      "description": "Cardiovascular, respiratory, hematology and clinical cases",
-      "url": "/mbbs-library/physiology.html",
-      "icons": [
-        {
-          "src": "/mbbs-library/assets/icons/icon-192x192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Biochemistry Department",
-      "short_name": "Biochemistry",
-      "description": "Metabolic pathways, genetics and clinical enzymology",
-      "url": "/mbbs-library/biochemistry.html",
-      "icons": [
-        {
-          "src": "/mbbs-library/assets/icons/icon-192x192.png",
-          "sizes": "192x192"
-        }
-      ]
     }
   ]
 }

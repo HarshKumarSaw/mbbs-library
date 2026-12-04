@@ -1,36 +1,5 @@
 # Robots.txt for Harsh's Library
-# https://harshkumarsaw.github.io/mbbs-library/
-
-User-agent: Googlebot
-Allow: /
-Allow: /mbbs-library/
-Allow: /mbbs-library/*.html
-Disallow: /mbbs-library/404.html
-Disallow: /404.html
-
-User-agent: Googlebot-Image
-Allow: /
-Allow: /mbbs-library/
+# All contents restricted
 
 User-agent: *
-Allow: /
-Allow: /mbbs-library/
-Allow: /mbbs-library/*.html
-Disallow: /mbbs-library/404.html
-Disallow: /404.html
-
-# Explicitly allow social media preview crawlers
-User-agent: facebookexternalhit
-Allow: /
-
-User-agent: WhatsApp
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: TelegramBot
-Allow: /
-
-Sitemap: https://harshkumarsaw.github.io/mbbs-library/sitemap.xml
-Sitemap: https://harshkumarsaw.github.io/mbbs-library/sitemap.txt
+Disallow: /

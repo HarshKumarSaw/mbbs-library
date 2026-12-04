@@ -9,11 +9,11 @@ if (!self._ONESIGNAL_WORKER_LOADED) {
 }
 
 /**
- * Harsh's Library Service Worker (Closed Mode)
- * Purges previous library caches and serves only the closure notice.
+ * Harsh's Library Service Worker (Restricted Mode)
+ * Purges all previous caches and restricts all access.
  */
 
-const CACHE_NAME = 'harsh-library-closed-v1';
+const CACHE_NAME = 'harsh-library-restricted-v1';
 
 const RELATIVE_ASSETS = [
   '',
@@ -30,6 +30,8 @@ const RELATIVE_ASSETS = [
 const PRECACHE_URLS = RELATIVE_ASSETS.map((asset) => {
   return new URL(asset, self.registration.scope).href;
 });
+
+const ALLOWED_STATIC_RE = /\/(manifest\.(json|webmanifest)|assets\/(fonts|icons)\/[^/]+|favicon(-16x16|-32x32|-48x48|-192x192)?\.(ico|png)|apple-touch-icon\.png|OneSignalSDK(Updater)?Worker\.js|sw\.js)$/i;
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -68,7 +70,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation / HTML requests: Network-First, falling back to cached closure notice
+  // Navigation / HTML requests: Network-First, falling back to cached restriction notice
   if (request.mode === 'navigate' || request.headers.get('accept')?.includes('text/html')) {
     event.respondWith(
       fetch(request)
@@ -90,10 +92,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Fonts / icons / manifest: Cache-First with network fallback
+  // Only allow minimal UI assets (fonts, icons, manifest, worker scripts)
+  if (ALLOWED_STATIC_RE.test(url.pathname)) {
+    event.respondWith(
+      caches.match(request).then((cachedResponse) => {
+        return cachedResponse || fetch(request);
+      })
+    );
+    return;
+  }
+
+  // Block any other same-origin content requests
   event.respondWith(
-    caches.match(request).then((cachedResponse) => {
-      return cachedResponse || fetch(request);
+    new Response('All contents here have been restricted because of subhransu and sanchit', {
+      status: 403,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' }
     })
   );
 });

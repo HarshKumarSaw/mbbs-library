@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/web-manifest-combined.json",
-  "name": "Harsh's Library – MBBS Study Resources",
+  "name": "Harsh's Library",
   "short_name": "Harsh's Library",
-  "description": "A free collection of MBBS study materials, notes, textbooks and PDFs, organised for easy access.",
+  "description": "All contents here have been restricted because of subhransu and sanchit",
   "id": "/mbbs-library/",
   "start_url": "/mbbs-library/",
   "scope": "/mbbs-library/",
@@ -41,44 +41,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Anatomy Department",
-      "short_name": "Anatomy",
-      "description": "Gross anatomy, histology slides, neuroanatomy and embryology notes",
-      "url": "/mbbs-library/anatomy.html",
-      "icons": [
-        {
-          "src": "/mbbs-library/assets/icons/icon-192x192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Physiology Department",
-      "short_name": "Physiology",
-      "description": "Cardiovascular, respiratory, hematology and clinical cases",
-      "url": "/mbbs-library/physiology.html",
-      "icons": [
-        {
-          "src": "/mbbs-library/assets/icons/icon-192x192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Biochemistry Department",
-      "short_name": "Biochemistry",
-      "description": "Metabolic pathways, genetics and clinical enzymology",
-      "url": "/mbbs-library/biochemistry.html",
-      "icons": [
-        {
-          "src": "/mbbs-library/assets/icons/icon-192x192.png",
-          "sizes": "192x192"
-        }
-      ]
     }
   ]
 }
