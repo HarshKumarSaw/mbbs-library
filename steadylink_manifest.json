@@ -1,0 +1,665 @@
+{
+  "Anatomy Diagrams.pdf": {
+    "asset_id": "92fb8c97-2fae-4b6d-aad9-797e7f0acf45",
+    "url": "https://cdn.steadylink.io/a/92fb8c97-2fae-4b6d-aad9-797e7f0acf45",
+    "size": 5179321,
+    "md5": "1a2bb975ea1efd3286e73536dc322b2a",
+    "filename": "Anatomy Diagrams.pdf",
+    "uploaded_at": "2026-12-04 17:27:38 UTC",
+    "uploaded_ts": 1796405258
+  },
+  "python-test.txt": {
+    "asset_id": "9d7bdb3a-4cc2-4e0a-a1e7-1f314688feae",
+    "url": "https://cdn.steadylink.io/a/9d7bdb3a-4cc2-4e0a-a1e7-1f314688feae",
+    "size": 18,
+    "status": "ready"
+  },
+  "test-node.txt": {
+    "asset_id": "f441f262-bc39-4c21-91e8-86d1d424337e",
+    "url": "https://cdn.steadylink.io/a/f441f262-bc39-4c21-91e8-86d1d424337e",
+    "size": 20,
+    "status": "ready"
+  },
+  "Anatomy Notes Johari.pdf": {
+    "asset_id": "gh-release-Anatomy_Notes_Johari.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Anatomy_Notes_Johari.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Anatomy_Notes_Johari.pdf",
+    "size": 54495141,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "General Anatomy Notes Johari.pdf": {
+    "asset_id": "89736d4f-da47-489c-a1ef-cbcaad3233fb",
+    "url": "https://cdn.steadylink.io/a/89736d4f-da47-489c-a1ef-cbcaad3233fb",
+    "size": 10555124,
+    "filename": "General Anatomy Notes Johari.pdf",
+    "uploaded_at": "2026-11-09 10:34:43 UTC"
+  },
+  "upper limb johari paid .pdf": {
+    "asset_id": "2b6bb845-0762-475a-9435-974116c354c6",
+    "url": "https://cdn.steadylink.io/a/2b6bb845-0762-475a-9435-974116c354c6",
+    "size": 4886865,
+    "filename": "upper limb johari paid .pdf",
+    "uploaded_at": "2026-11-09 10:36:22 UTC"
+  },
+  "thorax johari paid .pdf": {
+    "asset_id": "ba1d766b-7345-4cdd-8a8d-f0cf6bb083bf",
+    "url": "https://cdn.steadylink.io/a/ba1d766b-7345-4cdd-8a8d-f0cf6bb083bf",
+    "size": 3723718,
+    "filename": "thorax johari paid .pdf",
+    "uploaded_at": "2026-11-09 10:36:59 UTC"
+  },
+  "lower limb johari paid .pdf": {
+    "asset_id": "b064981e-90cb-4fae-a8cb-2279d2eb4e94",
+    "url": "https://cdn.steadylink.io/a/b064981e-90cb-4fae-a8cb-2279d2eb4e94",
+    "size": 3724579,
+    "filename": "lower limb johari paid .pdf",
+    "uploaded_at": "2026-11-10 18:29:59 UTC"
+  },
+  "head and neck johari paid.pdf": {
+    "asset_id": "87755371-aedc-4313-a655-dd2445942173",
+    "url": "https://cdn.steadylink.io/a/87755371-aedc-4313-a655-dd2445942173",
+    "size": 3954011,
+    "filename": "head and neck johari paid.pdf",
+    "uploaded_at": "2026-11-10 18:29:25 UTC"
+  },
+  "abdomen pelvis johari paid.pdf": {
+    "asset_id": "5116126b-2c85-4d46-aaa8-b02e04aa17b6",
+    "url": "https://cdn.steadylink.io/a/5116126b-2c85-4d46-aaa8-b02e04aa17b6",
+    "size": 5043884,
+    "filename": "abdomen pelvis johari paid.pdf",
+    "uploaded_at": "2026-11-09 10:39:29 UTC"
+  },
+  "embryology johari paid.pdf": {
+    "asset_id": "86e588bd-b08e-485d-8ede-8a13f229f7ff",
+    "url": "https://cdn.steadylink.io/a/86e588bd-b08e-485d-8ede-8a13f229f7ff",
+    "size": 2069493,
+    "filename": "embryology johari paid.pdf",
+    "uploaded_at": "2026-11-09 10:40:22 UTC"
+  },
+  "general anat johari paid .pdf": {
+    "asset_id": "95c4a8fc-2532-4f09-86fa-1c4cc23153e6",
+    "url": "https://cdn.steadylink.io/a/95c4a8fc-2532-4f09-86fa-1c4cc23153e6",
+    "size": 1496412,
+    "filename": "general anat johari paid .pdf",
+    "uploaded_at": "2026-11-10 18:33:34 UTC"
+  },
+  "neuro johari paid .pdf": {
+    "asset_id": "36805bfc-99e4-4d99-b482-26f707f2dcd5",
+    "url": "https://cdn.steadylink.io/a/36805bfc-99e4-4d99-b482-26f707f2dcd5",
+    "size": 1585646,
+    "filename": "neuro johari paid .pdf",
+    "uploaded_at": "2026-11-09 10:42:09 UTC"
+  },
+  "ANATOMY IMP TOPICS CHAPTER WISE - JOHARI MBBS.pdf": {
+    "asset_id": "4fb74d6f-55ac-4188-9e94-9875931c245c",
+    "url": "https://cdn.steadylink.io/a/4fb74d6f-55ac-4188-9e94-9875931c245c",
+    "size": 983500,
+    "filename": "ANATOMY IMP TOPICS CHAPTER WISE - JOHARI MBBS.pdf",
+    "uploaded_at": "2026-11-09 10:42:33 UTC"
+  },
+  "REASONING - UPPER LIMB ANATOMY - JOHARI MBBS.pdf": {
+    "asset_id": "79821b1f-f2ec-46c7-abd9-19a31dc0c0d3",
+    "url": "https://cdn.steadylink.io/a/79821b1f-f2ec-46c7-abd9-19a31dc0c0d3",
+    "size": 2873855,
+    "filename": "REASONING - UPPER LIMB ANATOMY - JOHARI MBBS.pdf",
+    "uploaded_at": "2026-11-09 10:43:24 UTC"
+  },
+  "Histology.pdf": {
+    "asset_id": "622c0d91-dcb4-4d3b-9f40-6f3c2000eb79",
+    "url": "https://cdn.steadylink.io/a/622c0d91-dcb4-4d3b-9f40-6f3c2000eb79",
+    "size": 940746,
+    "filename": "Histology.pdf",
+    "uploaded_at": "2026-11-09 10:44:10 UTC"
+  },
+  "Anatomy SDL.pdf": {
+    "asset_id": "c01d6f67-476f-479d-8dd2-8d4f89dbda44",
+    "url": "https://cdn.steadylink.io/a/c01d6f67-476f-479d-8dd2-8d4f89dbda44",
+    "size": 3680489,
+    "filename": "Anatomy SDL.pdf",
+    "uploaded_at": "2026-11-18 14:18:26 UTC"
+  },
+  "Physiology Project.pdf": {
+    "asset_id": "bb2f5834-ee25-4518-a0f8-e5cd111e87ca",
+    "url": "https://cdn.steadylink.io/a/bb2f5834-ee25-4518-a0f8-e5cd111e87ca",
+    "size": 1712182,
+    "filename": "Physiology Project.pdf",
+    "uploaded_at": "2026-11-09 10:45:02 UTC"
+  },
+  "Physiology Assignment.pdf": {
+    "asset_id": "9ae47c72-150c-4fe3-b959-10b36adcea1b",
+    "url": "https://cdn.steadylink.io/a/9ae47c72-150c-4fe3-b959-10b36adcea1b",
+    "size": 14366158,
+    "filename": "Physiology Assignment.pdf",
+    "uploaded_at": "2026-11-14 08:41:28 UTC"
+  },
+  "Physiology Practical.pdf": {
+    "asset_id": "3aa9201d-5f23-40b6-9389-01c13efa1899",
+    "url": "https://cdn.steadylink.io/a/3aa9201d-5f23-40b6-9389-01c13efa1899",
+    "size": 9077320,
+    "filename": "Physiology Practical.pdf",
+    "uploaded_at": "2026-11-30 12:32:08 UTC"
+  },
+  "Physiology Homework.pdf": {
+    "asset_id": "ba1cfd7a-6008-49c5-aa78-081c440130b7",
+    "url": "https://cdn.steadylink.io/a/ba1cfd7a-6008-49c5-aa78-081c440130b7",
+    "size": 1605882,
+    "filename": "Physiology Homework.pdf",
+    "uploaded_at": "2026-11-08 17:07:05 UTC"
+  },
+  "Biochemistry Practical.pdf": {
+    "asset_id": "d894b7c2-f8ad-4f63-baab-6548aaabd822",
+    "url": "https://cdn.steadylink.io/a/d894b7c2-f8ad-4f63-baab-6548aaabd822",
+    "size": 16243168,
+    "filename": "Biochemistry Practical.pdf",
+    "uploaded_at": "2026-11-27 18:16:53 UTC"
+  },
+  "general_anatomy_johari_mbbs.pdf": {
+    "asset_id": "8353b44c-9fca-415e-b1af-6ab79297240b",
+    "url": "https://cdn.steadylink.io/a/8353b44c-9fca-415e-b1af-6ab79297240b",
+    "size": 11370519,
+    "filename": "general_anatomy_johari_mbbs.pdf",
+    "uploaded_at": "2026-11-08 17:08:52 UTC"
+  },
+  "general_anat_johari_paid.pdf": {
+    "asset_id": "6b49362e-be1b-4c94-b295-4e4ab2a5ac83",
+    "url": "https://cdn.steadylink.io/a/6b49362e-be1b-4c94-b295-4e4ab2a5ac83",
+    "size": 1845900,
+    "filename": "general_anat_johari_paid.pdf",
+    "uploaded_at": "2026-11-08 17:09:10 UTC"
+  },
+  "general_anatomy_johari_mbbs_lectures.pdf": {
+    "asset_id": "7e0a3c95-9e2f-4c30-8d63-c79db6a90e6c",
+    "url": "https://cdn.steadylink.io/a/7e0a3c95-9e2f-4c30-8d63-c79db6a90e6c",
+    "size": 14151490,
+    "filename": "general_anatomy_johari_mbbs_lectures.pdf",
+    "uploaded_at": "2026-11-08 17:11:42 UTC"
+  },
+  "reasoning_-_upper_limb_anatomy_-_johari_mbbs.pdf": {
+    "asset_id": "2826a071-3340-4053-a412-76117a3f7849",
+    "url": "https://cdn.steadylink.io/a/2826a071-3340-4053-a412-76117a3f7849",
+    "size": 6169847,
+    "filename": "reasoning_-_upper_limb_anatomy_-_johari_mbbs.pdf",
+    "uploaded_at": "2026-11-08 17:12:23 UTC"
+  },
+  "bones_johari_mbbs.pdf": {
+    "asset_id": "ee6ca547-6b6d-4481-bb8f-5ace83bf26b7",
+    "url": "https://cdn.steadylink.io/a/ee6ca547-6b6d-4481-bb8f-5ace83bf26b7",
+    "size": 5414633,
+    "filename": "bones_johari_mbbs.pdf",
+    "uploaded_at": "2026-11-08 17:15:36 UTC"
+  },
+  "head_neck_anatomy_johari_mbbs.pdf": {
+    "asset_id": "5a93ec5a-a4e6-46ae-8065-01bd6f2116ad",
+    "url": "https://cdn.steadylink.io/a/5a93ec5a-a4e6-46ae-8065-01bd6f2116ad",
+    "size": 11883566,
+    "filename": "head_neck_anatomy_johari_mbbs.pdf",
+    "uploaded_at": "2026-11-08 17:17:05 UTC"
+  },
+  "lower_limb_anatomy_l_johari_mbbs.pdf": {
+    "asset_id": "c3e6b022-7303-40fd-81a9-dd7db8a8a228",
+    "url": "https://cdn.steadylink.io/a/c3e6b022-7303-40fd-81a9-dd7db8a8a228",
+    "size": 6419268,
+    "filename": "lower_limb_anatomy_l_johari_mbbs.pdf",
+    "uploaded_at": "2026-11-08 17:17:47 UTC"
+  },
+  "thorax_anatomy_l_johari_mbbs.pdf": {
+    "asset_id": "7d4ec265-0c21-4070-b0c2-a7d9c6afe98f",
+    "url": "https://cdn.steadylink.io/a/7d4ec265-0c21-4070-b0c2-a7d9c6afe98f",
+    "size": 5266146,
+    "filename": "thorax_anatomy_l_johari_mbbs.pdf",
+    "uploaded_at": "2026-11-08 17:18:29 UTC"
+  },
+  "AK Jain Physiology Part 1.pdf": {
+    "asset_id": "1656f5cc-ad47-490c-8701-78959d4acad7",
+    "url": "https://cdn.steadylink.io/a/1656f5cc-ad47-490c-8701-78959d4acad7",
+    "size": 33143172,
+    "filename": "AK Jain Physiology Part 1.pdf",
+    "uploaded_at": "2026-11-08 17:44:22 UTC"
+  },
+  "AK Jain Physiology Part 2.pdf": {
+    "asset_id": "f917a431-4f8c-4b2c-a961-5901567b86b1",
+    "url": "https://cdn.steadylink.io/a/f917a431-4f8c-4b2c-a961-5901567b86b1",
+    "size": 35624827,
+    "filename": "AK Jain Physiology Part 2.pdf",
+    "uploaded_at": "2026-11-08 17:45:21 UTC"
+  },
+  "AK Jain Physiology Part 3.pdf": {
+    "asset_id": "29ee2384-4622-4db5-b932-c36c1edd9eae",
+    "url": "https://cdn.steadylink.io/a/29ee2384-4622-4db5-b932-c36c1edd9eae",
+    "size": 38164513,
+    "filename": "AK Jain Physiology Part 3.pdf",
+    "uploaded_at": "2026-11-08 17:50:37 UTC"
+  },
+  "test_download.pdf": {
+    "asset_id": "8006aa37-bac7-4368-ac0c-05c1c6e989c4",
+    "url": "https://cdn.steadylink.io/a/8006aa37-bac7-4368-ac0c-05c1c6e989c4",
+    "size": 10,
+    "status": "ready"
+  },
+  "AK Jain Physiology.pdf": {
+    "asset_id": "gh-release-AK_Jain_Physiology.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/AK_Jain_Physiology.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/AK_Jain_Physiology.pdf",
+    "size": 222364526,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "diFiore Atlas of Histology.pdf": {
+    "asset_id": "gh-release-diFiore_Atlas_of_Histology.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/diFiore_Atlas_of_Histology.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/diFiore_Atlas_of_Histology.pdf",
+    "size": 43258724,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "ak-jain-physiology-practical-manual_compress.pdf": {
+    "asset_id": "3ccb966b-4032-417a-8a81-4c501587e563",
+    "url": "https://cdn.steadylink.io/a/3ccb966b-4032-417a-8a81-4c501587e563",
+    "size": 9017123,
+    "filename": "ak-jain-physiology-practical-manual_compress.pdf",
+    "uploaded_at": "2026-11-09 11:41:44 UTC"
+  },
+  "Physiology Assignment (1).pdf": {
+    "asset_id": "86aa261d-89b5-4d3b-961d-572e96109dbf",
+    "url": "https://cdn.steadylink.io/a/86aa261d-89b5-4d3b-961d-572e96109dbf",
+    "size": 12436848,
+    "filename": "Physiology Assignment (1).pdf",
+    "uploaded_at": "2026-11-13 11:02:15 UTC"
+  },
+  "Biochemistry Notes Jambhulkar 4th Ed.pdf": {
+    "asset_id": "gh-release-Biochemistry_Notes_Jambhulkar_4th_Ed.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Biochemistry_Notes_Jambhulkar_4th_Ed.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Biochemistry_Notes_Jambhulkar_4th_Ed.pdf",
+    "size": 82030881,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "GK Pal Physiology (1st Ed).pdf": {
+    "asset_id": "gh-release-GK_Pal_Physiology_.1st_Ed.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/GK_Pal_Physiology_.1st_Ed.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/GK_Pal_Physiology_.1st_Ed.pdf",
+    "size": 65762326,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "GK Pal Practical Physiology.pdf": {
+    "asset_id": "gh-release-GK_Pal_Practical_Physiology.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/GK_Pal_Practical_Physiology.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/GK_Pal_Practical_Physiology.pdf",
+    "size": 105239136,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "Vol.01_BDC_UL_Thorax_10th_Edition.pdf": {
+    "asset_id": "gh-release-Vol.01_BDC_UL_Thorax_10th_Edition.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Vol.01_BDC_UL_Thorax_10th_Edition.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Vol.01_BDC_UL_Thorax_10th_Edition.pdf",
+    "size": 121453635,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "Vol.02_LL_Abdomen_BDC_10th_Edition.pdf": {
+    "asset_id": "gh-release-Vol.02_LL_Abdomen_BDC_10th_Edition.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Vol.02_LL_Abdomen_BDC_10th_Edition.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Vol.02_LL_Abdomen_BDC_10th_Edition.pdf",
+    "size": 170726937,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "BDC Vol 3 & 4 (10th ed).PDF": {
+    "asset_id": "gh-release-BDC_Vol_3_._4_.10th_ed.PDF",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/BDC_Vol_3_._4_.10th_ed.PDF",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/BDC_Vol_3_._4_.10th_ed.PDF",
+    "size": 51365657,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "Cunningham.s_Manual_of_Practical_Anatomy_Volume_1_Upper_and_lower.pdf": {
+    "asset_id": "6b1a210d-0429-4916-9759-c288b965005f",
+    "url": "https://cdn.steadylink.io/a/6b1a210d-0429-4916-9759-c288b965005f",
+    "size": 10717054,
+    "filename": "Cunningham.s_Manual_of_Practical_Anatomy_Volume_1_Upper_and_lower.pdf",
+    "uploaded_at": "2026-11-10 08:04:05 UTC"
+  },
+  "CUNNINGHAM’S MANUAL OF PRACTICAL ANATOMY Volume-2.pdf": {
+    "asset_id": "026eb629-ae89-4187-88de-6241211ee528",
+    "url": "https://cdn.steadylink.io/a/026eb629-ae89-4187-88de-6241211ee528",
+    "size": 21143050,
+    "filename": "CUNNINGHAM’S MANUAL OF PRACTICAL ANATOMY Volume-2.pdf",
+    "uploaded_at": "2026-11-10 08:08:16 UTC"
+  },
+  "CUNNINGHAM’S MANUAL OF PRACTICAL ANATOMY Volume-3.pdf": {
+    "asset_id": "a5955aef-d916-43e5-97b1-d615f9400de8",
+    "url": "https://cdn.steadylink.io/a/a5955aef-d916-43e5-97b1-d615f9400de8",
+    "size": 18415465,
+    "filename": "CUNNINGHAM’S MANUAL OF PRACTICAL ANATOMY Volume-3.pdf",
+    "uploaded_at": "2026-11-10 08:09:22 UTC"
+  },
+  "Biochemistry-U-Satyanaryan-4th-Edition.pdf": {
+    "asset_id": "133fd566-0631-4338-857c-8072fc9cadd7",
+    "url": "https://cdn.steadylink.io/a/133fd566-0631-4338-857c-8072fc9cadd7",
+    "size": 8133262,
+    "filename": "Biochemistry-U-Satyanaryan-4th-Edition.pdf",
+    "uploaded_at": "2026-11-10 08:10:17 UTC"
+  },
+  "DM Vasudevan Textbook of Biochemistry , 6th Ed.pdf": {
+    "asset_id": "gh-release-DM_Vasudevan_Textbook_of_Biochemistry_._6th_Ed.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/DM_Vasudevan_Textbook_of_Biochemistry_._6th_Ed.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/DM_Vasudevan_Textbook_of_Biochemistry_._6th_Ed.pdf",
+    "size": 26838842,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "Bajrang Thorax Anatomy Notes.pdf": {
+    "asset_id": "f4ffc57b-54fe-445c-b7f2-c00677693171",
+    "url": "https://cdn.steadylink.io/a/f4ffc57b-54fe-445c-b7f2-c00677693171",
+    "size": 215401,
+    "md5": "d275f8450c6f757def87a72621144e8d",
+    "filename": "Bajrang Thorax Anatomy Notes.pdf",
+    "uploaded_at": "2026-12-07 16:48:42 UTC",
+    "uploaded_ts": 1796662122
+  },
+  "Bajrang Upper Limb Anatomy Notes.pdf": {
+    "asset_id": "7e8c519d-f118-43a4-8955-8789c36ba972",
+    "url": "https://cdn.steadylink.io/a/7e8c519d-f118-43a4-8955-8789c36ba972",
+    "size": 262719,
+    "md5": "09bcfd471289d6c749126d24f57b5395",
+    "filename": "Bajrang Upper Limb Anatomy Notes.pdf",
+    "uploaded_at": "2026-12-07 16:48:28 UTC",
+    "uploaded_ts": 1796662108
+  },
+  "Bajrang Lower Limb Anatomy Notes.pdf": {
+    "asset_id": "52988956-9378-4715-b0eb-3eec5da0d308",
+    "url": "https://cdn.steadylink.io/a/52988956-9378-4715-b0eb-3eec5da0d308",
+    "size": 400791,
+    "md5": "75e9165af0fc5a255699d7ab9dc46766",
+    "filename": "Bajrang Lower Limb Anatomy Notes.pdf",
+    "uploaded_at": "2026-12-07 16:48:17 UTC",
+    "uploaded_ts": 1796662097
+  },
+  "Bajrang Abdomen & Pelvis Notes .pdf": {
+    "asset_id": "f8e33190-3bb5-4f93-a236-2d6978fd010b",
+    "url": "https://cdn.steadylink.io/a/f8e33190-3bb5-4f93-a236-2d6978fd010b",
+    "size": 538974,
+    "md5": "970c8df3024038a80ef1ffe03c077e59",
+    "filename": "Bajrang Abdomen & Pelvis Notes .pdf",
+    "uploaded_at": "2026-12-07 16:48:04 UTC",
+    "uploaded_ts": 1796662084
+  },
+  "Yogesh Sontakke - Textbook of Human Embryology (2018, CBS Publishers & Distributors) - libgen.li.pdf": {
+    "asset_id": "gh-release-Yogesh_Sontakke_-_Textbook_of_Human_Embryology_.2018._CBS_Publishers_._Distributors._-_libgen.li.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Yogesh_Sontakke_-_Textbook_of_Human_Embryology_.2018._CBS_Publishers_._Distributors._-_libgen.li.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Yogesh_Sontakke_-_Textbook_of_Human_Embryology_.2018._CBS_Publishers_._Distributors._-_libgen.li.pdf",
+    "size": 168481192,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "Vishram Singh Textbook of Anatomy  Upper Limb and Thorax..pdf": {
+    "asset_id": "gh-release-Vishram_Singh_Textbook_of_Anatomy__Upper_Limb_and_Thorax.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Vishram_Singh_Textbook_of_Anatomy__Upper_Limb_and_Thorax.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Vishram_Singh_Textbook_of_Anatomy__Upper_Limb_and_Thorax.pdf",
+    "size": 47275968,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "Vishram Singh Textbook of Anatomy Vol 2.pdf": {
+    "asset_id": "gh-release-Vishram_Singh_Textbook_of_Anatomy_Vol_2.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Vishram_Singh_Textbook_of_Anatomy_Vol_2.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Vishram_Singh_Textbook_of_Anatomy_Vol_2.pdf",
+    "size": 41099264,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "Vishram Singh Textbook of Anatomy Vol 3.pdf": {
+    "asset_id": "gh-release-Vishram_Singh_Textbook_of_Anatomy_Vol_3.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Vishram_Singh_Textbook_of_Anatomy_Vol_3.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Vishram_Singh_Textbook_of_Anatomy_Vol_3.pdf",
+    "size": 41073949,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "Vishram Singh Embryology 2nd edition.pdf": {
+    "asset_id": "gh-release-Vishram_Singh_Embryology_2nd_edition.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Vishram_Singh_Embryology_2nd_edition.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Vishram_Singh_Embryology_2nd_edition.pdf",
+    "size": 83043835,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "Cunningham’s_Manual_of_Practical_Anatomy_Volume_1_Upper_and_lower.pdf": {
+    "asset_id": "6b1a210d-0429-4916-9759-c288b965005f",
+    "url": "https://cdn.steadylink.io/a/6b1a210d-0429-4916-9759-c288b965005f",
+    "size": 10717054,
+    "status": "ready"
+  },
+  "Guyton and Hall.pdf": {
+    "asset_id": "gh-release-Guyton_and_Hall.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Guyton_and_Hall.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Guyton_and_Hall.pdf",
+    "size": 56734421,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "Complete Anatomy Notes Johari.pdf": {
+    "asset_id": "gh-release-Complete_Anatomy_Notes_Johari.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Complete_Anatomy_Notes_Johari.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Complete_Anatomy_Notes_Johari.pdf",
+    "size": 54495143,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "ANATOMY_MUHS_PYQ_By_BAKHTIYAR.pdf": {
+    "asset_id": "83d4a07b-9da6-4498-8337-0516f399390d",
+    "url": "https://cdn.steadylink.io/a/83d4a07b-9da6-4498-8337-0516f399390d",
+    "size": 233427,
+    "filename": "ANATOMY_MUHS_PYQ_By_BAKHTIYAR.pdf",
+    "uploaded_at": "2026-11-10 18:35:49 UTC"
+  },
+  "Inderbir Singh s Textbook of HUMAN HISTOLOGY 8th edition.pdf": {
+    "asset_id": "gh-release-Inderbir_Singh_s_Textbook_of_HUMAN_HISTOLOGY_8th_edition.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Inderbir_Singh_s_Textbook_of_HUMAN_HISTOLOGY_8th_edition.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Inderbir_Singh_s_Textbook_of_HUMAN_HISTOLOGY_8th_edition.pdf",
+    "size": 27280429,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "Netter's Atlas of Human Anatomy 7ed.pdf": {
+    "asset_id": "gh-release-Netter.s_Atlas_of_Human_Anatomy_7ed.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Netter.s_Atlas_of_Human_Anatomy_7ed.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Netter.s_Atlas_of_Human_Anatomy_7ed.pdf",
+    "size": 117019021,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "Inderbir Singh Human Embryology 1st MBBS Notes official .pdf": {
+    "asset_id": "gh-release-Inderbir_Singh_Human_Embryology_1st_MBBS_Notes_official_.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Inderbir_Singh_Human_Embryology_1st_MBBS_Notes_official_.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Inderbir_Singh_Human_Embryology_1st_MBBS_Notes_official_.pdf",
+    "size": 41174323,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "PHYSIOLOGY_MUHS_PYQ_BY_BAKHTIYAR.pdf": {
+    "asset_id": "bbd30d74-cde3-46fa-ae20-7a4974469846",
+    "url": "https://cdn.steadylink.io/a/bbd30d74-cde3-46fa-ae20-7a4974469846",
+    "size": 270534,
+    "filename": "PHYSIOLOGY_MUHS_PYQ_BY_BAKHTIYAR.pdf",
+    "uploaded_at": "2026-11-10 18:46:17 UTC"
+  },
+  "BIOCHEMISTRY_MUHS_PYQ _By_BAKHTIYAR.pdf": {
+    "asset_id": "4bf28b02-dd5c-4122-a7f1-704a1cf3872a",
+    "url": "https://cdn.steadylink.io/a/4bf28b02-dd5c-4122-a7f1-704a1cf3872a",
+    "size": 224796,
+    "filename": "BIOCHEMISTRY_MUHS_PYQ _By_BAKHTIYAR.pdf",
+    "uploaded_at": "2026-11-10 18:46:27 UTC"
+  },
+  "BIOCHEMISTRY AETCOM - JOHARI MBBS.pdf": {
+    "asset_id": "5b1db42b-2e31-4824-a27a-2e3d282801d2",
+    "url": "https://cdn.steadylink.io/a/5b1db42b-2e31-4824-a27a-2e3d282801d2",
+    "size": 543321,
+    "filename": "BIOCHEMISTRY AETCOM - JOHARI MBBS.pdf",
+    "uploaded_at": "2026-11-11 18:01:00 UTC"
+  },
+  "Meded Anatomy.pdf": {
+    "asset_id": "gh-release-Meded_Anatomy.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Meded_Anatomy.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Meded_Anatomy.pdf",
+    "size": 38544342,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "Muscle physiology.pdf": {
+    "asset_id": "de17cc42-38b7-4585-8de9-14f36b9d0297",
+    "url": "https://cdn.steadylink.io/a/de17cc42-38b7-4585-8de9-14f36b9d0297",
+    "size": 5011152,
+    "filename": "Muscle physiology.pdf",
+    "uploaded_at": "2026-11-12 13:28:51 UTC"
+  },
+  "Renal physiology.pdf": {
+    "asset_id": "6d0945fa-61cc-4169-9706-40868ddc3fc8",
+    "url": "https://cdn.steadylink.io/a/6d0945fa-61cc-4169-9706-40868ddc3fc8",
+    "size": 4543851,
+    "filename": "Renal physiology.pdf",
+    "uploaded_at": "2026-11-12 13:35:25 UTC"
+  },
+  "Reproductive system physiology.pdf": {
+    "asset_id": "e090cc28-23bc-45b8-b38f-c047bec9fd72",
+    "url": "https://cdn.steadylink.io/a/e090cc28-23bc-45b8-b38f-c047bec9fd72",
+    "size": 7255759,
+    "filename": "Reproductive system physiology.pdf",
+    "uploaded_at": "2026-11-12 13:36:33 UTC"
+  },
+  "Special Senses Physiology.pdf": {
+    "asset_id": "e0afb9e9-3bad-4a1b-a37d-a0d655c88a7d",
+    "url": "https://cdn.steadylink.io/a/e0afb9e9-3bad-4a1b-a37d-a0d655c88a7d",
+    "size": 8310967,
+    "filename": "Special Senses Physiology.pdf",
+    "uploaded_at": "2026-11-12 13:39:24 UTC"
+  },
+  "Blood and Body Fluids physiology.pdf": {
+    "asset_id": "42a06c0e-2b1c-495b-8da0-9b37103c4ce7",
+    "url": "https://cdn.steadylink.io/a/42a06c0e-2b1c-495b-8da0-9b37103c4ce7",
+    "size": 7231581,
+    "filename": "Blood and Body Fluids physiology.pdf",
+    "uploaded_at": "2026-11-12 13:41:49 UTC"
+  },
+  "Digestive system physiology.pdf": {
+    "asset_id": "e9d8982a-f5fe-4e87-87fc-a7e726038c66",
+    "url": "https://cdn.steadylink.io/a/e9d8982a-f5fe-4e87-87fc-a7e726038c66",
+    "size": 9275493,
+    "filename": "Digestive system physiology.pdf",
+    "uploaded_at": "2026-11-12 13:44:25 UTC"
+  },
+  "Cardiovascular System physiology Notes.pdf": {
+    "asset_id": "a3176315-f753-40ba-abce-9b7dd13867ae",
+    "url": "https://cdn.steadylink.io/a/a3176315-f753-40ba-abce-9b7dd13867ae",
+    "size": 13121632,
+    "filename": "Cardiovascular System physiology Notes.pdf",
+    "uploaded_at": "2026-11-12 13:47:52 UTC"
+  },
+  "Respiratory system And Environmental physiology Notes.pdf": {
+    "asset_id": "7d96027a-1a37-4ba4-9635-a410cc8169ef",
+    "url": "https://cdn.steadylink.io/a/7d96027a-1a37-4ba4-9635-a410cc8169ef",
+    "size": 10581526,
+    "filename": "Respiratory system And Environmental physiology Notes.pdf",
+    "uploaded_at": "2026-11-12 14:03:06 UTC"
+  },
+  "Endocrine physiology.pdf": {
+    "asset_id": "3917a497-ae16-4281-9168-9673dc1d3f73",
+    "url": "https://cdn.steadylink.io/a/3917a497-ae16-4281-9168-9673dc1d3f73",
+    "size": 15016168,
+    "filename": "Endocrine physiology.pdf",
+    "uploaded_at": "2026-11-12 14:05:36 UTC"
+  },
+  "DOC-20261112-WA0021.pdf": {
+    "asset_id": "57c2381e-9b0b-4f14-a523-552a30ead6ba",
+    "url": "https://cdn.steadylink.io/a/57c2381e-9b0b-4f14-a523-552a30ead6ba",
+    "size": 831316,
+    "filename": "DOC-20261112-WA0021.pdf",
+    "uploaded_at": "2026-11-12 17:26:04 UTC"
+  },
+  "Physiology Project Front Pages.pdf": {
+    "asset_id": "7c7e4836-b59a-4a22-82fa-39eb1d97e6b8",
+    "url": "https://cdn.steadylink.io/a/7c7e4836-b59a-4a22-82fa-39eb1d97e6b8",
+    "size": 831316,
+    "filename": "Physiology Project Front Pages.pdf",
+    "uploaded_at": "2026-11-12 17:27:43 UTC"
+  },
+  "Physiology Assignment (1) (1).pdf": {
+    "asset_id": "505a5ee7-a734-4d97-9859-6cf22b0c7d5f",
+    "url": "https://cdn.steadylink.io/a/505a5ee7-a734-4d97-9859-6cf22b0c7d5f",
+    "size": 14366181,
+    "filename": "Physiology Assignment (1) (1).pdf",
+    "uploaded_at": "2026-11-14 08:38:48 UTC"
+  },
+  "Vasudevan Practical Chemistry.pdf": {
+    "asset_id": "3f45d1e5-a549-4be7-96d9-8f04ac26270b",
+    "url": "https://cdn.steadylink.io/a/3f45d1e5-a549-4be7-96d9-8f04ac26270b",
+    "size": 5419891,
+    "filename": "Vasudevan Practical Chemistry.pdf",
+    "uploaded_at": "2026-11-14 16:26:54 UTC"
+  },
+  "Histology Front Pages.pdf": {
+    "asset_id": "f04f0c04-e63c-4a9d-87df-1d76f60f3421",
+    "url": "https://cdn.steadylink.io/a/f04f0c04-e63c-4a9d-87df-1d76f60f3421",
+    "size": 47181,
+    "filename": "Histology Front Pages.pdf",
+    "uploaded_at": "2026-11-20 09:15:47 UTC"
+  },
+  "parks-preventive-social-medicine-23rd-ed.pdf": {
+    "asset_id": "gh-release-parks-preventive-social-medicine-23rd-ed.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/parks-preventive-social-medicine-23rd-ed.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/parks-preventive-social-medicine-23rd-ed.pdf",
+    "size": 48560215,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "Viva Voce in Anatomy Physiology & Biochemistry-1.pdf": {
+    "asset_id": "f7b0ea2e-41d4-4c0c-bd57-0befc8248db5",
+    "url": "https://cdn.steadylink.io/a/f7b0ea2e-41d4-4c0c-bd57-0befc8248db5",
+    "size": 14376650,
+    "filename": "Viva Voce in Anatomy Physiology & Biochemistry-1.pdf",
+    "uploaded_at": "2026-11-25 01:01:16 UTC"
+  },
+  "Histology Journal.pdf": {
+    "asset_id": "6d0d31d3-b4b3-48e6-8b47-34358bb7910e",
+    "url": "https://cdn.steadylink.io/a/6d0d31d3-b4b3-48e6-8b47-34358bb7910e",
+    "size": 8187250,
+    "md5": "97bfa9b0a15e992838de709e22524aa2",
+    "filename": "Histology Journal.pdf",
+    "uploaded_at": "2026-12-07 16:50:39 UTC",
+    "uploaded_ts": 1796662239
+  },
+  "Biochemistry Assignment.pdf": {
+    "asset_id": "5142b40a-99c5-4242-9902-0ec0b2d03c39",
+    "url": "https://cdn.steadylink.io/a/5142b40a-99c5-4242-9902-0ec0b2d03c39",
+    "size": 2800439,
+    "md5": "230c258406ca6129548b2a32129d9617",
+    "filename": "Biochemistry Assignment.pdf",
+    "uploaded_at": "2026-12-07 16:49:22 UTC",
+    "uploaded_ts": 1796662162
+  }
+}

@@ -1,9 +1,8 @@
 name: Sync Release Assets for Direct Device Download
 
 on:
-  # Paused while library is restricted
-  # push:
-  #   branches: [ main ]
+  push:
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:

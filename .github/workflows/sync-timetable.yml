@@ -1,16 +1,15 @@
 name: Auto-Sync College Timetable from Google Calendar
 
 on:
-  # Paused while library is closed
-  # schedule:
-  #   # Auto-sync every 15 minutes around the clock
-  #   - cron: '*/15 * * * *'
+  schedule:
+    # Auto-sync every 15 minutes around the clock
+    - cron: '*/15 * * * *'
   workflow_dispatch: # Allows manual 1-click trigger anytime from GitHub UI
-  # push:
-  #   paths:
-  #     - 'scripts/sync_timetable.py'
-  #     - 'scripts/timetable_proxy.py'
-  #     - '.github/workflows/sync-timetable.yml'
+  push:
+    paths:
+      - 'scripts/sync_timetable.py'
+      - 'scripts/timetable_proxy.py'
+      - '.github/workflows/sync-timetable.yml'
 
 concurrency:
   group: sync-timetable

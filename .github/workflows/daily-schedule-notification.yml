@@ -1,12 +1,11 @@
 name: Daily Morning Timetable Push (8:00 AM IST)
 
 on:
-  # Paused while library is closed
-  # schedule:
-  #   # Run well ahead of 08:00 AM IST (02:30 UTC) at off-peak minutes so OneSignal
-  #   # queues the notification for exact 08:00:00 IST regardless of GitHub cron lag.
-  #   - cron: '17 19 * * *' # 00:47 AM IST
-  #   - cron: '47 22 * * *' # 04:17 AM IST
+  schedule:
+    # Run well ahead of 08:00 AM IST (02:30 UTC) at off-peak minutes so OneSignal
+    # queues the notification for exact 08:00:00 IST regardless of GitHub cron lag.
+    - cron: '17 19 * * *' # 00:47 AM IST
+    - cron: '47 22 * * *' # 04:17 AM IST
   workflow_dispatch: # Allows manual trigger anytime from GitHub Actions UI
 
 concurrency:
