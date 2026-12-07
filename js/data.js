@@ -18,15 +18,15 @@ const MBBS_RESOURCES = [
     category: "histology",
     subcategories: ["histology"],
     code: "Anatomy / Histology",
-    description: "Uploaded document: Histology Journal.pdf. Organized under Anatomy / Histology.",
+    description: "Bhitika Mam and HBS Sir approved except the Blood Vessels part.",
     tags: ["Anatomy", "Histology", "Mobile Upload"],
     fileUrl: "https://cdn.steadylink.io/a/6d0d31d3-b4b3-48e6-8b47-34358bb7910e",
     downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Histology_Journal.pdf",
-    fileSize: "7.8 MB",
-    pages: "38 Pages",
+    fileSize: "10.6 MB",
+    pages: "43 Pages",
     author: "HarshKumarSaw",
     date: "07 Dec 2026",
-    updatedAt: 1796662239,
+    updatedAt: 1796666376,
     year: "1st Year MBBS"
   },
   {
@@ -44,7 +44,7 @@ const MBBS_RESOURCES = [
     pages: "7 Pages",
     author: "HarshKumarSaw",
     date: "07 Dec 2026",
-    updatedAt: 1796662162,
+    updatedAt: 1796665865,
     year: "1st Year MBBS"
   },
   {
