@@ -1753,17 +1753,35 @@
         }
       });
 
-      // If browser permission is already granted, cleanly opt-in and register device
+      // If browser permission is already granted, verify PushManager subscription & repair if invalidated
       if ("Notification" in window && Notification.permission === "granted") {
         if (localStorage.getItem("mbbs_push_opted_out") !== "true") {
           if (OneSignal.User && OneSignal.User.PushSubscription) {
-            OneSignal.User.PushSubscription.optIn().then(() => {
+            try {
+              const REPAIR_KEY = "mbbs_push_repaired_20261207";
+              let hasBrowserSub = true;
+              if ("serviceWorker" in navigator) {
+                const reg = await navigator.serviceWorker.getRegistration(repoBase);
+                if (reg && reg.pushManager) {
+                  const sub = await reg.pushManager.getSubscription();
+                  hasBrowserSub = Boolean(sub && sub.endpoint);
+                }
+              }
+              const osSub = OneSignal.User.PushSubscription;
+              const needsRepair = !hasBrowserSub || !osSub.token || !osSub.optedIn || localStorage.getItem(REPAIR_KEY) !== "true";
+              if (needsRepair) {
+                if (osSub.optedIn && (!hasBrowserSub || !osSub.token || localStorage.getItem(REPAIR_KEY) !== "true")) {
+                  await osSub.optOut().catch(() => {});
+                }
+                await osSub.optIn();
+                try { localStorage.setItem(REPAIR_KEY, "true"); } catch (_) {}
+              }
               setStoredStatus("subscribed");
               updateBellUI();
               renderPushBar();
-            }).catch((err) => {
-              console.warn("[Push] Auto opt-in notice:", err);
-            });
+            } catch (err) {
+              console.warn("[Push] Auto opt-in/repair notice:", err);
+            }
           }
         }
       }

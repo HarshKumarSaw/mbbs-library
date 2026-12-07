@@ -141,16 +141,28 @@
 
   <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- Auto-recover if an older restricted/closed Service Worker blocks CSS/JS -->
+  <!-- Auto-recover if an older restricted/closed Service Worker blocks CSS/JS (preserve PushSubscription via update first) -->
   <script>
   (function(){
     if(!('serviceWorker' in navigator)||!navigator.serviceWorker.controller)return;
     var recover=function(key){
       try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1');}catch(e){return;}
-      var p=('caches' in window)?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}):Promise.resolve();
-      p.then(function(){return navigator.serviceWorker.getRegistrations();})
-       .then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));})
-       .then(function(){window.location.reload();});
+      var reloaded=false;
+      var done=function(){if(!reloaded){reloaded=true;window.location.reload();}};
+      navigator.serviceWorker.addEventListener('controllerchange',done);
+      var delCaches=('caches' in window)?caches.keys().then(function(ks){
+        return Promise.all(ks.filter(function(k){return k.indexOf('restricted')!==-1||k.indexOf('closed')!==-1;}).map(function(k){return caches.delete(k);}));
+      }):Promise.resolve();
+      delCaches.then(function(){return navigator.serviceWorker.getRegistrations();})
+        .then(function(rs){return Promise.all(rs.map(function(r){return r.update().catch(function(){});}));})
+        .then(function(){
+          setTimeout(function(){
+            if(reloaded)return;
+            navigator.serviceWorker.getRegistrations()
+              .then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));})
+              .then(done);
+          },3000);
+        });
     };
     if('caches' in window){
       caches.keys().then(function(ks){
@@ -911,7 +923,7 @@
 
   <script src="js/data.js?v=1796662257"></script>
   <script src="js/app.min.js?v=1796662257"></script>
-  <script src="js/pwa.js" defer></script>
-  <script src="js/push.js?v=1794463000" defer></script>
+  <script src="js/pwa.js?v=1796663270" defer></script>
+  <script src="js/push.js?v=1796663270" defer></script>
 </body>
 </html>

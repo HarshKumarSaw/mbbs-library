@@ -40,14 +40,14 @@
           existingReg.update().catch(() => {});
         } else {
           navigator.serviceWorker
-            .register(swUrl, { scope: swScope })
+            .register(swUrl, { scope: swScope, updateViaCache: 'none' })
             .then(attachUpdateListener)
             .catch((err) => {
               console.warn('[PWA] Service Worker registration notice:', err);
             });
         }
       }).catch(() => {
-        navigator.serviceWorker.register(swUrl, { scope: swScope }).then(attachUpdateListener).catch(() => {});
+        navigator.serviceWorker.register(swUrl, { scope: swScope, updateViaCache: 'none' }).then(attachUpdateListener).catch(() => {});
       });
     });
   }
