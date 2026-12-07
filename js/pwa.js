@@ -37,6 +37,7 @@
       navigator.serviceWorker.getRegistration(swScope).then((existingReg) => {
         if (existingReg) {
           attachUpdateListener(existingReg);
+          existingReg.update().catch(() => {});
         } else {
           navigator.serviceWorker
             .register(swUrl, { scope: swScope })

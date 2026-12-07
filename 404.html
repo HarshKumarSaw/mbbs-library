@@ -47,6 +47,32 @@
   <meta name="theme-color" content="#FAF8F4">
   <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Auto-recover if an older restricted/closed Service Worker blocks CSS/JS -->
+  <script>
+  (function(){
+    if(!('serviceWorker' in navigator)||!navigator.serviceWorker.controller)return;
+    var recover=function(key){
+      try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1');}catch(e){return;}
+      var p=('caches' in window)?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}):Promise.resolve();
+      p.then(function(){return navigator.serviceWorker.getRegistrations();})
+       .then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));})
+       .then(function(){window.location.reload();});
+    };
+    if('caches' in window){
+      caches.keys().then(function(ks){
+        if(ks.some(function(k){return k.indexOf('restricted')!==-1||k.indexOf('closed')!==-1;})){
+          recover('__mbbs_sw_recovered');
+        }
+      }).catch(function(){});
+    }
+    window.addEventListener('load',function(){
+      var links=document.querySelectorAll('link[rel="stylesheet"]');
+      for(var i=0;i<links.length;i++){
+        try{if(!links[i].sheet||!links[i].sheet.cssRules.length){recover('__mbbs_css_recovered');break;}}catch(e){}
+      }
+    });
+  })();
+  </script>
   <link rel="stylesheet" href="css/style.min.css?v=1796662257">
   <!-- Favicon & App Icons -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
