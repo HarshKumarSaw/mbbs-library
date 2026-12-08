@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-07 22:17:35",
+  "generated_at": "2026-12-08 17:12:19",
   "timezone": "Asia/Kolkata",
-  "total_college_sessions": 1096,
+  "total_college_sessions": 1097,
   "events": [
     {
       "uid": "ov14q8lde92smsrnepdq3fv9is@google.com",
@@ -2614,7 +2614,7 @@
     {
       "uid": "jtrlikmt5a2u49cs3vmrlcur1o@google.com",
       "title": "First Terminal Exam: Anatomy (Theory)",
-      "description": "First Terminal Exam (Theory) - First MBBS (2026 Batch)\\, Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
+      "description": "First Terminal Exam (Theory) – Group B (Roll No. 51)\\nFirst MBBS (2026 Batch)\\, Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur\\nRef: No. 7676/SS/EXAM/GMCJ/2026 (Dated 04.12.2026)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Anatomy Faculty",
       "competency": "",
@@ -2710,7 +2710,7 @@
     {
       "uid": "gupv2mr4etlq3qfh64gqonl77k@google.com",
       "title": "First Terminal Exam: Physiology (Theory)",
-      "description": "First Terminal Exam (Theory) - First MBBS (2026 Batch)\\, Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
+      "description": "First Terminal Exam (Theory) – Group B (Roll No. 51)\\nFirst MBBS (2026 Batch)\\, Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur\\nRef: No. 7676/SS/EXAM/GMCJ/2026 (Dated 04.12.2026)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Physiology Faculty",
       "competency": "",
@@ -2806,7 +2806,7 @@
     {
       "uid": "h4509pnve07md5pnn17691bs00@google.com",
       "title": "First Terminal Exam: Biochemistry (Theory)",
-      "description": "First Terminal Exam (Theory) - First MBBS (2026 Batch)\\, Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
+      "description": "First Terminal Exam (Theory) – Group B (Roll No. 51)\\nFirst MBBS (2026 Batch)\\, Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur\\nRef: No. 7676/SS/EXAM/GMCJ/2026 (Dated 04.12.2026)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Biochemistry Faculty",
       "competency": "",
@@ -2900,36 +2900,20 @@
       "raw_rrule": "FREQ=WEEKLY"
     },
     {
-      "uid": "ca8hsimmjhdv4u9p6buuok7sa0@google.com",
-      "title": "First Terminal Exam: Practical Exams",
-      "description": "First Terminal Exam (Practical) - First MBBS (2026 Batch)\\, Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur (17.12.2026 to 22.12.2026)",
-      "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Department Faculty",
-      "competency": "",
-      "start": "2026-12-17 00:00:00",
-      "end": "2026-12-23 00:00:00",
-      "start_iso": "2026-12-17T00:00:00",
-      "end_iso": "2026-12-23T00:00:00",
-      "all_day": true,
-      "subject": "general",
-      "session_type": "test_exam",
-      "raw_rrule": null
-    },
-    {
-      "uid": "qfpf0qqf461khual6c0losb0ls@google.com",
-      "title": "Physiology (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "uid": "k8e0bdneath45qamd2kenuco54@google.com",
+      "title": "First Terminal Exam: Physiology (Practical)",
+      "description": "First Terminal Exam (Practical) – Group B (Roll Nos. 41–80\\; Roll No. 51)\\nTime: 9:00 AM onwards\\nFirst MBBS (2026 Batch)\\, Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur\\nRef: No. 7676/SS/EXAM/GMCJ/2026 (Dated 04.12.2026)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Physiology Faculty",
       "competency": "",
       "start": "2026-12-17 09:00:00",
-      "end": "2026-12-17 10:00:00",
+      "end": "2026-12-17 13:00:00",
       "start_iso": "2026-12-17T09:00:00",
-      "end_iso": "2026-12-17T10:00:00",
+      "end_iso": "2026-12-17T13:00:00",
       "all_day": false,
       "subject": "physiology",
-      "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "session_type": "test_exam",
+      "raw_rrule": null
     },
     {
       "uid": "1g8pr8q7hnqh3t6gbvg3ibib2o@google.com",
@@ -3124,6 +3108,22 @@
       "raw_rrule": "FREQ=WEEKLY"
     },
     {
+      "uid": "d5hjosaj6aqou7s37c43g4lj6c@google.com",
+      "title": "First Terminal Exam: Anatomy (Practical)",
+      "description": "First Terminal Exam (Practical) – Group B (Roll Nos. 41–80\\; Roll No. 51)\\nTime: 9:00 AM onwards\\nFirst MBBS (2026 Batch)\\, Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur\\nRef: No. 7676/SS/EXAM/GMCJ/2026 (Dated 04.12.2026)",
+      "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
+      "faculty": "Anatomy Faculty",
+      "competency": "",
+      "start": "2026-12-19 09:00:00",
+      "end": "2026-12-19 13:00:00",
+      "start_iso": "2026-12-19T09:00:00",
+      "end_iso": "2026-12-19T13:00:00",
+      "all_day": false,
+      "subject": "anatomy",
+      "session_type": "test_exam",
+      "raw_rrule": null
+    },
+    {
       "uid": "okim5c2794muv3lqlt9jq7edfg@google.com",
       "title": "Physiology (SGT / Tutorial / Practical)",
       "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
@@ -3314,6 +3314,22 @@
       "subject": "anatomy",
       "session_type": "dissection",
       "raw_rrule": "FREQ=WEEKLY"
+    },
+    {
+      "uid": "so3eollld2cjeqhihbq9kkcc48@google.com",
+      "title": "First Terminal Exam: Biochemistry (Practical)",
+      "description": "First Terminal Exam (Practical) – Group B (Roll Nos. 41–80\\; Roll No. 51)\\nTime: 9:00 AM onwards\\nFirst MBBS (2026 Batch)\\, Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur\\nRef: No. 7676/SS/EXAM/GMCJ/2026 (Dated 04.12.2026)",
+      "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
+      "faculty": "Biochemistry Faculty",
+      "competency": "",
+      "start": "2026-12-22 09:00:00",
+      "end": "2026-12-22 13:00:00",
+      "start_iso": "2026-12-22T09:00:00",
+      "end_iso": "2026-12-22T13:00:00",
+      "all_day": false,
+      "subject": "biochemistry",
+      "session_type": "test_exam",
+      "raw_rrule": null
     },
     {
       "uid": "gg2ssag9eevbcimqk4smldhvqs@google.com",
