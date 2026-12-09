@@ -151,9 +151,11 @@
   "Biochemistry Practical.pdf": {
     "asset_id": "d894b7c2-f8ad-4f63-baab-6548aaabd822",
     "url": "https://cdn.steadylink.io/a/d894b7c2-f8ad-4f63-baab-6548aaabd822",
-    "size": 16243168,
+    "size": 19946619,
+    "md5": "663e75c9a4a1ba8704795279842fe680",
     "filename": "Biochemistry Practical.pdf",
-    "uploaded_at": "2026-11-27 18:16:53 UTC"
+    "uploaded_at": "2026-12-09 16:57:54 UTC",
+    "uploaded_ts": 1796835474
   },
   "general_anatomy_johari_mbbs.pdf": {
     "asset_id": "8353b44c-9fca-415e-b1af-6ab79297240b",

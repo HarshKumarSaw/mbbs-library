@@ -12,6 +12,24 @@ const MBBS_RESOURCES = [
   // ==========================================
   // __AUTO_RESOURCES_START__
   {
+    id: "user-bioc-biochemistry_practical-2198",
+    title: "Biochemistry Practical",
+    subject: "biochemistry",
+    category: "practicals",
+    subcategories: ["practicals"],
+    code: "Biochemistry / Practicals",
+    description: "Uploaded document: Biochemistry Practical.pdf. Organized under Biochemistry (Practicals).",
+    tags: ["Biochemistry", "Practicals", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/d894b7c2-f8ad-4f63-baab-6548aaabd822",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Biochemistry_Practical.pdf",
+    fileSize: "19.0 MB",
+    pages: "32 Pages",
+    author: "HarshKumarSaw",
+    date: "09 Dec 2026",
+    updatedAt: 1796835474,
+    year: "1st Year MBBS"
+  },
+  {
     id: "user-phys-ghai_s_textbook_of_p-4228",
     title: "Ghai'S Textbook Of Practical Physiology",
     subject: "physiology",
@@ -183,24 +201,6 @@ const MBBS_RESOURCES = [
     author: "HarshKumarSaw",
     date: "30 Nov 2026",
     updatedAt: 1796048818,
-    year: "1st Year MBBS"
-  },
-  {
-    id: "user-bioc-biochemistry_practical-2198",
-    title: "Biochemistry Practical",
-    subject: "biochemistry",
-    category: "practicals",
-    subcategories: ["practicals"],
-    code: "Biochemistry / Practicals",
-    description: "Uploaded document: Biochemistry Practical.pdf. Organized under Biochemistry (Practicals).",
-    tags: ["Biochemistry", "Practicals", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/d894b7c2-f8ad-4f63-baab-6548aaabd822",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Biochemistry_Practical.pdf",
-    fileSize: "15.5 MB",
-    pages: "28 Pages",
-    author: "HarshKumarSaw",
-    date: "27 Nov 2026",
-    updatedAt: 1795803413,
     year: "1st Year MBBS"
   },
   {
