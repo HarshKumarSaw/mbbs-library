@@ -661,5 +661,14 @@
     "filename": "Biochemistry Assignment.pdf",
     "uploaded_at": "2026-12-07 16:49:22 UTC",
     "uploaded_ts": 1796662162
+  },
+  "Ghai's Textbook of Practical Physiology.pdf": {
+    "asset_id": "4fe305f4-c0d8-4693-b2c3-f5b8145bed25",
+    "url": "https://cdn.steadylink.io/a/4fe305f4-c0d8-4693-b2c3-f5b8145bed25",
+    "size": 10731341,
+    "md5": "57fdd766005dc5f4b710d66f61a7c5a2",
+    "filename": "Ghai's Textbook of Practical Physiology.pdf",
+    "uploaded_at": "2026-12-09 13:50:21 UTC",
+    "uploaded_ts": 1796824221
   }
 }

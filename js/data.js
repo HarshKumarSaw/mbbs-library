@@ -12,6 +12,24 @@ const MBBS_RESOURCES = [
   // ==========================================
   // __AUTO_RESOURCES_START__
   {
+    id: "user-phys-ghai_s_textbook_of_p-4228",
+    title: "Ghai'S Textbook Of Practical Physiology",
+    subject: "physiology",
+    category: "books",
+    subcategories: ["books"],
+    code: "Physiology / Books",
+    description: "Uploaded document: Ghai's Textbook of Practical Physiology.pdf. Organized under Physiology / Books.",
+    tags: ["Physiology", "Books", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/4fe305f4-c0d8-4693-b2c3-f5b8145bed25",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Ghai.s_Textbook_of_Practical_Physiology.pdf",
+    fileSize: "10.2 MB",
+    pages: "406 Pages",
+    author: "HarshKumarSaw",
+    date: "09 Dec 2026",
+    updatedAt: 1796824221,
+    year: "1st Year MBBS"
+  },
+  {
     id: "user-anat-histology_journal_pd-7781",
     title: "Histology Journal",
     subject: "anatomy",
@@ -1098,27 +1116,6 @@ const MBBS_RESOURCES = [
 
   },
   {
-    id: "user-phys-gk_pal_practical_phy-0759",
-    title: "Gk Pal Practical Physiology",
-    subject: "physiology",
-    category: "books",
-    subcategories: ["books"],
-    code: "Physiology / Books",
-    description: "Uploaded document: GK Pal Practical Physiology.pdf. Comprehensive reference book (100.4 MB) hosted on GitHub Releases for high-speed direct download.",
-    tags: ["Physiology", "Books", "Mobile Upload", "Large Book"],
-    fileUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/GK_Pal_Practical_Physiology.pdf",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/GK_Pal_Practical_Physiology.pdf",
-    fileSize: "100.4 MB",
-    pages: "451 Pages",
-    author: "HarshKumarSaw",
-    date: "10 Nov 2026",
-    updatedAt: 1794289750,
-    year: "1st Year MBBS",
-    isLargeFile: true,
-    storage: "github-release"
-
-  },
-  {
     id: "user-phys-gk_pal_physiology__1-0759",
     title: "Gk Pal Physiology (1St Ed)",
     subject: "physiology",
@@ -1159,24 +1156,6 @@ const MBBS_RESOURCES = [
     isLargeFile: true,
     storage: "github-release"
 
-  },
-  {
-    id: "user-phys-ak_jain_physiology_p-4504",
-    title: "Ak Jain Physiology Practical Manual Compress",
-    subject: "physiology",
-    category: "books",
-    subcategories: ["books"],
-    code: "Physiology / Books",
-    description: "Uploaded document: ak-jain-physiology-practical-manual_compress.pdf. Organized under Physiology (Practicals).",
-    tags: ["Physiology", "Books", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/3ccb966b-4032-417a-8a81-4c501587e563",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/ak-jain-physiology-practical-manual_compress.pdf",
-    fileSize: "8.6 MB",
-    pages: "49 Pages",
-    author: "HarshKumarSaw",
-    date: "09 Nov 2026",
-    updatedAt: 1794224504,
-    year: "1st Year MBBS"
   },
   {
     id: "user-anat-difiore_atlas_of_his-4239",
