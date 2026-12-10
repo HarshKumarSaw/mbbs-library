@@ -465,6 +465,9 @@
 .sub-pill[data-subject="aetcom"].active { background: #2563EB; border-color: #2563EB; color: #FFFFFF; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25); }
 .sub-pill[data-subject="sports"].active { background: #28729B; border-color: #28729B; color: #FFFFFF; }
 .sub-pill[data-subject="bookmarks"].active { background: #D97706; border-color: #D97706; color: #FFFFFF; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25); }
+.sub-pill[data-subject="exams"] { background: #FEF2F2; border-color: #FECACA; color: #B91C1C; }
+.sub-pill[data-subject="exams"]:hover { background: #FEE2E2; border-color: #FCA5A5; color: #991B1B; }
+.sub-pill[data-subject="exams"].active { background: #DC2626; border-color: #DC2626; color: #FFFFFF; box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25); }
 
 .mobile-filter-header {
   display: none;
@@ -1579,6 +1582,18 @@
   max-width: 480px;
   margin: 0 auto 1.25rem auto;
   line-height: 1.5;
+}
+
+.btn-empty-action {
+  background: #DC2626;
+  color: #FFFFFF;
+  border-color: #DC2626;
+  margin: 0 auto;
+}
+
+.btn-empty-action:hover {
+  background: #B91C1C;
+  border-color: #B91C1C;
 }
 
 /* Skeletons */

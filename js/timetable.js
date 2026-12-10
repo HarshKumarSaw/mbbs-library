@@ -132,6 +132,7 @@
       nowBannerContainer: document.getElementById("now-banner-container"),
       loadingState: document.getElementById("timetable-loading-state"),
       emptyState: document.getElementById("timetable-empty-state"),
+      emptyActionBtn: document.getElementById("btn-empty-view-upcoming"),
       errorState: document.getElementById("timetable-error-state"),
       errorDetailsText: document.getElementById("error-details-text"),
       retryBtn: document.getElementById("btn-retry-fetch"),
@@ -356,16 +357,21 @@
     if (/\b(pct|part completion test)\b/i.test(lowerT)) {
       return true;
     }
-    // Class Test
-    if (/\bclass\s*test\b/i.test(lowerT)) {
+    // Class / Histology / Unit / Weekly / MCQ Test
+    if (/\b(class|histology|unit|weekly|monthly|surprise|mcq|spotter|spotting)\s*test\b/i.test(lowerT)) {
       return true;
     }
-    // Internal Assessment / Term Exams / OSPE / OSCE
-    if (/\b(internal assessment|term exam|terminal exam|semester exam|preliminary exam|send-up exam|ospe|osce|spotting exam|theory exam|practical exam)\b/i.test(lowerT)) {
+    // Internal Assessment / Term Exams / OSPE / OSCE / Viva
+    if (/\b(internal assessment|term exam|terminal exam|semester exam|preliminary exam|send-up exam|final exam|university exam|prof exam|ospe|osce|spotting exam|theory exam|practical exam|viva\s*voce)\b/i.test(lowerT)) {
       return true;
     }
 
     return false;
+  }
+
+  function isExamSession(s) {
+    if (!s) return false;
+    return s.sessionType === "test_exam" || isActualExam(s.title, s.cleanDesc || s.description);
   }
 
   function detectSubject(summary, desc, loc) {
@@ -1030,9 +1036,11 @@
   function getFilteredSessions() {
     let list = state.allCollegeSessions.slice();
 
-    // Subject Filter (including personal bookmarks)
+    // Subject Filter (including personal bookmarks & exams quick-filter)
     if (state.selectedSubject === "bookmarks") {
       list = list.filter((s) => state.bookmarks.has(getSessionKey(s)));
+    } else if (state.selectedSubject === "exams") {
+      list = list.filter((s) => isExamSession(s));
     } else if (state.selectedSubject !== "all") {
       list = list.filter((s) => s.subject === state.selectedSubject);
     }
@@ -1041,7 +1049,7 @@
     if (state.selectedSessionType !== "all") {
       list = list.filter((s) => {
         if (state.selectedSessionType === "test_exam") {
-          return s.sessionType === "test_exam" || isActualExam(s.title, s.cleanDesc || s.description);
+          return isExamSession(s);
         }
         return s.sessionType === state.selectedSessionType;
       });
@@ -1432,6 +1440,19 @@
     }
   }
 
+  function isExamFilterSelected() {
+    return state.selectedSubject === "exams" || state.selectedSessionType === "test_exam";
+  }
+
+  function getEmptyExamAction(filtered, now) {
+    const upcomingExamCount = filtered.filter((s) => s.endDate >= now).length;
+    if (upcomingExamCount <= 0) return null;
+    return {
+      label: `View Upcoming Exams (${upcomingExamCount}) →`,
+      onClick: () => switchView("upcoming", true)
+    };
+  }
+
   function renderTimeline() {
     if (!DOM.timelineContainer) return;
     const now = getNowInKolkata();
@@ -1449,6 +1470,8 @@
       if (sessionsToRender.length === 0) {
         if (state.selectedSubject === "bookmarks") {
           showEmpty("No bookmarked classes for today. Tap the bookmark star on any class to save it here!");
+        } else if (isExamFilterSelected()) {
+          showEmpty("No tests or exams scheduled for today.", getEmptyExamAction(filtered, now));
         } else {
           const isSunday = now.getDay() === 0;
           showEmpty(isSunday ? "Sunday • College Closed • Rest & Revision Day 🎉" : "No college classes scheduled for today.");
@@ -1490,6 +1513,8 @@
       if (sessionsToRender.length === 0) {
         if (state.selectedSubject === "bookmarks") {
           showEmpty("No bookmarked classes for tomorrow. Tap the bookmark star on any class to save it here!");
+        } else if (isExamFilterSelected()) {
+          showEmpty("No tests or exams scheduled for tomorrow.", getEmptyExamAction(filtered, now));
         } else {
           const isSunday = tomDate.getDay() === 0;
           showEmpty(isSunday ? "Sunday • College Closed • Rest & Revision Day 🎉" : "No college classes scheduled for tomorrow.");
@@ -1518,12 +1543,17 @@
         ${sessionsToRender.map((s) => createSessionCardHtml(s, now)).join("")}
       `;
     } else if (state.activeView === "upcoming") {
+      const examFilterActive = isExamFilterSelected();
       const upcomingEnd = new Date(now.getTime() + (14 * 24 * 60 * 60 * 1000));
-      const sessionsToRender = filtered.filter((s) => s.startDate >= now && s.startDate < upcomingEnd);
+      const sessionsToRender = filtered.filter((s) =>
+        examFilterActive ? s.endDate >= now : (s.startDate >= now && s.startDate < upcomingEnd)
+      );
 
       if (sessionsToRender.length === 0) {
         if (state.selectedSubject === "bookmarks") {
           showEmpty("No upcoming bookmarked classes found in the next 14 days.");
+        } else if (examFilterActive) {
+          showEmpty("No upcoming tests or exams scheduled.");
         } else {
           showEmpty("No upcoming classes scheduled in the next 14 days.");
         }
@@ -1682,7 +1712,7 @@
     const durationMinutes = Math.round((s.endDate.getTime() - s.startDate.getTime()) / 60000);
     const durationLabel = isAllDay ? "All Day" : (durationMinutes >= 60 ? `${Math.floor(durationMinutes / 60)}h${durationMinutes % 60 ? ` ${durationMinutes % 60}m` : ""}` : `${durationMinutes}m`);
 
-    const isExam = s.sessionType === "test_exam" || isActualExam(s.title, s.cleanDesc || s.description);
+    const isExam = isExamSession(s);
     const sessionKey = getSessionKey(s);
     const isBookmarked = state.bookmarks.has(sessionKey);
     const hasNote = Boolean(state.notes && state.notes[sessionKey]);
@@ -1767,7 +1797,7 @@
     DOM.detailsSubjectBadge.textContent = formatSubjectName(s.subject);
     DOM.detailsSubjectBadge.className = `badge-subject subject-badge-${s.subject}`;
 
-    const isExamModal = s.sessionType === "test_exam" || isActualExam(s.title, s.cleanDesc || s.description);
+    const isExamModal = isExamSession(s);
     DOM.detailsTypeBadge.textContent = isExamModal ? "Exam / PCT" : formatSessionTypeName(s.sessionType);
     DOM.detailsTypeBadge.className = `badge-type type-${isExamModal ? "test_exam" : s.sessionType}`;
 
@@ -1880,10 +1910,20 @@
     }
   }
 
-  function showEmpty(msg) {
+  function showEmpty(msg, actionOpts = null) {
     if (DOM.emptyState) {
       const descEl = DOM.emptyState.querySelector(".timetable-state-desc");
       if (descEl) descEl.textContent = msg;
+      if (DOM.emptyActionBtn) {
+        if (actionOpts && actionOpts.label && typeof actionOpts.onClick === "function") {
+          DOM.emptyActionBtn.textContent = actionOpts.label;
+          DOM.emptyActionBtn.onclick = actionOpts.onClick;
+          DOM.emptyActionBtn.style.display = "inline-flex";
+        } else {
+          DOM.emptyActionBtn.style.display = "none";
+          DOM.emptyActionBtn.onclick = null;
+        }
+      }
       DOM.emptyState.style.display = "block";
     }
     if (DOM.timelineContainer) DOM.timelineContainer.innerHTML = "";
@@ -2056,7 +2096,31 @@
         pill.addEventListener("click", () => {
           DOM.subjectPills.forEach((p) => p.classList.remove("active"));
           pill.classList.add("active");
-          state.selectedSubject = pill.getAttribute("data-subject");
+          const nextSubject = pill.getAttribute("data-subject");
+          state.selectedSubject = nextSubject;
+
+          if (nextSubject === "exams") {
+            if (state.selectedSessionType !== "all" && state.selectedSessionType !== "test_exam") {
+              state.selectedSessionType = "all";
+              if (DOM.typeSelect) DOM.typeSelect.value = "all";
+            }
+            if (state.activeView !== "upcoming") {
+              const now = getNowInKolkata();
+              const matching = getFilteredSessions();
+              const targetDate = state.activeView === "tomorrow" ? getTomorrowDateObj(now) : now;
+              const hasExamOnTargetDay = matching.some((s) =>
+                s.startDate.getFullYear() === targetDate.getFullYear() &&
+                s.startDate.getMonth() === targetDate.getMonth() &&
+                s.startDate.getDate() === targetDate.getDate()
+              );
+              if (!hasExamOnTargetDay && matching.some((s) => s.endDate >= now)) {
+                updateActiveFilterCount();
+                switchView("upcoming", true);
+                return;
+              }
+            }
+          }
+
           updateActiveFilterCount();
           renderTimeline();
         });

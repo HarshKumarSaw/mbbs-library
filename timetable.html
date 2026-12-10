@@ -147,8 +147,8 @@
     });
   })();
   </script>
-  <link rel="stylesheet" href="css/style.min.css?v=1796889786">
-  <link rel="stylesheet" href="css/timetable.min.css?v=1796889786">
+  <link rel="stylesheet" href="css/style.min.css?v=1796901594">
+  <link rel="stylesheet" href="css/timetable.min.css?v=1796901594">
 
   <!-- Favicons -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -277,7 +277,8 @@
     <div class="timetable-filter-bar">
       <div class="filter-main-row">
         <div class="filter-pills-container is-scrolled-start">
-          <div class="filter-pills-scroll" role="group" aria-label="Subject filter">
+          <div class="filter-pills-scroll" role="group" aria-label="Schedule filter">
+            <button type="button" class="sub-pill sub-pill-exams" data-subject="exams" id="pill-exams" title="Show only tests &amp; exams">📝 Exams</button>
             <button type="button" class="sub-pill active" data-subject="all">All</button>
             <button type="button" class="sub-pill" data-subject="anatomy">🦴 Anatomy</button>
             <button type="button" class="sub-pill" data-subject="physiology">🫀 Physiology</button>
@@ -378,6 +379,7 @@
       </div>
       <h3 class="timetable-state-title">No Classes Scheduled</h3>
       <p class="timetable-state-desc">No academic sessions found for this day. Enjoy your revision or rest! 🎉</p>
+      <button type="button" class="btn-timetable-action btn-empty-action" id="btn-empty-view-upcoming" style="display: none;"></button>
     </div>
 
     <!-- Error State -->
@@ -486,6 +488,6 @@
   <!-- Scripts -->
   <script src="js/pwa.js?v=1796663270" defer></script>
   <script src="js/push.js?v=1796663270" defer></script>
-  <script src="js/timetable.min.js?v=1796889786" defer></script>
+  <script src="js/timetable.min.js?v=1796901594" defer></script>
 </body>
 </html>
