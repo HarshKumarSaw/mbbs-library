@@ -18,7 +18,7 @@ if (!self._ONESIGNAL_WORKER_LOADED) {
  *  - Safe fallback for offline navigation
  */
 
-const CACHE_NAME = 'harsh-library-v1.3.11';
+const CACHE_NAME = 'harsh-library-v1.3.12';
 
 // Detect base subpath dynamically from service worker scope (e.g. '/mbbs-library/')
 const getBasePath = () => {

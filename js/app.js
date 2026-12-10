@@ -1041,7 +1041,7 @@
               <span>Read PDF</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </button>
-            <a href="${item.downloadUrl || item.fileUrl}" download="${escapeHtml(item.title)}.pdf" data-action="download" data-id="${item.id}" class="btn-download-action" aria-label="Download ${escapeHtml(item.title)}" title="Download PDF">
+            <a href="${getResourceDownloadUrl(item)}" download="${escapeHtml(item.title)}.pdf" data-action="download" data-id="${item.id}" class="btn-download-action" aria-label="Download ${escapeHtml(item.title)}" title="Download PDF">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             </a>
           `}
@@ -1782,7 +1782,7 @@
 
     if (DOM.modalDownloadBtn) {
       const safeTitle = (item.title || "document").replace(/[^\w\s\-\.]/g, "").trim();
-      DOM.modalDownloadBtn.setAttribute("href", item.downloadUrl || item.fileUrl);
+      DOM.modalDownloadBtn.setAttribute("href", getResourceDownloadUrl(item));
       DOM.modalDownloadBtn.setAttribute("download", `${safeTitle}.pdf`);
       DOM.modalDownloadBtn.setAttribute("data-id", item.id);
       DOM.modalDownloadBtn.onclick = (e) => {
@@ -2932,6 +2932,23 @@
   }
 
   // Dedicated Direct Download Controller
+  /**
+   * Resolve the direct download URL for a resource, appending a version query
+   * parameter on GitHub Release URLs so browser caches never serve stale files.
+   */
+  function getResourceDownloadUrl(item) {
+    if (!item) return "#";
+    const baseUrl = item.downloadUrl || item.fileUrl || "#";
+    if (
+      item.updatedAt &&
+      baseUrl.includes("releases/download/") &&
+      !baseUrl.includes("?")
+    ) {
+      return `${baseUrl}?v=${encodeURIComponent(item.updatedAt)}`;
+    }
+    return baseUrl;
+  }
+
   // Dedicated Direct Download Controller
   function triggerDirectDownload(id) {
     const item = MBBS_RESOURCES.find(r => r.id === id);
@@ -2943,7 +2960,7 @@
 
     const safeTitle = (item.title || "document").replace(/[^\w\s\-\.]/g, "").trim();
     const filename = `${safeTitle}.pdf`;
-    const targetUrl = item.downloadUrl || item.fileUrl;
+    const targetUrl = getResourceDownloadUrl(item);
 
     // Trigger native direct download via invisible anchor (target="_blank" protects SPA context)
     const a = document.createElement("a");

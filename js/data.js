@@ -90,7 +90,7 @@ const MBBS_RESOURCES = [
     category: "notes",
     subcategories: ["notes", "bajrang"],
     code: "Anatomy / Notes / Bajrang",
-    description: "Uploaded document: Bajrang Thorax Anatomy Notes.pdf. Comprehensive reference book (26.4 MB) hosted on GitHub Releases for high-speed direct download.",
+    description: "Uploaded document: Bajrang Thorax Anatomy Notes.pdf. Organized under Anatomy / Notes / Bajrang.",
     tags: ["Anatomy", "Notes", "Bajrang", "Mobile Upload"],
     fileUrl: "https://cdn.steadylink.io/a/f4ffc57b-54fe-445c-b7f2-c00677693171",
     downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Bajrang_Thorax_Anatomy_Notes.pdf",
@@ -99,9 +99,7 @@ const MBBS_RESOURCES = [
     author: "HarshKumarSaw",
     date: "07 Dec 2026",
     updatedAt: 1796662122,
-    year: "1st Year MBBS",
-    isLargeFile: true,
-    storage: "github-release"
+    year: "1st Year MBBS"
 
   },
   {
@@ -111,7 +109,7 @@ const MBBS_RESOURCES = [
     category: "notes",
     subcategories: ["notes", "bajrang"],
     code: "Anatomy / Notes / Bajrang",
-    description: "Uploaded document: Bajrang Upper Limb Anatomy Notes.pdf. Comprehensive reference book (31.3 MB) hosted on GitHub Releases for high-speed direct download.",
+    description: "Uploaded document: Bajrang Upper Limb Anatomy Notes.pdf. Organized under Anatomy / Notes / Bajrang.",
     tags: ["Anatomy", "Notes", "Bajrang", "Mobile Upload"],
     fileUrl: "https://cdn.steadylink.io/a/7e8c519d-f118-43a4-8955-8789c36ba972",
     downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Bajrang_Upper_Limb_Anatomy_Notes.pdf",
@@ -120,9 +118,7 @@ const MBBS_RESOURCES = [
     author: "HarshKumarSaw",
     date: "07 Dec 2026",
     updatedAt: 1796662108,
-    year: "1st Year MBBS",
-    isLargeFile: true,
-    storage: "github-release"
+    year: "1st Year MBBS"
 
   },
   {
@@ -132,7 +128,7 @@ const MBBS_RESOURCES = [
     category: "notes",
     subcategories: ["notes", "bajrang"],
     code: "Anatomy / Notes / Bajrang",
-    description: "Uploaded document: Bajrang Lower Limb Anatomy Notes.pdf. Comprehensive reference book (40.9 MB) hosted on GitHub Releases for high-speed direct download.",
+    description: "Uploaded document: Bajrang Lower Limb Anatomy Notes.pdf. Organized under Anatomy / Notes / Bajrang.",
     tags: ["Anatomy", "Notes", "Bajrang", "Mobile Upload"],
     fileUrl: "https://cdn.steadylink.io/a/52988956-9378-4715-b0eb-3eec5da0d308",
     downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Bajrang_Lower_Limb_Anatomy_Notes.pdf",
@@ -141,9 +137,7 @@ const MBBS_RESOURCES = [
     author: "HarshKumarSaw",
     date: "07 Dec 2026",
     updatedAt: 1796662097,
-    year: "1st Year MBBS",
-    isLargeFile: true,
-    storage: "github-release"
+    year: "1st Year MBBS"
 
   },
   {
@@ -153,7 +147,7 @@ const MBBS_RESOURCES = [
     category: "notes",
     subcategories: ["notes", "bajrang"],
     code: "Anatomy / Notes / Bajrang",
-    description: "Uploaded document: Bajrang Abdomen & Pelvis Notes .pdf. Comprehensive reference book (72.0 MB) hosted on GitHub Releases for high-speed direct download.",
+    description: "Uploaded document: Bajrang Abdomen & Pelvis Notes .pdf. Organized under Anatomy / Notes / Bajrang.",
     tags: ["Anatomy", "Notes", "Bajrang", "Mobile Upload"],
     fileUrl: "https://cdn.steadylink.io/a/f8e33190-3bb5-4f93-a236-2d6978fd010b",
     downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Bajrang_Abdomen_._Pelvis_Notes_.pdf",
@@ -162,9 +156,7 @@ const MBBS_RESOURCES = [
     author: "HarshKumarSaw",
     date: "07 Dec 2026",
     updatedAt: 1796662084,
-    year: "1st Year MBBS",
-    isLargeFile: true,
-    storage: "github-release"
+    year: "1st Year MBBS"
 
   },
   {

@@ -371,23 +371,14 @@ class ProgressFileStream:
     def close(self):
         self.file_obj.close()
 
-def upload_large_pdf_to_github_release(file_path, filename):
+def upload_asset_to_github_release(file_path, safe_filename, release_tag="v1.0.0-assets", repo="HarshKumarSaw/mbbs-library"):
     """
-    Directly uploads large documents (>25MB) to GitHub Releases (v1.0.0-assets)
-    with real-time animated upload progress (percentage, transfer speed, elapsed, and ETA).
-    Preserves document quality without aggressive secondary downsampling.
+    Uploads or replaces a single asset in a GitHub Release using the streaming API
+    with gh CLI fallback. Returns the public download URL on success, or None.
     """
-    safe_filename = sanitize_github_asset_name(filename)
     size = os.path.getsize(file_path)
-    size_str = format_file_size(size)
-    print(f"\n📦 Large Document (>25MB) detected: {filename} ({size_str})")
-    print(f"   🚀 Streaming optimized document to GitHub Releases CDN (v1.0.0-assets)...")
-
-    release_tag = "v1.0.0-assets"
-    repo = "HarshKumarSaw/mbbs-library"
     download_url = f"https://github.com/{repo}/releases/download/{release_tag}/{safe_filename}"
 
-    # 1. Obtain GitHub token
     token = os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN")
     if not token:
         try:
@@ -399,11 +390,9 @@ def upload_large_pdf_to_github_release(file_path, filename):
 
     uploaded = False
 
-    # 2. Primary Route: Direct GitHub Releases Streaming API with Live Progress Bar
     if token:
         for attempt in range(1, 4):
             try:
-                # Fetch release details and release ID
                 tag_url = f"https://api.github.com/repos/{repo}/releases/tags/{release_tag}"
                 tag_req = urllib.request.Request(tag_url)
                 tag_req.add_header("Authorization", f"token {token}")
@@ -415,9 +404,9 @@ def upload_large_pdf_to_github_release(file_path, filename):
                     release_id = rel_data.get("id")
                     assets = rel_data.get("assets", [])
 
-                # Clobber: Delete old asset if already exists
+                # Clobber: Delete old asset if already exists (case-insensitive)
                 for asset in assets:
-                    if asset.get("name") == safe_filename:
+                    if (asset.get("name") or "").lower() == safe_filename.lower():
                         del_url = f"https://api.github.com/repos/{repo}/releases/assets/{asset.get('id')}"
                         del_req = urllib.request.Request(del_url, method="DELETE")
                         del_req.add_header("Authorization", f"token {token}")
@@ -427,7 +416,6 @@ def upload_large_pdf_to_github_release(file_path, filename):
                         except Exception:
                             pass
 
-                # Upload asset with streaming ProgressFileStream
                 encoded_name = urllib.parse.quote(safe_filename)
                 upload_url = f"https://uploads.github.com/repos/{repo}/releases/{release_id}/assets?name={encoded_name}"
 
@@ -438,7 +426,6 @@ def upload_large_pdf_to_github_release(file_path, filename):
                 up_req.add_header("Content-Type", "application/octet-stream")
                 up_req.add_header("Content-Length", str(size))
 
-                # Render initial 0% frame
                 render_upload_progress(0, 0, size, 0, 0, 0)
                 t0 = time.time()
                 try:
@@ -448,7 +435,7 @@ def upload_large_pdf_to_github_release(file_path, filename):
                             sys.stdout.flush()
                             elapsed = time.time() - t0
                             speed_mb = (size / 1048576) / max(elapsed, 0.1)
-                            print(f"   ✅ Successfully uploaded {safe_filename} to GitHub Releases in {elapsed:.1f}s ({speed_mb:.2f} MB/s)!")
+                            print(f"   ✅ Synced {safe_filename} to GitHub Releases in {elapsed:.1f}s ({speed_mb:.2f} MB/s)!")
                             uploaded = True
                             break
                         else:
@@ -467,17 +454,16 @@ def upload_large_pdf_to_github_release(file_path, filename):
                 else:
                     print(f"   ⚠️  Direct API upload encountered an issue ({api_err}), trying gh CLI fallback...")
 
-    # 3. Fallback: gh CLI if token was missing or direct API was interrupted
     if not uploaded:
         gh_available = subprocess.run(["command", "-v", "gh"], shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).returncode == 0
         if gh_available:
             auth_proc = subprocess.run(["gh", "auth", "status"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             if auth_proc.returncode == 0 or token:
                 print(f"   ⬆️  Uploading {safe_filename} to release {release_tag} via gh CLI...")
-                upload_cmd = ["gh", "release", "upload", release_tag, file_path, "--clobber", "--repo", repo]
+                upload_cmd = ["gh", "release", "upload", release_tag, f"{file_path}#{safe_filename}", "--clobber", "--repo", repo]
                 res = subprocess.run(upload_cmd)
                 if res.returncode == 0:
-                    print(f"   ✅ Successfully uploaded {safe_filename} to GitHub Releases!")
+                    print(f"   ✅ Synced {safe_filename} to GitHub Releases!")
                     uploaded = True
                 else:
                     print(f"   ⚠️  gh release upload failed with exit code {res.returncode}")
@@ -486,7 +472,23 @@ def upload_large_pdf_to_github_release(file_path, filename):
         else:
             print(f"   ⚠️  gh CLI not installed.")
 
-    if not uploaded:
+    return download_url if uploaded else None
+
+
+def upload_large_pdf_to_github_release(file_path, filename):
+    """
+    Directly uploads large documents (>25MB) to GitHub Releases (v1.0.0-assets)
+    with real-time animated upload progress (percentage, transfer speed, elapsed, and ETA).
+    Preserves document quality without aggressive secondary downsampling.
+    """
+    safe_filename = sanitize_github_asset_name(filename)
+    size = os.path.getsize(file_path)
+    size_str = format_file_size(size)
+    print(f"\n📦 Large Document (>25MB) detected: {filename} ({size_str})")
+    print(f"   🚀 Streaming optimized document to GitHub Releases CDN (v1.0.0-assets)...")
+
+    download_url = upload_asset_to_github_release(file_path, safe_filename)
+    if not download_url:
         return None
 
     return {
@@ -711,11 +713,13 @@ def sync_data_js(manifest, phone_pdfs, quiet=False, touched_files=None):
         if "releases/download/v1.0.0-assets/" in dl_url:
             old_asset = dl_url.split("releases/download/v1.0.0-assets/")[1]
             dl_url = f"https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/{sanitize_github_asset_name(old_asset)}"
-        is_large = (f_size >= 25 * 1024 * 1024) or (meta.get("storage") == "github-release")
+        is_large = (f_size >= 25 * 1024 * 1024) or (f_size == 0 and meta.get("storage") == "github-release")
         if is_large:
             cdn_url = dl_url
             if "Large Book" not in tags:
                 tags.append("Large Book")
+        else:
+            tags = [t for t in tags if t != "Large Book"]
 
         # Match existing entry in data.js by uploaded filename, safe filename, or title strictly within single object braces
         m = None
@@ -760,6 +764,17 @@ def sync_data_js(manifest, phone_pdfs, quiet=False, touched_files=None):
                 else:
                     updated_block = re.sub(r'isLargeFile:\s*(?:true|false)', 'isLargeFile: true', updated_block)
                     updated_block = re.sub(r'storage:\s*"[^"]+"', 'storage: "github-release"', updated_block)
+            else:
+                updated_block = re.sub(r',?\s*\n\s*isLargeFile:\s*(?:true|false)', '', updated_block)
+                updated_block = re.sub(r',?\s*\n\s*storage:\s*"[^"]+"', '', updated_block)
+                if "hosted on GitHub Releases for high-speed direct download" in updated_block:
+                    safe_fname_desc = fname.replace('"', '\\"')
+                    updated_block = re.sub(
+                        r'description:\s*"[^"]+"',
+                        f'description: "Uploaded document: {safe_fname_desc}. Organized under {code}."',
+                        updated_block,
+                        count=1,
+                    )
 
             if updated_block != old_block:
                 new_content = new_content.replace(old_block, updated_block, 1)
