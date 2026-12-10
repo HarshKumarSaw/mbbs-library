@@ -3950,7 +3950,7 @@ body.modal-open {
   height: 100%;
   min-height: 100%;
   border: none;
-  background: #FFFFFF;
+  background: #0B0F19;
   border-radius: 0 0 16px 16px;
   flex: 1 1 100%;
   display: none;
@@ -4097,6 +4097,7 @@ body.modal-open {
 @media (min-width: 480px) {
   .reader-actions-row {
     flex-direction: row;
+    flex-wrap: wrap;
   }
 }
 

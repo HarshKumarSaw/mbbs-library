@@ -1763,6 +1763,7 @@
       return;
     }
 
+    resetPdfViewer();
     state.activeModalResource = item;
 
     // Actual folder hierarchy breadcrumb (e.g. Anatomy / Notes / Johari)
@@ -1795,11 +1796,7 @@
       DOM.modalNewTabBtn.setAttribute("href", item.fileUrl);
       DOM.modalNewTabBtn.setAttribute("target", "_blank");
       DOM.modalNewTabBtn.setAttribute("rel", "noopener noreferrer");
-      DOM.modalNewTabBtn.onclick = (e) => {
-        try {
-          window.open(item.fileUrl, "_blank", "noopener,noreferrer");
-        } catch (err) {}
-      };
+      DOM.modalNewTabBtn.onclick = null;
     }
     if (DOM.pdfErrorOpenBtn) {
       DOM.pdfErrorOpenBtn.setAttribute("href", item.fileUrl);
@@ -1811,11 +1808,10 @@
     document.documentElement.classList.add("modal-open");
     document.body.style.overflow = "hidden";
 
-    // Immediate loading progress indicator & enable embedded viewer styling
-    showPdfLoading("Opening document on website...", 25);
-    if (DOM.pdfViewerContainer) {
-      DOM.pdfViewerContainer.classList.add("mode-embedded");
-    }
+    const isExternalHttp = Boolean(
+      item.fileUrl && (item.fileUrl.startsWith("http://") || item.fileUrl.startsWith("https://"))
+    );
+
     if (DOM.pdfToolbar) {
       DOM.pdfToolbar.style.display = "none";
     }
@@ -1824,23 +1820,52 @@
     if (DOM.pdfFloatPrevBtn) DOM.pdfFloatPrevBtn.style.display = "none";
     if (DOM.pdfFloatNextBtn) DOM.pdfFloatNextBtn.style.display = "none";
 
+    // Google embedded viewer rejects >20MB PDFs (returning 204/download prompt or error).
+    // Present the reliable reader card directly so it never triggers a broken viewer download.
+    if (isExternalHttp && sizeMB > 20) {
+      if (DOM.pdfViewerContainer) {
+        DOM.pdfViewerContainer.classList.remove("mode-embedded");
+      }
+      renderPdfReaderCard(item, { isOversizeForEmbed: true });
+      return;
+    }
+
+    // Immediate loading progress indicator & enable embedded viewer styling
+    showPdfLoading("Opening document on website...", 25);
+    if (DOM.pdfViewerContainer) {
+      DOM.pdfViewerContainer.classList.add("mode-embedded");
+    }
+
     const cardContainer = document.getElementById("pdf-reader-card-container");
     if (cardContainer) {
       cardContainer.style.display = "none";
     }
 
     // Wait for modal transition and layout dimensions to settle before loading
-    setTimeout(() => {
+    openModalDelayTimer = setTimeout(() => {
+      openModalDelayTimer = null;
+      if (
+        !DOM.pdfModal ||
+        !DOM.pdfModal.classList.contains("active") ||
+        !state.activeModalResource ||
+        state.activeModalResource.id !== item.id
+      ) {
+        return;
+      }
       loadPdfDocument(item.fileUrl, item);
     }, 160);
   }
 
   // Render In-Modal High-Yield Document Reader Experience (Zero White Square)
-  function renderPdfReaderCard(item) {
+  function renderPdfReaderCard(item, options = {}) {
+    clearEmbeddedTimers();
     stopSmoothPdfProgress();
     hidePdfLoading();
 
     if (!item || !DOM.pdfViewerContainer) return;
+
+    resetEmbeddedFrameElement(document.getElementById("pdf-embedded-frame"));
+    DOM.pdfViewerContainer.classList.remove("mode-embedded");
 
     let cardContainer = document.getElementById("pdf-reader-card-container");
     if (!cardContainer) {
@@ -1866,6 +1891,22 @@
     const pagesText = item.pages ? `${item.pages} pages` : "Verified High-Yield PDF";
     const dateText = item.date ? formatResourceDate(item.date) : "Academic Session";
 
+    const statusPillText = options.isFallback
+      ? "⚠️ In-App Preview Unavailable"
+      : (options.isOversizeForEmbed ? "⚡ Direct Cloud Stream (>20 MB)" : "⚡ High-Speed Cloud Stream");
+
+    const descText = options.isFallback
+      ? "The embedded preview did not respond or was interrupted. Open it directly in your browser's Fullscreen Reader, retry in-app view, or download it offline."
+      : (options.isOversizeForEmbed
+        ? "This document exceeds the 20 MB embedded preview limit. Open it directly in Fullscreen Reader for instant hardware-accelerated streaming, or download it."
+        : "Optimized for online study with instant page streaming, hardware acceleration, and full pinch-to-zoom.");
+
+    const retryButtonHtml = options.showRetry ? `
+            <button type="button" class="reader-btn-secondary" id="reader-retry-embed-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+              <span>Retry In-App View</span>
+            </button>` : "";
+
     cardContainer.innerHTML = `
       <div class="pdf-reader-card-wrapper">
         <div class="pdf-reader-card">
@@ -1874,7 +1915,7 @@
               <span class="reader-subject-icon">${emoji}</span>
               <span>${escapeHtml(subName)} • ${escapeHtml(catLabel)}</span>
             </span>
-            <span class="reader-stream-pill">⚡ High-Speed Cloud Stream</span>
+            <span class="reader-stream-pill">${statusPillText}</span>
           </div>
 
           <h3 class="reader-doc-title">${safeTitle}</h3>
@@ -1888,7 +1929,7 @@
           </div>
 
           <p class="reader-desc">
-            Optimized for online study with instant page streaming, hardware acceleration, and full pinch-to-zoom.
+            ${escapeHtml(descText)}
           </p>
 
           <div class="reader-actions-row">
@@ -1897,7 +1938,7 @@
               <span>Open Fullscreen Reader</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
             </a>
-
+            ${retryButtonHtml}
             <button type="button" class="reader-btn-secondary" id="reader-download-doc-btn">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
               <span>Download PDF</span>
@@ -1920,12 +1961,12 @@
     `;
     cardContainer.style.display = "block";
 
-    const launchBtn = cardContainer.querySelector("#reader-launch-fullscreen-btn");
-    if (launchBtn) {
-      launchBtn.onclick = (e) => {
-        try {
-          window.open(item.fileUrl, "_blank", "noopener,noreferrer");
-        } catch (err) {}
+    const retryBtn = cardContainer.querySelector("#reader-retry-embed-btn");
+    if (retryBtn) {
+      retryBtn.onclick = (e) => {
+        e.preventDefault();
+        showPdfLoading("Retrying in-app viewer...", 20);
+        loadPdfDocument(item.fileUrl, item, { forceReload: true });
       };
     }
 
@@ -1941,6 +1982,60 @@
   // Progressive Byte-Range Loading State & Progress Controller
   let pdfProgressTimer = null;
   let currentPdfProgress = 0;
+  let loadingOverlayToken = 0;
+  let embeddedLoadToken = 0;
+  let openModalDelayTimer = null;
+  let embeddedSwapTimer = null;
+  let embeddedWatchdogTimer = null;
+  let embeddedFailTimer = null;
+
+  function clearEmbeddedTimers() {
+    if (openModalDelayTimer) {
+      clearTimeout(openModalDelayTimer);
+      openModalDelayTimer = null;
+    }
+    if (embeddedSwapTimer) {
+      clearTimeout(embeddedSwapTimer);
+      embeddedSwapTimer = null;
+    }
+    if (embeddedWatchdogTimer) {
+      clearTimeout(embeddedWatchdogTimer);
+      embeddedWatchdogTimer = null;
+    }
+    if (embeddedFailTimer) {
+      clearTimeout(embeddedFailTimer);
+      embeddedFailTimer = null;
+    }
+  }
+
+  function isSameOriginBlankFrame(frame) {
+    if (!frame) return true;
+    try {
+      const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+      if (!doc) return false;
+      const href = doc.location && doc.location.href;
+      const isBlankUrl = !href || href === "about:blank";
+      const isEmptyBody = !doc.body || doc.body.childElementCount === 0;
+      return isBlankUrl && isEmptyBody;
+    } catch (err) {
+      // Cross-origin frame (Google Viewer) throws SecurityError once external page loads
+      return false;
+    }
+  }
+
+  function resetEmbeddedFrameElement(frame) {
+    if (!frame) return;
+    frame.onload = null;
+    frame.onerror = null;
+    frame.removeAttribute("data-loaded-url");
+    frame.removeAttribute("data-loaded-ok");
+    frame.style.display = "none";
+    try {
+      if (frame.getAttribute("src") !== "about:blank" && frame.src !== "about:blank") {
+        frame.src = "about:blank";
+      }
+    } catch (e) {}
+  }
 
   function setPdfProgress(targetPercent) {
     currentPdfProgress = Math.max(5, Math.min(100, Math.round(targetPercent)));
@@ -1975,20 +2070,26 @@
   }
 
   function completePdfLoading() {
+    const token = loadingOverlayToken;
     stopSmoothPdfProgress();
     setPdfProgress(100);
     setTimeout(() => {
-      hidePdfLoading();
+      if (token === loadingOverlayToken) {
+        hidePdfLoading();
+      }
     }, 140);
   }
 
   // Load PDF Document via in-app embedded viewer or PDF.js streaming engine
-  function loadPdfDocument(url, item) {
+  function loadPdfDocument(url, item, options = {}) {
     item = item || state.activeModalResource || MBBS_RESOURCES.find(r => r.fileUrl === url);
     startSmoothPdfProgress();
 
     // In-App Website Document Reader for cloud resources
     if (url && (url.startsWith("http://") || url.startsWith("https://"))) {
+      const token = ++embeddedLoadToken;
+      clearEmbeddedTimers();
+
       let frame = document.getElementById("pdf-embedded-frame");
       if (!frame && DOM.pdfViewerContainer) {
         frame = document.createElement("iframe");
@@ -2018,53 +2119,98 @@
       }
 
       if (frame) {
-        frame.style.display = "block";
-        const viewerUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`;
+        const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(url)}`;
 
-        // If this URL is already loaded in the frame, complete immediately
-        if (frame.getAttribute("data-loaded-url") === url && frame.src) {
+        // Reuse already-loaded frame only if it genuinely completed previously
+        if (
+          !options.forceReload &&
+          frame.getAttribute("data-loaded-url") === url &&
+          frame.getAttribute("data-loaded-ok") === "1" &&
+          frame.src &&
+          frame.src !== "about:blank"
+        ) {
+          frame.style.display = "block";
           try { window.dispatchEvent(new Event("resize")); } catch (e) {}
           setTimeout(() => completePdfLoading(), 100);
           return;
         }
 
         let loadCompleted = false;
-        let watchdogTimer = null;
 
         const markDone = () => {
-          if (loadCompleted) return;
+          if (loadCompleted || token !== embeddedLoadToken) return;
           loadCompleted = true;
-          if (watchdogTimer) clearTimeout(watchdogTimer);
+          clearEmbeddedTimers();
+          frame.setAttribute("data-loaded-url", url);
+          frame.setAttribute("data-loaded-ok", "1");
           try { window.dispatchEvent(new Event("resize")); } catch (e) {}
           completePdfLoading();
         };
 
-        frame.onload = () => {
-          setTimeout(() => {
-            try { window.dispatchEvent(new Event("resize")); } catch (e) {}
-          }, 150);
-
-          setTimeout(() => {
-            markDone();
-          }, 400);
+        const handleEmbeddedFallback = () => {
+          if (loadCompleted || token !== embeddedLoadToken) return;
+          loadCompleted = true;
+          clearEmbeddedTimers();
+          resetEmbeddedFrameElement(frame);
+          if (item) {
+            renderPdfReaderCard(item, { isFallback: true, showRetry: true });
+          } else {
+            if (DOM.pdfViewerContainer) {
+              DOM.pdfViewerContainer.classList.remove("mode-embedded");
+            }
+            showPdfError("Could not load PDF in view mode. Please use External view.");
+          }
         };
 
-        frame.setAttribute("data-loaded-url", url);
-        frame.src = viewerUrl;
+        // Reset to about:blank first so cancelled/204 loads never reuse stale frames
+        resetEmbeddedFrameElement(frame);
 
-        // Reliability watchdog: ensure initial resize calibration
-        watchdogTimer = setTimeout(() => {
-          if (!loadCompleted && frame && frame.getAttribute("data-loaded-url") === url) {
-            try {
-              window.dispatchEvent(new Event("resize"));
-            } catch (e) {}
-          }
-        }, 1500);
+        embeddedSwapTimer = setTimeout(() => {
+          embeddedSwapTimer = null;
+          if (token !== embeddedLoadToken || loadCompleted) return;
 
-        // Safety timeout: dismiss loading overlay within 4.5s max
-        setTimeout(() => {
-          markDone();
-        }, 4500);
+          frame.style.display = "block";
+
+          frame.onload = () => {
+            if (token !== embeddedLoadToken || loadCompleted) return;
+            // Ignore synchronous/aborted about:blank loads (e.g. when a 204 or cancelled download occurs)
+            if (isSameOriginBlankFrame(frame)) {
+              return;
+            }
+            setTimeout(() => {
+              if (token !== embeddedLoadToken || loadCompleted) return;
+              try { window.dispatchEvent(new Event("resize")); } catch (e) {}
+            }, 150);
+
+            setTimeout(() => {
+              markDone();
+            }, 350);
+          };
+
+          frame.onerror = () => {
+            handleEmbeddedFallback();
+          };
+
+          frame.setAttribute("data-loaded-url", url);
+          frame.src = viewerUrl;
+
+          // Reliability watchdog: nudge layout calibration during slow loads
+          embeddedWatchdogTimer = setTimeout(() => {
+            embeddedWatchdogTimer = null;
+            if (!loadCompleted && token === embeddedLoadToken && frame) {
+              try {
+                window.dispatchEvent(new Event("resize"));
+              } catch (e) {}
+            }
+          }, 1800);
+
+          // Safety timeout: if embedded viewer fails/returns 204/download is cancelled,
+          // never expose a white blank frame—switch cleanly to the interactive reader card.
+          embeddedFailTimer = setTimeout(() => {
+            embeddedFailTimer = null;
+            handleEmbeddedFallback();
+          }, 8500);
+        }, 30);
       }
       return;
     }
@@ -2725,11 +2871,10 @@
   }
 
   function resetPdfViewer() {
+    embeddedLoadToken++;
+    clearEmbeddedTimers();
     stopSmoothPdfProgress();
-    const frame = document.getElementById("pdf-embedded-frame");
-    if (frame) {
-      frame.style.display = "none";
-    }
+    resetEmbeddedFrameElement(document.getElementById("pdf-embedded-frame"));
     const cardContainer = document.getElementById("pdf-reader-card-container");
     if (cardContainer) {
       cardContainer.innerHTML = "";
@@ -2781,6 +2926,7 @@
   }
 
   function showPdfLoading(text, percent) {
+    loadingOverlayToken++;
     if (DOM.pdfLoadingOverlay) {
       DOM.pdfLoadingOverlay.classList.remove("hidden");
     }
