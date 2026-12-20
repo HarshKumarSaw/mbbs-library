@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-20 13:02:47",
+  "generated_at": "2026-12-20 17:45:35",
   "timezone": "Asia/Kolkata",
-  "total_college_sessions": 1082,
+  "total_college_sessions": 1085,
   "events": [
     {
       "uid": "k0rckfoil0j0pjl7qhm7qhum8o@google.com",
@@ -17314,6 +17314,54 @@
       "subject": "break",
       "session_type": "break",
       "raw_rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA"
+    },
+    {
+      "uid": "q8h9fvuk4aubl73mun0vqbkmn0@google.com",
+      "title": "Anatomy (Dissection)",
+      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
+      "faculty": "Anatomy Faculty",
+      "competency": "",
+      "start": "2027-06-18 14:00:00",
+      "end": "2027-06-18 15:00:00",
+      "start_iso": "2027-06-18T14:00:00",
+      "end_iso": "2027-06-18T15:00:00",
+      "all_day": false,
+      "subject": "anatomy",
+      "session_type": "dissection",
+      "raw_rrule": "FREQ=WEEKLY"
+    },
+    {
+      "uid": "9v84nuute3c1qj1ch9enevgrfo@google.com",
+      "title": "Anatomy (SDL)",
+      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
+      "faculty": "Anatomy Faculty",
+      "competency": "",
+      "start": "2027-06-18 15:00:00",
+      "end": "2027-06-18 16:00:00",
+      "start_iso": "2027-06-18T15:00:00",
+      "end_iso": "2027-06-18T16:00:00",
+      "all_day": false,
+      "subject": "anatomy",
+      "session_type": "sdl",
+      "raw_rrule": "FREQ=WEEKLY"
+    },
+    {
+      "uid": "rt6ohavamak2k4k77kq02ms1bk@google.com",
+      "title": "AETCOM (Anatomy / Physiology / Biochemistry)",
+      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
+      "faculty": "Anatomy Faculty",
+      "competency": "",
+      "start": "2027-06-18 16:00:00",
+      "end": "2027-06-18 17:00:00",
+      "start_iso": "2027-06-18T16:00:00",
+      "end_iso": "2027-06-18T17:00:00",
+      "all_day": false,
+      "subject": "anatomy",
+      "session_type": "aetcom",
+      "raw_rrule": "FREQ=WEEKLY"
     }
   ]
 }
