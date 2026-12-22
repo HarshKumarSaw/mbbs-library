@@ -12,6 +12,60 @@ const MBBS_RESOURCES = [
   // ==========================================
   // __AUTO_RESOURCES_START__
   {
+    id: "user-anat-general_anat_johari_paid-4418",
+    title: "General Anat Johari Paid",
+    subject: "anatomy",
+    category: "notes",
+    subcategories: ["notes", "johari"],
+    code: "Anatomy / Notes / Johari",
+    description: "Uploaded document: general anat johari paid .pdf. Organized under Anatomy (Notes).",
+    tags: ["Anatomy", "Notes", "Johari", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/95c4a8fc-2532-4f09-86fa-1c4cc23153e6",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/general_anat_johari_paid_.pdf",
+    fileSize: "3.6 MB",
+    pages: "8 Pages",
+    author: "HarshKumarSaw",
+    date: "22 Dec 2026",
+    updatedAt: 1797939720,
+    year: "1st Year MBBS"
+  },
+  {
+    id: "user-anat-bajrang_singh_mbbs_l-9720",
+    title: "Bajrang Singh Mbbs Lower Limb Anatomy Notes",
+    subject: "anatomy",
+    category: "notes",
+    subcategories: ["notes", "bajrang"],
+    code: "Anatomy / Notes / Bajrang",
+    description: "Uploaded document: Bajrang Singh MBBS LOWER LIMB ANATOMY NOTES .pdf. Organized under Anatomy / Notes / Bajrang.",
+    tags: ["Anatomy", "Notes", "Bajrang", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/9863b712-636b-4f38-8cfb-3df194143c70",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Bajrang_Singh_MBBS_LOWER_LIMB_ANATOMY_NOTES_.pdf",
+    fileSize: "514 KB",
+    pages: "128 Pages",
+    author: "HarshKumarSaw",
+    date: "22 Dec 2026",
+    updatedAt: 1797939707,
+    year: "1st Year MBBS"
+  },
+  {
+    id: "user-anat-thorax_anatomy_bajra-9720",
+    title: "Thorax Anatomy Bajrang",
+    subject: "anatomy",
+    category: "notes",
+    subcategories: ["notes", "bajrang"],
+    code: "Anatomy / Notes / Bajrang",
+    description: "Uploaded document: Thorax Anatomy Bajrang.pdf. Organized under Anatomy / Notes / Bajrang.",
+    tags: ["Anatomy", "Notes", "Bajrang", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/2d5558ed-1b59-49cb-9fbc-89d65296e81f",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Thorax_Anatomy_Bajrang.pdf",
+    fileSize: "453 KB",
+    pages: "87 Pages",
+    author: "HarshKumarSaw",
+    date: "22 Dec 2026",
+    updatedAt: 1797939698,
+    year: "1st Year MBBS"
+  },
+  {
     id: "user-bioc-biochemistry_practical-2198",
     title: "Biochemistry Practical",
     subject: "biochemistry",
@@ -84,25 +138,6 @@ const MBBS_RESOURCES = [
     year: "1st Year MBBS"
   },
   {
-    id: "user-anat-bajrang_thorax_anato-1680",
-    title: "Bajrang Thorax Anatomy Notes",
-    subject: "anatomy",
-    category: "notes",
-    subcategories: ["notes", "bajrang"],
-    code: "Anatomy / Notes / Bajrang",
-    description: "Uploaded document: Bajrang Thorax Anatomy Notes.pdf. Organized under Anatomy / Notes / Bajrang.",
-    tags: ["Anatomy", "Notes", "Bajrang", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/f4ffc57b-54fe-445c-b7f2-c00677693171",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Bajrang_Thorax_Anatomy_Notes.pdf",
-    fileSize: "210 KB",
-    pages: "87 Pages",
-    author: "HarshKumarSaw",
-    date: "07 Dec 2026",
-    updatedAt: 1796662122,
-    year: "1st Year MBBS"
-
-  },
-  {
     id: "user-anat-bajrang_upper_limb_a-1680",
     title: "Bajrang Upper Limb Anatomy Notes",
     subject: "anatomy",
@@ -118,25 +153,6 @@ const MBBS_RESOURCES = [
     author: "HarshKumarSaw",
     date: "07 Dec 2026",
     updatedAt: 1796662108,
-    year: "1st Year MBBS"
-
-  },
-  {
-    id: "user-anat-bajrang_lower_limb_a-1680",
-    title: "Bajrang Lower Limb Anatomy Notes",
-    subject: "anatomy",
-    category: "notes",
-    subcategories: ["notes", "bajrang"],
-    code: "Anatomy / Notes / Bajrang",
-    description: "Uploaded document: Bajrang Lower Limb Anatomy Notes.pdf. Organized under Anatomy / Notes / Bajrang.",
-    tags: ["Anatomy", "Notes", "Bajrang", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/52988956-9378-4715-b0eb-3eec5da0d308",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Bajrang_Lower_Limb_Anatomy_Notes.pdf",
-    fileSize: "391 KB",
-    pages: "128 Pages",
-    author: "HarshKumarSaw",
-    date: "07 Dec 2026",
-    updatedAt: 1796662097,
     year: "1st Year MBBS"
 
   },
@@ -643,24 +659,6 @@ const MBBS_RESOURCES = [
 
   },
   {
-    id: "user-anat-general_anat_johari_paid-4418",
-    title: "General Anat Johari Paid",
-    subject: "anatomy",
-    category: "general_anatomy",
-    subcategories: ["general_anatomy"],
-    code: "Anatomy / General Anatomy",
-    description: "Uploaded document: general anat johari paid .pdf. Organized under Anatomy (Notes).",
-    tags: ["Anatomy", "General Anatomy", "Johari", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/95c4a8fc-2532-4f09-86fa-1c4cc23153e6",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/general_anat_johari_paid_.pdf",
-    fileSize: "1.4 MB",
-    pages: "8 Pages",
-    author: "HarshKumarSaw",
-    date: "11 Nov 2026",
-    updatedAt: 1794335614,
-    year: "1st Year MBBS"
-  },
-  {
     id: "user-anat-lower_limb_johari_paid-4360",
     title: "Lower Limb Johari Paid",
     subject: "anatomy",
@@ -749,27 +747,6 @@ const MBBS_RESOURCES = [
     date: "10 Nov 2026",
     updatedAt: 1794334736,
     year: "1st Year MBBS"
-  },
-  {
-    id: "user-anat-complete_anatomy_not-5615",
-    title: "Complete Anatomy Notes Johari",
-    subject: "anatomy",
-    category: "notes",
-    subcategories: ["notes", "johari"],
-    code: "Anatomy / Notes / Johari",
-    description: "Uploaded document: Complete Anatomy Notes Johari.pdf. Comprehensive reference book (52.0 MB) hosted on GitHub Releases for high-speed direct download.",
-    tags: ["Anatomy", "Notes", "Johari", "Mobile Upload", "Large Book"],
-    fileUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Complete_Anatomy_Notes_Johari.pdf",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Complete_Anatomy_Notes_Johari.pdf",
-    fileSize: "52.0 MB",
-    pages: "325 Pages",
-    author: "HarshKumarSaw",
-    date: "10 Nov 2026",
-    updatedAt: 1794334732,
-    year: "1st Year MBBS",
-    isLargeFile: true,
-    storage: "github-release"
-
   },
   {
     id: "user-anat-upper_limb_johari_paid-4324",

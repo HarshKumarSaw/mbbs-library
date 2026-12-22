@@ -81,9 +81,11 @@
   "general anat johari paid .pdf": {
     "asset_id": "95c4a8fc-2532-4f09-86fa-1c4cc23153e6",
     "url": "https://cdn.steadylink.io/a/95c4a8fc-2532-4f09-86fa-1c4cc23153e6",
-    "size": 1496412,
+    "size": 3758874,
+    "md5": "5ff9a993f3cfb39981e3c057333587d6",
     "filename": "general anat johari paid .pdf",
-    "uploaded_at": "2026-11-10 18:33:34 UTC"
+    "uploaded_at": "2026-12-22 11:42:00 UTC",
+    "uploaded_ts": 1797939720
   },
   "neuro johari paid .pdf": {
     "asset_id": "36805bfc-99e4-4d99-b482-26f707f2dcd5",
@@ -672,5 +674,23 @@
     "filename": "Ghai's Textbook of Practical Physiology.pdf",
     "uploaded_at": "2026-12-09 13:50:21 UTC",
     "uploaded_ts": 1796824221
+  },
+  "Thorax Anatomy Bajrang.pdf": {
+    "asset_id": "2d5558ed-1b59-49cb-9fbc-89d65296e81f",
+    "url": "https://cdn.steadylink.io/a/2d5558ed-1b59-49cb-9fbc-89d65296e81f",
+    "size": 463474,
+    "md5": "3f594de8370f3ce9768f255737585703",
+    "filename": "Thorax Anatomy Bajrang.pdf",
+    "uploaded_at": "2026-12-22 11:41:38 UTC",
+    "uploaded_ts": 1797939698
+  },
+  "Bajrang Singh MBBS LOWER LIMB ANATOMY NOTES .pdf": {
+    "asset_id": "9863b712-636b-4f38-8cfb-3df194143c70",
+    "url": "https://cdn.steadylink.io/a/9863b712-636b-4f38-8cfb-3df194143c70",
+    "size": 526514,
+    "md5": "d36238736d707a6044dc794b5d435259",
+    "filename": "Bajrang Singh MBBS LOWER LIMB ANATOMY NOTES .pdf",
+    "uploaded_at": "2026-12-22 11:41:47 UTC",
+    "uploaded_ts": 1797939707
   }
 }
