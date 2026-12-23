@@ -1,24 +1,8 @@
 {
-  "generated_at": "2026-12-22 17:12:16",
+  "generated_at": "2026-12-23 09:44:18",
   "timezone": "Asia/Kolkata",
-  "total_college_sessions": 1083,
+  "total_college_sessions": 1084,
   "events": [
-    {
-      "uid": "3uu83tc80tb4no8h7s9d53fgkk@google.com",
-      "title": "Biochemistry: Body Fluids",
-      "description": "Department of Biochemistry – 1st MBBS 2026–27\\nTopic: Minerals – 06 (BC.9.1)\\nFaculty: Nidhi mam\\nTheory teaching schedule\\, November 2026.",
-      "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Nidhi mam",
-      "competency": "",
-      "start": "2026-11-23 09:00:00",
-      "end": "2026-11-23 10:00:00",
-      "start_iso": "2026-11-23T09:00:00",
-      "end_iso": "2026-11-23T10:00:00",
-      "all_day": false,
-      "subject": "biochemistry",
-      "session_type": "lecture",
-      "raw_rrule": null
-    },
     {
       "uid": "mleuldg40kqogna1jteg26d66o@google.com",
       "title": "Anatomy: Venous Drainage of Heart",
@@ -17330,6 +17314,38 @@
       "subject": "sports",
       "session_type": "sports",
       "raw_rrule": "FREQ=WEEKLY"
+    },
+    {
+      "uid": "3uu83tc80tb4no8h7s9d53fgkk@google.com",
+      "title": "Biochemistry (L)",
+      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
+      "faculty": "Biochemistry Faculty",
+      "competency": "",
+      "start": "2027-06-21 09:00:00",
+      "end": "2027-06-21 10:00:00",
+      "start_iso": "2027-06-21T09:00:00",
+      "end_iso": "2027-06-21T10:00:00",
+      "all_day": false,
+      "subject": "biochemistry",
+      "session_type": "lecture",
+      "raw_rrule": "FREQ=WEEKLY"
+    },
+    {
+      "uid": "college_lunch_2027-06-21",
+      "title": "Lunch Break",
+      "description": "Daily college lunch recess (01:00 PM – 02:00 PM).",
+      "location": "College Campus / Cafeteria",
+      "faculty": "Recess / Lunch",
+      "competency": "",
+      "start": "2027-06-21 13:00:00",
+      "end": "2027-06-21 14:00:00",
+      "start_iso": "2027-06-21T13:00:00+05:30",
+      "end_iso": "2027-06-21T14:00:00+05:30",
+      "all_day": false,
+      "subject": "break",
+      "session_type": "break",
+      "raw_rrule": null
     }
   ]
 }
