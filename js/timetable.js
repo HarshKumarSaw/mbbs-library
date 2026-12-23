@@ -1140,8 +1140,8 @@
     const now = getNowInKolkata();
     const todayStr = now.toDateString();
 
-    // In upcoming view, keep layout uncluttered so student focuses on date jumps
-    if (state.activeView === "upcoming") {
+    // In upcoming view or while any filter is active, keep layout uncluttered so matching events show right at the top
+    if (state.activeView === "upcoming" || hasActiveFilter()) {
       DOM.nowBannerContainer.innerHTML = "";
       DOM.nowBannerContainer.style.display = "none";
       return;
@@ -1440,120 +1440,43 @@
     }
   }
 
-  function isExamFilterSelected() {
-    return state.selectedSubject === "exams" || state.selectedSessionType === "test_exam";
+  function hasActiveFilter() {
+    return (
+      state.selectedSubject !== "all" ||
+      state.selectedSessionType !== "all" ||
+      state.searchQuery.trim().length > 0
+    );
   }
 
-  function getEmptyExamAction(filtered, now) {
-    const upcomingExamCount = filtered.filter((s) => s.endDate >= now).length;
-    if (upcomingExamCount <= 0) return null;
-    return {
-      label: `View Upcoming Exams (${upcomingExamCount}) →`,
-      onClick: () => switchView("upcoming", true)
-    };
+  function isExamFilterSelected() {
+    return state.selectedSubject === "exams" || state.selectedSessionType === "test_exam";
   }
 
   function renderTimeline() {
     if (!DOM.timelineContainer) return;
     const now = getNowInKolkata();
     const filtered = getFilteredSessions();
+    const filterActive = hasActiveFilter();
 
-    // Toggle Jump Bar visibility based on view
+    // Toggle Jump Bar visibility based on view or active filter
     if (DOM.jumpBar) {
-      DOM.jumpBar.style.display = state.activeView === "upcoming" ? "block" : "none";
+      DOM.jumpBar.style.display = (state.activeView === "upcoming" || filterActive) ? "block" : "none";
     }
 
-    if (state.activeView === "today") {
-      const todayStr = now.toDateString();
-      const sessionsToRender = filtered.filter((s) => s.startDate.toDateString() === todayStr);
-
-      if (sessionsToRender.length === 0) {
-        if (state.selectedSubject === "bookmarks") {
-          showEmpty("No bookmarked classes for today. Tap the bookmark star on any class to save it here!");
-        } else if (isExamFilterSelected()) {
-          showEmpty("No tests or exams scheduled for today.", getEmptyExamAction(filtered, now));
-        } else {
-          const isSunday = now.getDay() === 0;
-          showEmpty(isSunday ? "Sunday • College Closed • Rest & Revision Day 🎉" : "No college classes scheduled for today.");
-        }
-        return;
-      }
-      hideEmpty();
-
-      const dayCat = getDayCategory(sessionsToRender, now);
-      const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      const dayName = days[now.getDay()];
-      const dateStr = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
-
-      DOM.timelineContainer.innerHTML = `
-        <div class="date-divider-header is-today-header" id="date-heading-today">
-          <div class="date-header-left">
-            <span class="date-weekday">${dayName}</span>
-            <span class="date-calendar">${dateStr}</span>
-            <span class="date-badge-today">TODAY</span>
-          </div>
-          <div class="date-header-right">
-            <span class="date-count-badge ${dayCat.badgeClass}">${dayCat.label}</span>
-          </div>
-        </div>
-        ${sessionsToRender.map((s) => createSessionCardHtml(s, now)).join("")}
-      `;
-    } else if (state.activeView === "tomorrow") {
-      const tomDate = getTomorrowDateObj(now);
-      const tomY = tomDate.getFullYear();
-      const tomM = tomDate.getMonth();
-      const tomD = tomDate.getDate();
-
-      const sessionsToRender = filtered.filter((s) => {
-        const d = s.startDate;
-        return d.getFullYear() === tomY && d.getMonth() === tomM && d.getDate() === tomD;
-      });
-
-      if (sessionsToRender.length === 0) {
-        if (state.selectedSubject === "bookmarks") {
-          showEmpty("No bookmarked classes for tomorrow. Tap the bookmark star on any class to save it here!");
-        } else if (isExamFilterSelected()) {
-          showEmpty("No tests or exams scheduled for tomorrow.", getEmptyExamAction(filtered, now));
-        } else {
-          const isSunday = tomDate.getDay() === 0;
-          showEmpty(isSunday ? "Sunday • College Closed • Rest & Revision Day 🎉" : "No college classes scheduled for tomorrow.");
-        }
-        return;
-      }
-      hideEmpty();
-
-      const dayCat = getDayCategory(sessionsToRender, tomDate);
-      const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      const dayName = days[tomDate.getDay()];
-      const dateStr = `${tomDate.getDate()} ${months[tomDate.getMonth()]} ${tomDate.getFullYear()}`;
-
-      DOM.timelineContainer.innerHTML = `
-        <div class="date-divider-header is-tomorrow-header" id="date-heading-tomorrow">
-          <div class="date-header-left">
-            <span class="date-weekday">${dayName}</span>
-            <span class="date-calendar">${dateStr}</span>
-            <span class="date-badge-tomorrow">TOMORROW</span>
-          </div>
-          <div class="date-header-right">
-            <span class="date-count-badge ${dayCat.badgeClass}">${dayCat.label}</span>
-          </div>
-        </div>
-        ${sessionsToRender.map((s) => createSessionCardHtml(s, now)).join("")}
-      `;
-    } else if (state.activeView === "upcoming") {
+    if (filterActive || state.activeView === "upcoming") {
       const examFilterActive = isExamFilterSelected();
       const upcomingEnd = new Date(now.getTime() + (14 * 24 * 60 * 60 * 1000));
       const sessionsToRender = filtered.filter((s) =>
-        examFilterActive ? s.endDate >= now : (s.startDate >= now && s.startDate < upcomingEnd)
+        filterActive ? s.endDate >= now : (s.startDate >= now && s.startDate < upcomingEnd)
       );
 
       if (sessionsToRender.length === 0) {
         if (state.selectedSubject === "bookmarks") {
-          showEmpty("No upcoming bookmarked classes found in the next 14 days.");
+          showEmpty("No upcoming bookmarked classes found. Tap the bookmark star on any class to save it here!");
         } else if (examFilterActive) {
           showEmpty("No upcoming tests or exams scheduled.");
+        } else if (filterActive) {
+          showEmpty("No upcoming classes match your selected filters.");
         } else {
           showEmpty("No upcoming classes scheduled in the next 14 days.");
         }
@@ -1599,6 +1522,73 @@
       });
 
       DOM.timelineContainer.innerHTML = html;
+    } else if (state.activeView === "today") {
+      const todayStr = now.toDateString();
+      const sessionsToRender = filtered.filter((s) => s.startDate.toDateString() === todayStr);
+
+      if (sessionsToRender.length === 0) {
+        const isSunday = now.getDay() === 0;
+        showEmpty(isSunday ? "Sunday • College Closed • Rest & Revision Day 🎉" : "No college classes scheduled for today.");
+        return;
+      }
+      hideEmpty();
+
+      const dayCat = getDayCategory(sessionsToRender, now);
+      const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const dayName = days[now.getDay()];
+      const dateStr = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+      DOM.timelineContainer.innerHTML = `
+        <div class="date-divider-header is-today-header" id="date-heading-today">
+          <div class="date-header-left">
+            <span class="date-weekday">${dayName}</span>
+            <span class="date-calendar">${dateStr}</span>
+            <span class="date-badge-today">TODAY</span>
+          </div>
+          <div class="date-header-right">
+            <span class="date-count-badge ${dayCat.badgeClass}">${dayCat.label}</span>
+          </div>
+        </div>
+        ${sessionsToRender.map((s) => createSessionCardHtml(s, now)).join("")}
+      `;
+    } else if (state.activeView === "tomorrow") {
+      const tomDate = getTomorrowDateObj(now);
+      const tomY = tomDate.getFullYear();
+      const tomM = tomDate.getMonth();
+      const tomD = tomDate.getDate();
+
+      const sessionsToRender = filtered.filter((s) => {
+        const d = s.startDate;
+        return d.getFullYear() === tomY && d.getMonth() === tomM && d.getDate() === tomD;
+      });
+
+      if (sessionsToRender.length === 0) {
+        const isSunday = tomDate.getDay() === 0;
+        showEmpty(isSunday ? "Sunday • College Closed • Rest & Revision Day 🎉" : "No college classes scheduled for tomorrow.");
+        return;
+      }
+      hideEmpty();
+
+      const dayCat = getDayCategory(sessionsToRender, tomDate);
+      const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const dayName = days[tomDate.getDay()];
+      const dateStr = `${tomDate.getDate()} ${months[tomDate.getMonth()]} ${tomDate.getFullYear()}`;
+
+      DOM.timelineContainer.innerHTML = `
+        <div class="date-divider-header is-tomorrow-header" id="date-heading-tomorrow">
+          <div class="date-header-left">
+            <span class="date-weekday">${dayName}</span>
+            <span class="date-calendar">${dateStr}</span>
+            <span class="date-badge-tomorrow">TOMORROW</span>
+          </div>
+          <div class="date-header-right">
+            <span class="date-count-badge ${dayCat.badgeClass}">${dayCat.label}</span>
+          </div>
+        </div>
+        ${sessionsToRender.map((s) => createSessionCardHtml(s, now)).join("")}
+      `;
     }
 
     // Attach click listeners to session cards and bookmarks
@@ -2104,24 +2094,10 @@
               state.selectedSessionType = "all";
               if (DOM.typeSelect) DOM.typeSelect.value = "all";
             }
-            if (state.activeView !== "upcoming") {
-              const now = getNowInKolkata();
-              const matching = getFilteredSessions();
-              const targetDate = state.activeView === "tomorrow" ? getTomorrowDateObj(now) : now;
-              const hasExamOnTargetDay = matching.some((s) =>
-                s.startDate.getFullYear() === targetDate.getFullYear() &&
-                s.startDate.getMonth() === targetDate.getMonth() &&
-                s.startDate.getDate() === targetDate.getDate()
-              );
-              if (!hasExamOnTargetDay && matching.some((s) => s.endDate >= now)) {
-                updateActiveFilterCount();
-                switchView("upcoming", true);
-                return;
-              }
-            }
           }
 
           updateActiveFilterCount();
+          renderHappeningNowBanner();
           renderTimeline();
         });
       });
@@ -2132,6 +2108,7 @@
       DOM.typeSelect.addEventListener("change", (e) => {
         state.selectedSessionType = e.target.value;
         updateActiveFilterCount();
+        renderHappeningNowBanner();
         renderTimeline();
       });
     }
@@ -2142,6 +2119,7 @@
         state.searchQuery = e.target.value;
         if (DOM.searchClear) DOM.searchClear.style.display = state.searchQuery ? "block" : "none";
         updateActiveFilterCount();
+        renderHappeningNowBanner();
         renderTimeline();
       });
     }
@@ -2151,6 +2129,7 @@
         DOM.searchInput.value = "";
         DOM.searchClear.style.display = "none";
         updateActiveFilterCount();
+        renderHappeningNowBanner();
         renderTimeline();
       });
     }
