@@ -1,40 +1,8 @@
 {
-  "generated_at": "2026-12-26 14:03:56",
+  "generated_at": "2026-12-26 18:51:41",
   "timezone": "Asia/Kolkata",
-  "total_college_sessions": 1095,
+  "total_college_sessions": 1094,
   "events": [
-    {
-      "uid": "college_lunch_2026-11-26",
-      "title": "Lunch Break",
-      "description": "Daily college lunch recess (01:00 PM – 02:00 PM).",
-      "location": "College Campus / Cafeteria",
-      "faculty": "Recess / Lunch",
-      "competency": "",
-      "start": "2026-11-26 13:00:00",
-      "end": "2026-11-26 14:00:00",
-      "start_iso": "2026-11-26T13:00:00+05:30",
-      "end_iso": "2026-11-26T14:00:00+05:30",
-      "all_day": false,
-      "subject": "break",
-      "session_type": "break",
-      "raw_rrule": null
-    },
-    {
-      "uid": "0tceej5dfo5dnepgah1g84qos4@google.com",
-      "title": "Biochemistry Practical: Abnormal Constituents of Urine Unknown Sample",
-      "description": "Topic: Abnormal Constituents of Urine Unknown Sample (Competency: 14.3)\\nFaculty: All faculty\\nPractical Preparation: Mr. Millan Biswas\\nDepartment: Department of Biochemistry\\, Late Shri BRK Memorial Govt. Medical College\\, Jagdalpur",
-      "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "All faculty",
-      "competency": "14.3)",
-      "start": "2026-11-26 15:00:00",
-      "end": "2026-11-26 17:00:00",
-      "start_iso": "2026-11-26T15:00:00",
-      "end_iso": "2026-11-26T17:00:00",
-      "all_day": false,
-      "subject": "biochemistry",
-      "session_type": "practical",
-      "raw_rrule": null
-    },
     {
       "uid": "kb4i31k3go0ah8knfoq6l62uug@google.com",
       "title": "Physiology: Liver Function Test",
@@ -17521,6 +17489,22 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
+      "raw_rrule": "FREQ=WEEKLY"
+    },
+    {
+      "uid": "0tceej5dfo5dnepgah1g84qos4@google.com",
+      "title": "Physiology / Biochemistry (Practical)",
+      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
+      "faculty": "Physiology Faculty",
+      "competency": "",
+      "start": "2027-06-24 15:00:00",
+      "end": "2027-06-24 17:00:00",
+      "start_iso": "2027-06-24T15:00:00",
+      "end_iso": "2027-06-24T17:00:00",
+      "all_day": false,
+      "subject": "physiology",
+      "session_type": "practical",
       "raw_rrule": "FREQ=WEEKLY"
     }
   ]
