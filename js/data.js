@@ -12,6 +12,42 @@ const MBBS_RESOURCES = [
   // ==========================================
   // __AUTO_RESOURCES_START__
   {
+    id: "user-anat-thorax_anatomy_bajra-7401",
+    title: "Thorax Anatomy Bajrang",
+    subject: "anatomy",
+    category: "notes",
+    subcategories: ["notes", "bajrang"],
+    code: "Anatomy / Notes / Bajrang",
+    description: "Uploaded document: Thorax Anatomy Bajrang.pdf. Organized under Anatomy / Notes / Bajrang.",
+    tags: ["Anatomy", "Notes", "Bajrang", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/2d5558ed-1b59-49cb-9fbc-89d65296e81f",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Thorax_Anatomy_Bajrang.pdf",
+    fileSize: "453 KB",
+    pages: "87 Pages",
+    author: "HarshKumarSaw",
+    date: "27 Dec 2026",
+    updatedAt: 1798387401,
+    year: "1st Year MBBS"
+  },
+  {
+    id: "user-anat-bajrang_singh_mbbs_l-7401",
+    title: "Bajrang Singh Mbbs Lower Limb Anatomy Notes",
+    subject: "anatomy",
+    category: "notes",
+    subcategories: ["notes", "bajrang"],
+    code: "Anatomy / Notes / Bajrang",
+    description: "Uploaded document: Bajrang Singh MBBS LOWER LIMB ANATOMY NOTES .pdf. Organized under Anatomy / Notes / Bajrang.",
+    tags: ["Anatomy", "Notes", "Bajrang", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/9863b712-636b-4f38-8cfb-3df194143c70",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Bajrang_Singh_MBBS_LOWER_LIMB_ANATOMY_NOTES_.pdf",
+    fileSize: "514 KB",
+    pages: "128 Pages",
+    author: "HarshKumarSaw",
+    date: "27 Dec 2026",
+    updatedAt: 1798387393,
+    year: "1st Year MBBS"
+  },
+  {
     id: "user-anat-general_anat_johari_paid-4418",
     title: "General Anat Johari Paid",
     subject: "anatomy",
