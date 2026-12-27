@@ -698,5 +698,98 @@
     "status": "ready",
     "storage": "github-release",
     "is_large_file": true
+  },
+  "Upper Limb Anatomy Notes Bajrang.pdf": {
+    "asset_id": "gh-release-Upper_Limb_Anatomy_Notes_Bajrang.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Upper_Limb_Anatomy_Notes_Bajrang.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Upper_Limb_Anatomy_Notes_Bajrang.pdf",
+    "size": 32903498,
+    "md5": "10a9a0aaf28d6217d89865956f25412a",
+    "uploaded_at": "2026-12-27 18:19:50 UTC",
+    "uploaded_ts": 1798395590,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
+  },
+  "GENERAL ANATOMY NOTES Bajrang.pdf": {
+    "asset_id": "6cc6547e-5c0d-4367-91d8-7b923e710bac",
+    "url": "https://cdn.steadylink.io/a/6cc6547e-5c0d-4367-91d8-7b923e710bac",
+    "size": 18048492,
+    "md5": "81d3cfb54df63771ce4c42fcedb41110",
+    "filename": "GENERAL ANATOMY NOTES Bajrang.pdf",
+    "uploaded_at": "2026-12-27 18:20:43 UTC",
+    "uploaded_ts": 1798395643
+  },
+  "head, neck, face.pdf": {
+    "asset_id": "93fee58c-5e17-44fe-a4a1-b2c3a3f3c4e5",
+    "url": "https://cdn.steadylink.io/a/93fee58c-5e17-44fe-a4a1-b2c3a3f3c4e5",
+    "size": 14825185,
+    "md5": "7346802ea25f90a3e4e9f68cc1bd06bd",
+    "filename": "head, neck, face.pdf",
+    "uploaded_at": "2026-12-27 18:24:05 UTC",
+    "uploaded_ts": 1798395845
+  },
+  "gen anat.pdf": {
+    "asset_id": "62317b41-f0e4-4034-9e06-7843dcca73e9",
+    "url": "https://cdn.steadylink.io/a/62317b41-f0e4-4034-9e06-7843dcca73e9",
+    "size": 15706389,
+    "md5": "b4c3c7859ea3d3be6e08044d915b8edc",
+    "filename": "gen anat.pdf",
+    "uploaded_at": "2026-12-27 18:24:59 UTC",
+    "uploaded_ts": 1798395899
+  },
+  "Thorax.pdf": {
+    "asset_id": "0881eb4d-6ba4-41f3-b0ed-6cd55d70ae0c",
+    "url": "https://cdn.steadylink.io/a/0881eb4d-6ba4-41f3-b0ed-6cd55d70ae0c",
+    "size": 11996265,
+    "md5": "6d160984ada89c0863fa8981b7ce0aca",
+    "filename": "Thorax.pdf",
+    "uploaded_at": "2026-12-27 18:25:32 UTC",
+    "uploaded_ts": 1798395932
+  },
+  "pelvic.pdf": {
+    "asset_id": "b7af6304-fd4a-41e9-8895-890106236bbe",
+    "url": "https://cdn.steadylink.io/a/b7af6304-fd4a-41e9-8895-890106236bbe",
+    "size": 25286832,
+    "md5": "00e5db194a72b6e1a28347ea4131c23a",
+    "filename": "pelvic.pdf",
+    "uploaded_at": "2026-12-27 18:28:18 UTC",
+    "uploaded_ts": 1798396098
+  },
+  "upper limb.pdf": {
+    "asset_id": "927f0645-3f09-4382-b9d6-284a5f46f992",
+    "url": "https://cdn.steadylink.io/a/927f0645-3f09-4382-b9d6-284a5f46f992",
+    "size": 20834177,
+    "md5": "8e46f49d7a272da5d6d271bf0ca5966a",
+    "filename": "upper limb.pdf",
+    "uploaded_at": "2026-12-27 18:29:13 UTC",
+    "uploaded_ts": 1798396153
+  },
+  "neuroanat.pdf": {
+    "asset_id": "39958f94-feda-4814-a8f2-7e0d2832933c",
+    "url": "https://cdn.steadylink.io/a/39958f94-feda-4814-a8f2-7e0d2832933c",
+    "size": 17384792,
+    "md5": "da6c38d05fae23dc294d03bc6e0927cf",
+    "filename": "neuroanat.pdf",
+    "uploaded_at": "2026-12-27 18:30:06 UTC",
+    "uploaded_ts": 1798396206
+  },
+  "Abdomen .pdf": {
+    "asset_id": "fd7f5076-da83-4379-a720-5dad0a2342fb",
+    "url": "https://cdn.steadylink.io/a/fd7f5076-da83-4379-a720-5dad0a2342fb",
+    "size": 23006698,
+    "md5": "d1dad3a6f6e888c0b7bf59232969dbcf",
+    "filename": "Abdomen .pdf",
+    "uploaded_at": "2026-12-27 18:31:06 UTC",
+    "uploaded_ts": 1798396266
+  },
+  "lower limb.pdf": {
+    "asset_id": "90c7773c-04f0-4af3-b02b-009468bdeb93",
+    "url": "https://cdn.steadylink.io/a/90c7773c-04f0-4af3-b02b-009468bdeb93",
+    "size": 20862361,
+    "md5": "db75eb6eb11f1a3057d733be93d71937",
+    "filename": "lower limb.pdf",
+    "uploaded_at": "2026-12-27 18:32:04 UTC",
+    "uploaded_ts": 1798396324
   }
 }
