@@ -726,6 +726,66 @@ PDF_MIN_COMPRESS_BYTES=25165824   # 24 MB (24 * 1024 * 1024)
 PDF_TARGET_MAX_BYTES=26214400     # 25 MB (25 * 1024 * 1024)
 LAST_OPT_CHANGED=0
 
+_verify_pdf_integrity() {
+    local input_pdf="$1"
+    local output_pdf="$2"
+    local expected_pages="$3"
+
+    local out_pages
+    out_pages=$(qpdf --show-npages "$output_pdf" 2>/dev/null || echo 0)
+    if [ "$out_pages" -ne "$expected_pages" ]; then
+        echo -e "      ${YELLOW}⚠️  Verification failed: page count mismatch (${out_pages}/${expected_pages}).${RESET}"
+        return 1
+    fi
+
+    if ! python3 - "$input_pdf" "$output_pdf" << 'PYEOF'
+import json, subprocess, sys
+
+def inspect(path):
+    p = subprocess.run(
+        ["qpdf", "--json", "--json-stream-data=none", path],
+        capture_output=True, text=True
+    )
+    if p.returncode not in (0, 3):
+        return None
+    d = json.loads(p.stdout)
+    objs = d["qpdf"][1]
+    pages = d["pages"]
+    xobj_pages = 0
+    for pg in pages:
+        res = objs.get("obj:" + pg["object"], {}).get("value", {}).get("/Resources", {})
+        if isinstance(res, str):
+            res = objs.get("obj:" + res, {}).get("value", {})
+        if "/XObject" in res:
+            xobj_pages += 1
+    img_objs = 0
+    for v in objs.values():
+        if isinstance(v, dict):
+            sd = v.get("stream", {}).get("dict")
+            if isinstance(sd, dict) and sd.get("/Subtype") == "/Image":
+                img_objs += 1
+    return len(pages), xobj_pages, img_objs
+
+inp = inspect(sys.argv[1])
+out = inspect(sys.argv[2])
+if inp is None or out is None:
+    sys.exit(0)
+in_p, in_x, in_i = inp
+out_p, out_x, out_i = out
+if in_i > 0 and out_i == 0:
+    print(f"All {in_i} embedded image(s) were stripped.", file=sys.stderr)
+    sys.exit(1)
+if in_x >= 3 and in_i > 0 and out_x * 100 < in_x * 90:
+    print(f"XObject pages dropped from {in_x}/{in_p} to {out_x}/{out_p}.", file=sys.stderr)
+    sys.exit(1)
+PYEOF
+    then
+        echo -e "      ${YELLOW}⚠️  Verification failed: output PDF appears to have lost page images/content.${RESET}"
+        return 1
+    fi
+    return 0
+}
+
 _run_gs_tier() {
     local input_pdf="$1"
     local output_pdf="$2"
@@ -745,6 +805,7 @@ _run_gs_tier() {
         -sDEVICE=pdfwrite
         -dCompatibilityLevel=1.5
         "-dPDFSETTINGS=$pdf_settings"
+        -dColorConversionStrategy=/RGB
         -dDownsampleColorImages=true
         -dColorImageDownsampleType=/Bicubic
         "-dColorImageResolution=$color_dpi"
@@ -796,6 +857,19 @@ _run_gs_tier() {
         gs_ok=0
     fi
     printf "\r%96s\r" ""
+
+    if [ "$gs_ok" -eq 1 ] && [ -s "$tmp_err" ]; then
+        if grep -qiE "Cannot use DeviceIndependentColor|Cannot use /Managed or /Simple replacement strategy|error executing PDF token|Unrecoverable error" "$tmp_err"; then
+            echo -e "      ${YELLOW}⚠️  Ghostscript reported a content/color error during ${tier_label}; discarding unsafe output.${RESET}"
+            gs_ok=0
+        fi
+    fi
+
+    if [ "$gs_ok" -eq 1 ] && [ -s "$tmp_gs" ]; then
+        if ! _verify_pdf_integrity "$input_pdf" "$tmp_gs" "$total_pages"; then
+            gs_ok=0
+        fi
+    fi
 
     if [ "$gs_ok" -eq 1 ] && [ -s "$tmp_gs" ]; then
         if qpdf --linearize "$tmp_gs" "$tmp_lin" 2>/dev/null && [ -s "$tmp_lin" ]; then

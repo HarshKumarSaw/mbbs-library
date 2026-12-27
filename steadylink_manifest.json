@@ -676,21 +676,27 @@
     "uploaded_ts": 1796824221
   },
   "Thorax Anatomy Bajrang.pdf": {
-    "asset_id": "2d5558ed-1b59-49cb-9fbc-89d65296e81f",
-    "url": "https://cdn.steadylink.io/a/2d5558ed-1b59-49cb-9fbc-89d65296e81f",
-    "size": 463474,
-    "md5": "beed1deae77aeb92c4a0cc3e10dbcd52",
-    "filename": "Thorax Anatomy Bajrang.pdf",
-    "uploaded_at": "2026-12-27 16:03:21 UTC",
-    "uploaded_ts": 1798387401
+    "asset_id": "gh-release-Thorax_Anatomy_Bajrang.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Thorax_Anatomy_Bajrang.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Thorax_Anatomy_Bajrang.pdf",
+    "size": 28058082,
+    "md5": "fa70953cbecfb596dfeadd314b203dcb",
+    "uploaded_at": "2026-12-27 16:35:39 UTC",
+    "uploaded_ts": 1798389339,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
   },
   "Bajrang Singh MBBS LOWER LIMB ANATOMY NOTES .pdf": {
-    "asset_id": "9863b712-636b-4f38-8cfb-3df194143c70",
-    "url": "https://cdn.steadylink.io/a/9863b712-636b-4f38-8cfb-3df194143c70",
-    "size": 526514,
-    "md5": "53e8573557ddbbf1f93375fbc44c1fd3",
-    "filename": "Bajrang Singh MBBS LOWER LIMB ANATOMY NOTES .pdf",
-    "uploaded_at": "2026-12-27 16:03:13 UTC",
-    "uploaded_ts": 1798387393
+    "asset_id": "gh-release-Bajrang_Singh_MBBS_LOWER_LIMB_ANATOMY_NOTES_.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Bajrang_Singh_MBBS_LOWER_LIMB_ANATOMY_NOTES_.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Bajrang_Singh_MBBS_LOWER_LIMB_ANATOMY_NOTES_.pdf",
+    "size": 43298047,
+    "md5": "c3b58863ce7086c0f5114b943e82fb5c",
+    "uploaded_at": "2026-12-27 16:33:56 UTC",
+    "uploaded_ts": 1798389236,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
   }
 }
