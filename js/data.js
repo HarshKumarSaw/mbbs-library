@@ -12,6 +12,24 @@ const MBBS_RESOURCES = [
   // ==========================================
   // __AUTO_RESOURCES_START__
   {
+    id: "user-phys-physiology_term_1_an-2627",
+    title: "Physiology Term 1 Answers",
+    subject: "physiology",
+    category: "term",
+    subcategories: ["term"],
+    code: "Physiology / Term",
+    description: "Uploaded document: Physiology Term 1 Answers .pdf. Organized under Physiology / Term.",
+    tags: ["Physiology", "Term", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/b03324fe-c349-4670-8a91-afdcfd92c39a",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Physiology_Term_1_Answers_.pdf",
+    fileSize: "5.2 MB",
+    pages: "17 Pages",
+    author: "HarshKumarSaw",
+    date: "30 Dec 2026",
+    updatedAt: 1798572618,
+    year: "1st Year MBBS"
+  },
+  {
     id: "user-phys-indu_khurana_physiol-2944",
     title: "Indu Khurana Physiology",
     subject: "physiology",
