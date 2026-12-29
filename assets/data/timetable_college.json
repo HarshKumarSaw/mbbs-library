@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28 22:26:51",
+  "generated_at": "2026-12-29 12:55:49",
   "timezone": "Asia/Kolkata",
   "total_college_sessions": 1094,
   "events": [
@@ -2197,8 +2197,8 @@
     },
     {
       "uid": "uf39ijhd9rk400e83jhj9cmidg@google.com",
-      "title": "SDL (Physiology / Biochemistry)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "SDL – Physiology",
+      "description": "Department of Physiology – Special Class Schedule (28.12.2026–02.01.2027)\\nSession: SDL (Wednesday\\, 2:00–3:00 PM)\\nConfirmed in this week's special classes schedule.",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Physiology Faculty",
       "competency": "",
@@ -2209,7 +2209,7 @@
       "all_day": false,
       "subject": "physiology",
       "session_type": "sdl",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "4j6lv872uab68m731h214kb1s0@google.com",
@@ -2422,7 +2422,7 @@
     {
       "uid": "mun7ocd983rpbcbbjchhbfc6go@google.com",
       "title": "AETCOM – Biochemistry: Class Test 05 (Water\\, Electrolytes & Nutrition)",
-      "description": "Department of Biochemistry – Special Class Schedule\\, 1st MBBS 2026–27\\nSession: AETCOM (listed as Friday 4:00–5:00 PM\\, dated 27/12/2026 which is a Sunday – verify date with department)\\nTopic: Class Test 05 – Water\\, Electrolytes & Nutrition\\nFaculty: Dr. H. Sarathe\\nDate marked tentative in the departmental schedule.",
+      "description": "Department of Biochemistry – Special Class Schedule\\, 1st MBBS 2026–27\\nSession: AETCOM (Friday\\, 01-01-2027\\, 4:00–5:00 PM)\\nTopic: Class Test 05 – Water\\, Electrolytes & Nutrition\\nFaculty: Dr. H. Sarathe\\nConfirmed in this week's special classes schedule (28.12.2026–02.01.2027).",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Dr. H. Sarathe",
       "competency": "",
@@ -2453,8 +2453,8 @@
     },
     {
       "uid": "7suhgvmilp6b3o7rqlehevl42c@google.com",
-      "title": "ECE (Physiology)",
-      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 23-12-2026 (No. 343/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nSession: ECE (Physiology)\\, 10:00 AM–1:00 PM",
+      "title": "ECE – Physiology",
+      "description": "Department of Physiology – Special Class Schedule (28.12.2026–02.01.2027)\\nSession: ECE (Saturday\\, 02-01-2027\\, 10:00 AM–1:00 PM)\\nAlso listed on Department of Anatomy Time Table (2026 Batch)\\, dated 23-12-2026 (No. 343/GMC/2026).\\nConfirmed in this week's special classes schedule.",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Physiology Faculty",
       "competency": "",
