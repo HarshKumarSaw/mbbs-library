@@ -791,5 +791,17 @@
     "filename": "lower limb.pdf",
     "uploaded_at": "2026-12-27 18:32:04 UTC",
     "uploaded_ts": 1798396324
+  },
+  "Indu Khurana Physiology.pdf": {
+    "asset_id": "gh-release-Indu_Khurana_Physiology.pdf",
+    "url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Indu_Khurana_Physiology.pdf",
+    "download_url": "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Indu_Khurana_Physiology.pdf",
+    "size": 70038962,
+    "md5": "acfb7268f7b1d19594b2055fe5910dd8",
+    "uploaded_at": "2026-12-29 16:48:56 UTC",
+    "uploaded_ts": 1798562936,
+    "status": "ready",
+    "storage": "github-release",
+    "is_large_file": true
   }
 }

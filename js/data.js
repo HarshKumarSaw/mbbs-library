@@ -12,6 +12,27 @@ const MBBS_RESOURCES = [
   // ==========================================
   // __AUTO_RESOURCES_START__
   {
+    id: "user-phys-indu_khurana_physiol-2944",
+    title: "Indu Khurana Physiology",
+    subject: "physiology",
+    category: "books",
+    subcategories: ["books"],
+    code: "Physiology / Books",
+    description: "Uploaded document: Indu Khurana Physiology.pdf. Comprehensive reference book (66.8 MB) hosted on GitHub Releases for high-speed direct download.",
+    tags: ["Physiology", "Books", "Mobile Upload", "Large Book"],
+    fileUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Indu_Khurana_Physiology.pdf",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Indu_Khurana_Physiology.pdf",
+    fileSize: "66.8 MB",
+    pages: "1014 Pages",
+    author: "HarshKumarSaw",
+    date: "29 Dec 2026",
+    updatedAt: 1798562936,
+    year: "1st Year MBBS",
+    isLargeFile: true,
+    storage: "github-release"
+
+  },
+  {
     id: "user-anat-lower_limb_pdf-6326",
     title: "Lower Limb",
     subject: "anatomy",
