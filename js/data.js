@@ -12,6 +12,42 @@ const MBBS_RESOURCES = [
   // ==========================================
   // __AUTO_RESOURCES_START__
   {
+    id: "user-phys-hematology_practical-2307",
+    title: "Hematology Practical Journal",
+    subject: "physiology",
+    category: "practicals",
+    subcategories: ["practicals"],
+    code: "Physiology / Practicals",
+    description: "Uploaded document: Hematology Practical Journal.pdf. Organized under Physiology / Practicals.",
+    tags: ["Physiology", "Practicals", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/14476323-5630-4b9e-96cf-eda991019b92",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Hematology_Practical_Journal.pdf",
+    fileSize: "8.7 MB",
+    pages: "62 Pages",
+    author: "HarshKumarSaw",
+    date: "30 Dec 2026",
+    updatedAt: 1798652299,
+    year: "1st Year MBBS"
+  },
+  {
+    id: "user-phys-human_physiology_pra-2307",
+    title: "Human Physiology Practical Journal",
+    subject: "physiology",
+    category: "practicals",
+    subcategories: ["practicals"],
+    code: "Physiology / Practicals",
+    description: "Uploaded document: Human Physiology Practical Journal.pdf. Organized under Physiology / Practicals.",
+    tags: ["Physiology", "Practicals", "Mobile Upload"],
+    fileUrl: "https://cdn.steadylink.io/a/058d119b-ec99-47ab-b91a-5aa3617c8a29",
+    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Human_Physiology_Practical_Journal.pdf",
+    fileSize: "3.7 MB",
+    pages: "10 Pages",
+    author: "HarshKumarSaw",
+    date: "30 Dec 2026",
+    updatedAt: 1798652165,
+    year: "1st Year MBBS"
+  },
+  {
     id: "user-phys-physiology_term_1_an-2627",
     title: "Physiology Term 1 Answers",
     subject: "physiology",
@@ -379,24 +415,6 @@ const MBBS_RESOURCES = [
     author: "HarshKumarSaw",
     date: "04 Dec 2026",
     updatedAt: 1796405258,
-    year: "1st Year MBBS"
-  },
-  {
-    id: "user-phys-physiology_practical-1680",
-    title: "Physiology Practical",
-    subject: "physiology",
-    category: "practicals",
-    subcategories: ["practicals"],
-    code: "Physiology / Practicals",
-    description: "Uploaded document: Physiology Practical.pdf. Organized under Physiology (Practicals).",
-    tags: ["Physiology", "Practicals", "Mobile Upload"],
-    fileUrl: "https://cdn.steadylink.io/a/3aa9201d-5f23-40b6-9389-01c13efa1899",
-    downloadUrl: "https://github.com/HarshKumarSaw/mbbs-library/releases/download/v1.0.0-assets/Physiology_Practical.pdf",
-    fileSize: "8.7 MB",
-    pages: "62 Pages",
-    author: "HarshKumarSaw",
-    date: "30 Nov 2026",
-    updatedAt: 1796048818,
     year: "1st Year MBBS"
   },
   {
