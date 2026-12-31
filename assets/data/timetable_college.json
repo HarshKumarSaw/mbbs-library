@@ -1,72 +1,8 @@
 {
-  "generated_at": "2026-12-30 16:33:59",
+  "generated_at": "2026-12-31 10:31:10",
   "timezone": "Asia/Kolkata",
-  "total_college_sessions": 1096,
+  "total_college_sessions": 1097,
   "events": [
-    {
-      "uid": "e9im6r31d5miqobjedkn6t1dehp62tj5dgmn0sj579r32ej8c5p76q3jc5rj0ca0ctmm2qbc5phmur9q61h66d37ccom4q1icpmn4qpncdpm4qji6lhm2prl70@google.com",
-      "title": "🚌 Travel",
-      "description": "<i>This event was created by <a href=\"https://app.reclaim.ai/landing/about?name=Harsh+Kumar+Saw&utm_source=calendar&utm_campaign=calendar-referral&utm_medium=buffer-event&utm_term=lPb6P\">Reclaim</a>.</i><p>Harsh Kumar is traveling at this time and may not be available for calls or meetings. You may book over it\\, but we encourage you to find another time to avoid scheduling conflicts.</p>",
-      "location": "Lt. BRKM Govt. Medical College, Jagdalpur",
-      "faculty": "Department Faculty",
-      "competency": "",
-      "start": "2026-12-01 08:30:00",
-      "end": "2026-12-01 09:00:00",
-      "start_iso": "2026-12-01T08:30:00",
-      "end_iso": "2026-12-01T09:00:00",
-      "all_day": false,
-      "subject": "general",
-      "session_type": "lecture",
-      "raw_rrule": null
-    },
-    {
-      "uid": "0bc4gc1bh2fmrk7csbjr5cagu8@google.com",
-      "title": "Anatomy: Face-I – Muscles of Face (AN 28.1\\, 28.6)",
-      "description": "Department of Anatomy – MBBS 2026 Batch\\nTopic: Face-I – Muscles of Face\\nCompetencies: AN 28.1\\, AN 28.6\\nFaculty: AR",
-      "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal\\, Jagdalpur",
-      "faculty": "AR",
-      "competency": "AN 28.1",
-      "start": "2026-12-01 09:00:00",
-      "end": "2026-12-01 10:00:00",
-      "start_iso": "2026-12-01T09:00:00",
-      "end_iso": "2026-12-01T10:00:00",
-      "all_day": false,
-      "subject": "anatomy",
-      "session_type": "lecture",
-      "raw_rrule": null
-    },
-    {
-      "uid": "e9im6r31d5miqobjedkn6t1dehp62tj5dgmn0rrjegt7cc9qd1gn4sr8edgnec1h81jmqob9dgn66rrd78o64opkcthj2oj869j6qsjb6thn6ojae8qm6ob7eks0@google.com",
-      "title": "🚌 Travel",
-      "description": "<i>This event was created by <a href=\"https://app.reclaim.ai/landing/about?name=Harsh+Kumar+Saw&utm_source=calendar&utm_campaign=calendar-referral&utm_medium=buffer-event&utm_term=lPb6P\">Reclaim</a>.</i><p>Harsh Kumar is traveling at this time and may not be available for calls or meetings. You may book over it\\, but we encourage you to find another time to avoid scheduling conflicts.</p>",
-      "location": "Lt. BRKM Govt. Medical College, Jagdalpur",
-      "faculty": "Department Faculty",
-      "competency": "",
-      "start": "2026-12-01 10:00:00",
-      "end": "2026-12-01 10:30:00",
-      "start_iso": "2026-12-01T10:00:00",
-      "end_iso": "2026-12-01T10:30:00",
-      "all_day": false,
-      "subject": "general",
-      "session_type": "lecture",
-      "raw_rrule": null
-    },
-    {
-      "uid": "e9im6r31d5miqobjedkn6t1dehp62tj5dgmn0sj579r32ej8c5p76q3jc5rj0ca0ctmm2qbc5phmur9q75ojaprkc8o6me1pdppn0d9l75lj4p9g6hh74dbe60@google.com",
-      "title": "🚌 Travel",
-      "description": "<i>This event was created by <a href=\"https://app.reclaim.ai/landing/about?name=Harsh+Kumar+Saw&utm_source=calendar&utm_campaign=calendar-referral&utm_medium=buffer-event&utm_term=lPb6P\">Reclaim</a>.</i><p>Harsh Kumar is traveling at this time and may not be available for calls or meetings. You may book over it\\, but we encourage you to find another time to avoid scheduling conflicts.</p>",
-      "location": "Lt. BRKM Govt. Medical College, Jagdalpur",
-      "faculty": "Department Faculty",
-      "competency": "",
-      "start": "2026-12-01 10:30:00",
-      "end": "2026-12-01 11:00:00",
-      "start_iso": "2026-12-01T10:30:00",
-      "end_iso": "2026-12-01T11:00:00",
-      "all_day": false,
-      "subject": "general",
-      "session_type": "lecture",
-      "raw_rrule": null
-    },
     {
       "uid": "9q5gtb0k89nsp559k2e04br5n0@google.com",
       "title": "Anatomy: DOAP – Normal Verticalis & Normal Occipitalis (AN 26.2)",
@@ -2437,11 +2373,11 @@
     },
     {
       "uid": "mleuldg40kqogna1jteg26d66o@google.com",
-      "title": "Anatomy (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy (Histo): Lymphoid Tissue (AN 70.2)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: Histo – Lymphoid Tissue\\nCompetency: AN 70.2\\nFaculty: Mr. Hussain B. Shaik (HBS)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
-      "competency": "",
+      "faculty": "Mr. Hussain B. Shaik (HBS",
+      "competency": "AN 70.2",
       "start": "2027-01-04 10:00:00",
       "end": "2027-01-04 11:00:00",
       "start_iso": "2027-01-04T10:00:00",
@@ -2449,7 +2385,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "t2lb9i81ankt1n21midcq0u1gk@google.com",
@@ -2501,11 +2437,11 @@
     },
     {
       "uid": "apjdogvcarjhhr9tqu9hi8uduc@google.com",
-      "title": "Anatomy (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy: IX\\, X\\, XI & XII Nerves in the Neck (AN 35.7)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: IX\\, X\\, XI\\, & XII Nerve in the Neck\\nCompetency: AN 35.7\\nFaculty: FKK",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
-      "competency": "",
+      "faculty": "FKK",
+      "competency": "AN 35.7",
       "start": "2027-01-04 14:00:00",
       "end": "2027-01-04 15:00:00",
       "start_iso": "2027-01-04T14:00:00",
@@ -2513,12 +2449,12 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "q56db4io5rnkcthidoi6khj4c4@google.com",
-      "title": "Anatomy (Dissection)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy (Histology): GP A (01–75)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nSession: Histology – GP A (Roll Nos. 01–75) [Your group – Roll No. 51]\\nNote: GP B (76–150) has DH.",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Anatomy Faculty",
       "competency": "",
@@ -2528,16 +2464,16 @@
       "end_iso": "2027-01-04T17:00:00",
       "all_day": false,
       "subject": "anatomy",
-      "session_type": "dissection",
-      "raw_rrule": "FREQ=WEEKLY"
+      "session_type": "lecture",
+      "raw_rrule": null
     },
     {
       "uid": "gg2ssag9eevbcimqk4smldhvqs@google.com",
-      "title": "Anatomy (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy: Cervical (Cx) Sympathetic Chain (AN 35.6)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: Cx (Cervical) Sympathetic Chain\\nCompetency: AN 35.6\\nFaculty: SD",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
-      "competency": "",
+      "faculty": "SD",
+      "competency": "AN 35.6",
       "start": "2027-01-05 09:00:00",
       "end": "2027-01-05 10:00:00",
       "start_iso": "2027-01-05T09:00:00",
@@ -2545,7 +2481,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "vbjshr7at3isdjf8q4o81k3ukg@google.com",
@@ -2565,8 +2501,8 @@
     },
     {
       "uid": "a72copg822k238rra1nreqdmsc@google.com",
-      "title": "Anatomy (Dissection)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy (Dissection – DH): GP A (01–75)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nSession: Dissection Hall (DH) – GP A (Roll Nos. 01–75) [Your group – Roll No. 51]\\nNote: GP B (76–150) has Histology.",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Anatomy Faculty",
       "competency": "",
@@ -2577,7 +2513,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "dissection",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "ov14q8lde92smsrnepdq3fv9is@google.com",
@@ -2597,11 +2533,11 @@
     },
     {
       "uid": "0puaas0tvhrsuno3anvdp4kivk@google.com",
-      "title": "Anatomy (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy: Palatine Tonsil (AN 36.1\\, 36.2\\, 36.4)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: Palatine Tonsil\\nCompetencies: AN 36.1\\, 36.2\\, 36.4\\nFaculty: RD",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
-      "competency": "",
+      "faculty": "RD",
+      "competency": "AN 36.1",
       "start": "2027-01-05 14:00:00",
       "end": "2027-01-05 15:00:00",
       "start_iso": "2027-01-05T14:00:00",
@@ -2609,7 +2545,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "7vkfhn2s7m26dpmcst93eun460@google.com",
@@ -2645,11 +2581,11 @@
     },
     {
       "uid": "kochggc55armvhvldt27no85i4@google.com",
-      "title": "Anatomy (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy: Pharynx - I (AN 36.3)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: Pharynx - I\\nCompetency: AN 36.3\\nFaculty: Dr. Bhuka Nel Kumar (BNK)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
-      "competency": "",
+      "faculty": "Dr. Bhuka Nel Kumar (BNK",
+      "competency": "AN 36.3",
       "start": "2027-01-06 10:00:00",
       "end": "2027-01-06 11:00:00",
       "start_iso": "2027-01-06T10:00:00",
@@ -2657,7 +2593,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "2e39akokqeuvss2j4afdiut9co@google.com",
@@ -2709,8 +2645,8 @@
     },
     {
       "uid": "4j6lv872uab68m731h214kb1s0@google.com",
-      "title": "Anatomy (Dissection)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy (Dissection – DH)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nSession: Dissection Hall (DH)\\, 3:00–5:00 PM",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Anatomy Faculty",
       "competency": "",
@@ -2721,7 +2657,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "dissection",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "qfpf0qqf461khual6c0losb0ls@google.com",
@@ -2741,10 +2677,10 @@
     },
     {
       "uid": "1g8pr8q7hnqh3t6gbvg3ibib2o@google.com",
-      "title": "Anatomy (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy: Embryology",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: Embryology (Embryo)\\nFaculty: Dr. Bhuka Nel Kumar (BNK)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
+      "faculty": "Dr. Bhuka Nel Kumar (BNK",
       "competency": "",
       "start": "2027-01-07 10:00:00",
       "end": "2027-01-07 11:00:00",
@@ -2753,12 +2689,12 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "eltcg4tkpocdtd2si2pn328fss@google.com",
-      "title": "Anatomy (Dissection)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy (Dissection – DH)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nSession: Dissection Hall (DH)\\, 11:00 AM–1:00 PM",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Anatomy Faculty",
       "competency": "",
@@ -2769,7 +2705,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "dissection",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "ov14q8lde92smsrnepdq3fv9is@google.com",
@@ -2789,11 +2725,11 @@
     },
     {
       "uid": "qi73ijti65g9s115q30c3sqcgc@google.com",
-      "title": "Anatomy (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy: Nasal Septum & Lateral Wall of Nose (AN 37.1)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: Nasal Septum & Lateral Wall of Nose\\nCompetency: AN 37.1\\nFaculty: Dr. Ritika (R)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
-      "competency": "",
+      "faculty": "Dr. Ritika (R",
+      "competency": "AN 37.1",
       "start": "2027-01-07 14:00:00",
       "end": "2027-01-07 15:00:00",
       "start_iso": "2027-01-07T14:00:00",
@@ -2801,7 +2737,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "0tceej5dfo5dnepgah1g84qos4@google.com",
@@ -2837,11 +2773,11 @@
     },
     {
       "uid": "1t8dkpbvu68soci4md420vivsg@google.com",
-      "title": "Anatomy (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy: Pharynx - II – Pyriform Fossa (AN 36.3)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: Pharynx - II (Pyriform Fossa)\\nCompetency: AN 36.3\\nFaculty: Mr. Hussain B. Shaik (HBS)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
-      "competency": "",
+      "faculty": "Mr. Hussain B. Shaik (HBS",
+      "competency": "AN 36.3",
       "start": "2027-01-08 10:00:00",
       "end": "2027-01-08 11:00:00",
       "start_iso": "2027-01-08T10:00:00",
@@ -2849,7 +2785,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "42hdenp9hu6jh0i7r24n56nsmc@google.com",
@@ -2885,24 +2821,24 @@
     },
     {
       "uid": "q8h9fvuk4aubl73mun0vqbkmn0@google.com",
-      "title": "Anatomy (Dissection)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy: Paranasal Air Sinuses (AN 37.2\\, 37.3)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: Para Nasal Air Sinuses\\nCompetencies: AN 37.2\\, 37.3\\nFaculty: Mr. Hussain B. Shaik (HBS)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
-      "competency": "",
+      "faculty": "Mr. Hussain B. Shaik (HBS",
+      "competency": "AN 37.2",
       "start": "2027-01-08 14:00:00",
       "end": "2027-01-08 15:00:00",
       "start_iso": "2027-01-08T14:00:00",
       "end_iso": "2027-01-08T15:00:00",
       "all_day": false,
       "subject": "anatomy",
-      "session_type": "dissection",
-      "raw_rrule": "FREQ=WEEKLY"
+      "session_type": "lecture",
+      "raw_rrule": null
     },
     {
       "uid": "9v84nuute3c1qj1ch9enevgrfo@google.com",
-      "title": "Anatomy (SDL)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy (Dissection – DH)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nSession: Dissection Hall (DH)\\, 3:00–4:00 PM",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Anatomy Faculty",
       "competency": "",
@@ -2912,13 +2848,13 @@
       "end_iso": "2027-01-08T16:00:00",
       "all_day": false,
       "subject": "anatomy",
-      "session_type": "sdl",
-      "raw_rrule": "FREQ=WEEKLY"
+      "session_type": "dissection",
+      "raw_rrule": null
     },
     {
       "uid": "rt6ohavamak2k4k77kq02ms1bk@google.com",
-      "title": "AETCOM (Anatomy / Physiology / Biochemistry)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "AETCOM – Anatomy",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nSession: AETCOM (Anatomy)\\, Friday 4:00–5:00 PM",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Anatomy Faculty",
       "competency": "",
@@ -2929,7 +2865,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "aetcom",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "okim5c2794muv3lqlt9jq7edfg@google.com",
@@ -2950,7 +2886,7 @@
     {
       "uid": "7suhgvmilp6b3o7rqlehevl42c@google.com",
       "title": "ECE – Biochemistry: Seminar (Roll No. 91–105)",
-      "description": "Department of Biochemistry – Special Class Schedule\\, 1st MBBS 2026–27 (Jan 2027)\\nRef: No. 528/Bio/GMCJ/2026 (Dated 28/12/2026)\\nSession: ECE (Saturday\\, 10:00 AM–1:00 PM)\\nTopic: Seminar – Roll No. 91–105\\nFaculty: Dr. A. S. Thakur & All faculty\\nDate marked tentative in the departmental schedule.",
+      "description": "Department of Biochemistry – Special Class Schedule\\, 1st MBBS 2026–27 (Jan 2027)\\nRef: No. 528/Bio/GMCJ/2026 (Dated 28/12/2026)\\nSession: ECE (Saturday\\, 10:00 AM–1:00 PM)\\nTopic: Seminar – Roll No. 91–105\\nFaculty: Dr. A. S. Thakur & All faculty\\nDate marked tentative in the departmental schedule.\\nAlso confirmed as ECE (BIO) on Department of Anatomy Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026).",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Dr. A. S. Thakur & All faculty",
       "competency": "",
@@ -3045,11 +2981,11 @@
     },
     {
       "uid": "mleuldg40kqogna1jteg26d66o@google.com",
-      "title": "Anatomy (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy (Histo): Integumentary System (AN 72.1)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: Histo – Integumentary System\\nCompetency: AN 72.1\\nFaculty: Mr. Hussain B. Shaik (HBS)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
-      "competency": "",
+      "faculty": "Mr. Hussain B. Shaik (HBS",
+      "competency": "AN 72.1",
       "start": "2027-01-11 10:00:00",
       "end": "2027-01-11 11:00:00",
       "start_iso": "2027-01-11T10:00:00",
@@ -3057,7 +2993,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "t2lb9i81ankt1n21midcq0u1gk@google.com",
@@ -3109,11 +3045,11 @@
     },
     {
       "uid": "apjdogvcarjhhr9tqu9hi8uduc@google.com",
-      "title": "Anatomy (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy: Palate (AN 36.1)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: Palate\\nCompetency: AN 36.1\\nFaculty: Dr. Anantika Rai (AR)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
-      "competency": "",
+      "faculty": "Dr. Anantika Rai (AR",
+      "competency": "AN 36.1",
       "start": "2027-01-11 14:00:00",
       "end": "2027-01-11 15:00:00",
       "start_iso": "2027-01-11T14:00:00",
@@ -3121,12 +3057,12 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "q56db4io5rnkcthidoi6khj4c4@google.com",
-      "title": "Anatomy (Dissection)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy (Histology): GP A (01–75)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nSession: Histology – GP A (Roll Nos. 01–75) [Your group – Roll No. 51]\\nNote: GP B (76–150) has DH.",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Anatomy Faculty",
       "competency": "",
@@ -3136,16 +3072,16 @@
       "end_iso": "2027-01-11T17:00:00",
       "all_day": false,
       "subject": "anatomy",
-      "session_type": "dissection",
-      "raw_rrule": "FREQ=WEEKLY"
+      "session_type": "lecture",
+      "raw_rrule": null
     },
     {
       "uid": "gg2ssag9eevbcimqk4smldhvqs@google.com",
-      "title": "Anatomy (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy: Larynx - I (AN 38.1–38.3)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: Larynx - I\\nCompetencies: AN 38.1–38.3\\nFaculty: Mr. Hussain B. Shaik (HBS)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
-      "competency": "",
+      "faculty": "Mr. Hussain B. Shaik (HBS",
+      "competency": "AN 38.1",
       "start": "2027-01-12 09:00:00",
       "end": "2027-01-12 10:00:00",
       "start_iso": "2027-01-12T09:00:00",
@@ -3153,7 +3089,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "vbjshr7at3isdjf8q4o81k3ukg@google.com",
@@ -3173,8 +3109,8 @@
     },
     {
       "uid": "a72copg822k238rra1nreqdmsc@google.com",
-      "title": "Anatomy (Dissection)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy (Dissection – DH): GP A (01–75)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nSession: Dissection Hall (DH) – GP A (Roll Nos. 01–75) [Your group – Roll No. 51]\\nNote: GP B (76–150) has Histology.",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Anatomy Faculty",
       "competency": "",
@@ -3185,7 +3121,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "dissection",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "ov14q8lde92smsrnepdq3fv9is@google.com",
@@ -3205,11 +3141,11 @@
     },
     {
       "uid": "0puaas0tvhrsuno3anvdp4kivk@google.com",
-      "title": "Anatomy (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy: Larynx - II (AN 38.1–38.3)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: Larynx - II\\nCompetencies: AN 38.1–38.3\\nFaculty: Mr. Hussain B. Shaik (HBS)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
-      "competency": "",
+      "faculty": "Mr. Hussain B. Shaik (HBS",
+      "competency": "AN 38.1",
       "start": "2027-01-12 14:00:00",
       "end": "2027-01-12 15:00:00",
       "start_iso": "2027-01-12T14:00:00",
@@ -3217,7 +3153,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "7vkfhn2s7m26dpmcst93eun460@google.com",
@@ -3253,10 +3189,10 @@
     },
     {
       "uid": "kochggc55armvhvldt27no85i4@google.com",
-      "title": "Anatomy (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy: Embryology",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: Embryology (Embryo)\\nFaculty: Dr. Bhuka Nel Kumar (BNK)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
+      "faculty": "Dr. Bhuka Nel Kumar (BNK",
       "competency": "",
       "start": "2027-01-13 10:00:00",
       "end": "2027-01-13 11:00:00",
@@ -3265,7 +3201,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "2e39akokqeuvss2j4afdiut9co@google.com",
@@ -3317,8 +3253,8 @@
     },
     {
       "uid": "4j6lv872uab68m731h214kb1s0@google.com",
-      "title": "Anatomy (Dissection)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy (Dissection – DH)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nSession: Dissection Hall (DH)\\, 3:00–5:00 PM",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Anatomy Faculty",
       "competency": "",
@@ -3329,7 +3265,23 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "dissection",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
+    },
+    {
+      "uid": "4okqev7eopv0b9hfjb44c59pqc@google.com",
+      "title": "Reminder: Fetch New Anatomy Timetable (Expires in 2 Days)",
+      "description": "Current Anatomy timetable (No. 399/GMC/2026) runs through Saturday\\, Jan 16\\, 2027. Fetch the next timetable from the Department of Anatomy.",
+      "location": "Lt. BRKM Govt. Medical College, Jagdalpur",
+      "faculty": "Anatomy Faculty",
+      "competency": "",
+      "start": "2027-01-14 08:15:00",
+      "end": "2027-01-14 08:30:00",
+      "start_iso": "2027-01-14T08:15:00",
+      "end_iso": "2027-01-14T08:30:00",
+      "all_day": false,
+      "subject": "anatomy",
+      "session_type": "lecture",
+      "raw_rrule": null
     },
     {
       "uid": "qfpf0qqf461khual6c0losb0ls@google.com",
@@ -3349,11 +3301,11 @@
     },
     {
       "uid": "1g8pr8q7hnqh3t6gbvg3ibib2o@google.com",
-      "title": "Anatomy (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy: Middle Ear - I (AN 40.2)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: Middle Ear - I\\nCompetency: AN 40.2\\nFaculty: Dr. Bhuka Nel Kumar (BNK)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
-      "competency": "",
+      "faculty": "Dr. Bhuka Nel Kumar (BNK",
+      "competency": "AN 40.2",
       "start": "2027-01-14 10:00:00",
       "end": "2027-01-14 11:00:00",
       "start_iso": "2027-01-14T10:00:00",
@@ -3361,12 +3313,12 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "eltcg4tkpocdtd2si2pn328fss@google.com",
-      "title": "Anatomy (Dissection)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy (Dissection – DH)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nSession: Dissection Hall (DH)\\, 11:00 AM–1:00 PM",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Anatomy Faculty",
       "competency": "",
@@ -3377,7 +3329,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "dissection",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "ov14q8lde92smsrnepdq3fv9is@google.com",
@@ -3397,11 +3349,11 @@
     },
     {
       "uid": "qi73ijti65g9s115q30c3sqcgc@google.com",
-      "title": "Anatomy (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy: Tongue (AN 39.1\\, 39.2)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: Tongue\\nCompetencies: AN 39.1\\, 39.2\\nFaculty: SD",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
-      "competency": "",
+      "faculty": "SD",
+      "competency": "AN 39.1",
       "start": "2027-01-14 14:00:00",
       "end": "2027-01-14 15:00:00",
       "start_iso": "2027-01-14T14:00:00",
@@ -3409,7 +3361,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "0tceej5dfo5dnepgah1g84qos4@google.com",
@@ -3425,6 +3377,22 @@
       "all_day": false,
       "subject": "biochemistry",
       "session_type": "practical",
+      "raw_rrule": null
+    },
+    {
+      "uid": "ucbudje2pmqn4ptgr647pq420k@google.com",
+      "title": "Reminder: Fetch New Anatomy Timetable (Expires Tomorrow)",
+      "description": "Current Anatomy timetable (No. 399/GMC/2026) runs through Saturday\\, Jan 16\\, 2027. Fetch the next timetable from the Department of Anatomy.",
+      "location": "Lt. BRKM Govt. Medical College, Jagdalpur",
+      "faculty": "Anatomy Faculty",
+      "competency": "",
+      "start": "2027-01-15 08:15:00",
+      "end": "2027-01-15 08:30:00",
+      "start_iso": "2027-01-15T08:15:00",
+      "end_iso": "2027-01-15T08:30:00",
+      "all_day": false,
+      "subject": "anatomy",
+      "session_type": "lecture",
       "raw_rrule": null
     },
     {
@@ -3445,11 +3413,11 @@
     },
     {
       "uid": "1t8dkpbvu68soci4md420vivsg@google.com",
-      "title": "Anatomy (L)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy: Middle Ear - II (AN 40.2\\, 40.4\\, 40.5)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: Middle Ear - II\\nCompetencies: AN 40.2\\, 40.4\\, 40.5\\nFaculty: Dr. Bhuka Nel Kumar (BNK)",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
-      "competency": "",
+      "faculty": "Dr. Bhuka Nel Kumar (BNK",
+      "competency": "AN 40.2",
       "start": "2027-01-15 10:00:00",
       "end": "2027-01-15 11:00:00",
       "start_iso": "2027-01-15T10:00:00",
@@ -3457,7 +3425,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "lecture",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "42hdenp9hu6jh0i7r24n56nsmc@google.com",
@@ -3493,24 +3461,24 @@
     },
     {
       "uid": "q8h9fvuk4aubl73mun0vqbkmn0@google.com",
-      "title": "Anatomy (Dissection)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy: External Ear & Auditory Tube (AN 40.1\\, 40.2)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nTopic: External Ear + Auditory Tube\\nCompetencies: AN 40.1\\, 40.2\\nFaculty: FKK",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
-      "competency": "",
+      "faculty": "FKK",
+      "competency": "AN 40.1",
       "start": "2027-01-15 14:00:00",
       "end": "2027-01-15 15:00:00",
       "start_iso": "2027-01-15T14:00:00",
       "end_iso": "2027-01-15T15:00:00",
       "all_day": false,
       "subject": "anatomy",
-      "session_type": "dissection",
-      "raw_rrule": "FREQ=WEEKLY"
+      "session_type": "lecture",
+      "raw_rrule": null
     },
     {
       "uid": "9v84nuute3c1qj1ch9enevgrfo@google.com",
-      "title": "Anatomy (SDL)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "Anatomy (Dissection – DH)",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nSession: Dissection Hall (DH)\\, 3:00–4:00 PM",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Anatomy Faculty",
       "competency": "",
@@ -3520,24 +3488,24 @@
       "end_iso": "2027-01-15T16:00:00",
       "all_day": false,
       "subject": "anatomy",
-      "session_type": "sdl",
-      "raw_rrule": "FREQ=WEEKLY"
+      "session_type": "dissection",
+      "raw_rrule": null
     },
     {
       "uid": "rt6ohavamak2k4k77kq02ms1bk@google.com",
-      "title": "AETCOM (Anatomy / Physiology / Biochemistry)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "AETCOM – Physiology",
+      "description": "Listed on Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nSession: AETCOM (Physiology)\\, Friday 4:00–5:00 PM",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
-      "faculty": "Anatomy Faculty",
+      "faculty": "Physiology Faculty",
       "competency": "",
       "start": "2027-01-15 16:00:00",
       "end": "2027-01-15 17:00:00",
       "start_iso": "2027-01-15T16:00:00",
       "end_iso": "2027-01-15T17:00:00",
       "all_day": false,
-      "subject": "anatomy",
+      "subject": "physiology",
       "session_type": "aetcom",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "okim5c2794muv3lqlt9jq7edfg@google.com",
@@ -3557,8 +3525,8 @@
     },
     {
       "uid": "7suhgvmilp6b3o7rqlehevl42c@google.com",
-      "title": "ECE (Anatomy / Physiology / Biochemistry)",
-      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "title": "ECE – Anatomy",
+      "description": "Department of Anatomy – Time Table (2026 Batch)\\, dated 29-12-2026 (No. 399/GMC/2026)\\nLt. BRKM Govt. Medical College\\, Dimrapal\\, Jagdalpur\\nSession: ECE (Anatomy)\\, Saturday 10:00 AM–1:00 PM",
       "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
       "faculty": "Anatomy Faculty",
       "competency": "",
@@ -3569,7 +3537,7 @@
       "all_day": false,
       "subject": "anatomy",
       "session_type": "ece",
-      "raw_rrule": "FREQ=WEEKLY"
+      "raw_rrule": null
     },
     {
       "uid": "ov14q8lde92smsrnepdq3fv9is@google.com",
@@ -17538,6 +17506,54 @@
       "subject": "anatomy",
       "session_type": "dissection",
       "raw_rrule": "FREQ=WEEKLY"
+    },
+    {
+      "uid": "gg2ssag9eevbcimqk4smldhvqs@google.com",
+      "title": "Anatomy (L)",
+      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
+      "faculty": "Anatomy Faculty",
+      "competency": "",
+      "start": "2027-06-29 09:00:00",
+      "end": "2027-06-29 10:00:00",
+      "start_iso": "2027-06-29T09:00:00",
+      "end_iso": "2027-06-29T10:00:00",
+      "all_day": false,
+      "subject": "anatomy",
+      "session_type": "lecture",
+      "raw_rrule": "FREQ=WEEKLY"
+    },
+    {
+      "uid": "vbjshr7at3isdjf8q4o81k3ukg@google.com",
+      "title": "Physiology (L)",
+      "description": "Late Baliram Kashyap Memorial Govt. Medical College\\, Dimrapal Jagdalpur (Chhattisgarh) - First MBBS Course (Batch 2026)",
+      "location": "Late Baliram Kashyap Memorial Govt. Medical College\\, Jagdalpur",
+      "faculty": "Physiology Faculty",
+      "competency": "",
+      "start": "2027-06-29 10:00:00",
+      "end": "2027-06-29 11:00:00",
+      "start_iso": "2027-06-29T10:00:00",
+      "end_iso": "2027-06-29T11:00:00",
+      "all_day": false,
+      "subject": "physiology",
+      "session_type": "lecture",
+      "raw_rrule": "FREQ=WEEKLY"
+    },
+    {
+      "uid": "college_lunch_2027-06-29",
+      "title": "Lunch Break",
+      "description": "Daily college lunch recess (01:00 PM – 02:00 PM).",
+      "location": "College Campus / Cafeteria",
+      "faculty": "Recess / Lunch",
+      "competency": "",
+      "start": "2027-06-29 13:00:00",
+      "end": "2027-06-29 14:00:00",
+      "start_iso": "2027-06-29T13:00:00+05:30",
+      "end_iso": "2027-06-29T14:00:00+05:30",
+      "all_day": false,
+      "subject": "break",
+      "session_type": "break",
+      "raw_rrule": null
     }
   ]
 }
